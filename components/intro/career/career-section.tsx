@@ -11,7 +11,7 @@ export const CAREER = [
     period: "2024 - Now",
     role: "Software Development Engineer I",
     summary:
-      "Modernizing Xome's offer and auction platform. I build .NET microservices that serve 2M+ requests a day, turned a 5-minute polling job into event-driven processing that finishes in under a second, and ship real-time React dashboards for 16K daily users.",
+      "Modernizing Xome's offer and auction platform. I build .NET microservices that serve 2M+ requests a day and ship real-time React dashboards for 16K daily users.",
   },
   {
     id: "xome-intern",
