@@ -227,22 +227,19 @@ export default function Footer() {
                 </div>
 
                 {/* --- SECTION 3: SIGN-OFF --- */}
-                {/* The name sits behind, the portrait rises in front of it and
-                    runs off the bottom of the page. */}
-                <div
-                    className="relative"
-                    style={{
-                        height: "calc(min(30rem, 78vw) * 0.8 + 3.5rem)",
-                    }}
-                >
+                {/* The name sits behind, the portrait rises in front of it. On
+                    wide screens it runs off the bottom of the page. Phones show
+                    all of it, lifted clear of the floating dock. */}
+                <div className="relative h-[calc(min(30rem,78vw)+8.5rem)] md:h-[calc(min(30rem,78vw)*0.8+3.5rem)]">
                     <div
                         aria-hidden
                         className="
                 footer-watermark
                 absolute
                 inset-x-0
-                bottom-0
-                translate-y-[8%]
+                bottom-20
+                md:bottom-0
+                md:translate-y-[8%]
                 text-[15vw]
                 leading-[0.8]
                 font-bold
@@ -262,7 +259,7 @@ export default function Footer() {
                         <span>Built with Next.js · Updated {UPDATED}</span>
                     </div>
 
-                    <FooterDoodle className="absolute bottom-0 left-1/2 z-10 w-[min(30rem,78vw)] h-[calc(min(30rem,78vw)*0.8)] -translate-x-1/2 text-zinc-500" />
+                    <FooterDoodle className="absolute bottom-20 left-1/2 z-10 w-[min(30rem,78vw)] h-[min(30rem,78vw)] -translate-x-1/2 text-zinc-500 md:bottom-0 md:h-[calc(min(30rem,78vw)*0.8)]" />
                 </div>
             </div>
         </footer>

@@ -59,8 +59,8 @@ export default function FooterDoodle({ className }: { className?: string }) {
     <div
       ref={ref}
       aria-hidden
-      // The caller sets the width and a height shorter than the drawing, so
-      // the shoulders run off the bottom (an explicit height: aspect-ratio
+      // The caller sets the width and an explicit height, shorter than the
+      // drawing where the shoulders should run off the bottom (aspect-ratio
       // let the clip grow to its content in WebKit).
       className={`overflow-hidden ${className ?? ""}`}
     >
@@ -72,9 +72,9 @@ export default function FooterDoodle({ className }: { className?: string }) {
           strokeWidth={7}
           strokeLinecap="round"
           strokeLinejoin="round"
-          className="hero-doodle block w-full"
-          // The hero fades its shoulders out; here the page edge crops them.
-          style={{ maskImage: "none", WebkitMaskImage: "none" }}
+          // Phones keep the hero's fade on the shoulders. Wider screens drop
+          // it, because there the page edge crops them.
+          className="hero-doodle block w-full md:[-webkit-mask-image:none]! md:[mask-image:none]!"
         >
           {/* Mounted on arrival, so the CSS draw-on starts then and not at
               page load, long before anyone has scrolled this far. */}
