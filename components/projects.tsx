@@ -118,7 +118,7 @@ const ProjectCard = ({
     project: Project;
     featured?: boolean;
 }) => {
-    const { id, title, description, imageUrl, video, projectUrl, tag } = project;
+    const { id, title, description, imageUrl, video, cover, brutal, projectUrl, tag } = project;
     const href = `/project/${id}`;
     // The featured tile is wider, so ask Unsplash for a larger rendition.
     const src = featured ? imageUrl.replace("w=600", "w=1400") : imageUrl;
@@ -132,7 +132,8 @@ const ProjectCard = ({
             <Link href={href} tabIndex={-1} aria-hidden className="relative block h-full w-full">
                 <ProjectMedia
                     imageUrl={src}
-                    video={video}
+                    video={cover ?? video}
+                    brutalVideo={brutal?.cover}
                     sizes={featured ? "(min-width: 1024px) 60vw, 100vw" : "(min-width: 768px) 50vw, 100vw"}
                     className="transition-transform duration-500 ease-out group-hover/media:scale-[1.03]"
                 />

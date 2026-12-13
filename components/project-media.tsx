@@ -4,6 +4,7 @@ import Image from "next/image";
 import { useReducedMotion } from "framer-motion";
 import { useEffect, useRef } from "react";
 import type { ProjectVideo } from "@/app/constants";
+import { useIsBrutal } from "./use-is-brutal";
 
 /**
  * A project's cover: a muted looping clip when the project has one, otherwise
@@ -13,18 +14,22 @@ import type { ProjectVideo } from "@/app/constants";
 export default function ProjectMedia({
     imageUrl,
     video,
+    brutalVideo,
     sizes,
     priority = false,
     className = "",
 }: {
     imageUrl: string;
     video?: ProjectVideo;
+    brutalVideo?: ProjectVideo;
     sizes: string;
     priority?: boolean;
     className?: string;
 }) {
     const ref = useRef<HTMLVideoElement>(null);
     const reduce = useReducedMotion();
+    const isBrutal = useIsBrutal();
+    const clip = isBrutal && brutalVideo ? brutalVideo : video;
 
     useEffect(() => {
         const el = ref.current;
@@ -44,9 +49,9 @@ export default function ProjectMedia({
         );
         observer.observe(el);
         return () => observer.disconnect();
-    }, [reduce]);
+    }, [reduce, clip?.mp4]);
 
-    if (!video) {
+    if (!clip) {
         return (
             <Image
                 src={imageUrl}
@@ -61,8 +66,10 @@ export default function ProjectMedia({
 
     return (
         <video
+            // A new element per clip, so switching theme loads the new sources.
+            key={clip.mp4}
             ref={ref}
-            poster={video.poster}
+            poster={clip.poster}
             muted
             loop
             playsInline
@@ -72,8 +79,8 @@ export default function ProjectMedia({
             // wider frame crops (and hover-scales) from the bottom instead.
             className={`absolute inset-0 h-full w-full origin-top object-cover object-top ${className}`}
         >
-            <source src={video.webm} type="video/webm" />
-            <source src={video.mp4} type="video/mp4" />
+            <source src={clip.webm} type="video/webm" />
+            <source src={clip.mp4} type="video/mp4" />
         </video>
     );
 }

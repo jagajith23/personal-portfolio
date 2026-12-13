@@ -15,6 +15,7 @@ import {
 import { TechIcon } from "@/components/skills";
 import ProjectMedia from "@/components/project-media";
 import ProjectPlayer from "@/components/project-player";
+import { useIsBrutal } from "@/components/use-is-brutal";
 
 // Client-only and loaded on demand: only the Mystic page needs it.
 const MysticPlayground = dynamic(
@@ -50,6 +51,8 @@ export default function ProjectView({ id }: { id: string }) {
 
     const currentIndex = PROJECTS.findIndex((p) => p.id === Number(id));
     const project: Project | undefined = PROJECTS[currentIndex];
+    const isBrutal = useIsBrutal();
+    const video = (isBrutal && project?.brutal?.video) || project?.video;
     const prevProject = PROJECTS[currentIndex - 1];
     const nextProject = PROJECTS[currentIndex + 1];
     // A short stack would sit in a tall, mostly empty side card, so those
@@ -159,9 +162,11 @@ export default function ProjectView({ id }: { id: string }) {
                             project.video ? "aspect-[16/10]" : "h-100 lg:h-125"
                         }`}
                     >
-                        {project.video ? (
+                        {video ? (
                             <ProjectPlayer
-                                video={project.video}
+                                // Remounts on a theme switch, resetting the player.
+                                key={video.mp4}
+                                video={video}
                                 title={project.title}
                             />
                         ) : (

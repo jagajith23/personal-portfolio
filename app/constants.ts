@@ -14,6 +14,10 @@ export type Project = {
   imageUrl: string;
   /** Optional muted looping clip shown in place of the image. */
   video?: ProjectVideo;
+  /** A version of the clip made for cards, without captions. */
+  cover?: ProjectVideo;
+  /** Replacements shown in brutalist mode. */
+  brutal?: { video: ProjectVideo; cover: ProjectVideo };
   /** Optional in-browser demo rendered on the project page. */
   playground?: "mystic";
   projectUrl?: string;
@@ -33,6 +37,12 @@ type ProjectDetails = {
   }[];
   detailedDescription: string;
 };
+
+const clip = (name: string): ProjectVideo => ({
+  mp4: `/projects/${name}.mp4`,
+  webm: `/projects/${name}.webm`,
+  poster: `/projects/${name}-poster.jpg`,
+});
 
 export const PROJECTS: Project[] = [
   {
@@ -83,14 +93,71 @@ export const PROJECTS: Project[] = [
   },
   {
     id: 2,
-    title: "Auction Management System",
+    title: "Auction System (Modernized)",
     description:
-      "Internal platform to monitor and manage auctions, bids and offers in real time. I own it end to end.",
-    imageUrl:
-      "https://images.unsplash.com/photo-1631931021230-63b459676b7f?q=80&w=600&auto=format&fit=crop",
+      "The .NET rebuild of the auction and offer platform, as microservices. I own it end to end.",
+    imageUrl: "/projects/auction-modern-card-poster.jpg",
+    video: clip("auction-modern"),
+    cover: clip("auction-modern-card"),
+    brutal: {
+      video: clip("auction-modern-brutal"),
+      cover: clip("auction-modern-brutal-card"),
+    },
+    projectUrl: "https://www.xome.com/",
     tag: "Internal",
     details: {
-      role: "Software Engineer I",
+      role: "Software Development Engineer I",
+      techStack: [
+        { name: "C#", icon: "csharp" },
+        { name: ".NET 10", icon: ".net" },
+        { name: "SQL Server", icon: "sqlserver" },
+        { name: "Redis", icon: "redis" },
+        { name: "Azure", icon: "azure" },
+        { name: "SignalR", icon: "signalr" },
+        {
+          name: "EF Core",
+          icon: "efcore",
+          url: "https://api.nuget.org/v3-flatcontainer/microsoft.entityframeworkcore/9.0.0/icon",
+        },
+        {
+          name: "Dapper",
+          icon: "dapper",
+          url: "https://api.nuget.org/v3-flatcontainer/dapper/2.1.66/icon",
+        },
+        { name: "Docker", icon: "docker" },
+        {
+          name: "Lens",
+          icon: "lens",
+          url: "https://docs.k8slens.dev/img/lenshq-icon.svg",
+        },
+        { name: "Git", icon: "git" },
+      ],
+      highlights: [
+        "Microservices on .NET 10 handling over 2 million API requests a day.",
+        "Legacy file processing rebuilt as an event-driven pipeline that finishes in under a second.",
+        "One service split into two, with redesigned SQL Server schemas.",
+        "Offer workflows run as sagas, behind role-based access control.",
+      ],
+      detailedDescription:
+        "## Overview\n\nThe modernized auction and offer platform replaces legacy APIs with .NET 10 microservices built on Clean Architecture and CQRS. They handle more than 2 million API requests a day, and take over logic that used to live in stored procedures across more than 30 REST controllers.\n\n## Ownership\n\nI took end-to-end technical ownership of the modernization: gathering requirements with product and business stakeholders, unblocking integrations with other teams and reviewing pull requests for architecture and code quality.\n\n## Architecture\n\nA single service was split into two independent microservices, with redesigned SQL Server schemas and no more duplicated data across platforms. A strangler-fig middleware moves traffic from the old system to the new one step by step.\n\n## Workflows and Real Time\n\nApprovals, rejections, counter-offers, e-signatures and contract execution run as multi-step workflows using the saga pattern. Legacy file processing is now an event-driven Azure Service Bus pipeline that finishes in under a second, and live updates reach users over SignalR. Azure Application Insights is used to trace and fix production issues.",
+    },
+  },
+  {
+    id: 7,
+    title: "Auction System (Legacy)",
+    description:
+      "The original Python platform for running auctions, bids and offers. I keep it running.",
+    imageUrl: "/projects/auction-legacy-card-poster.jpg",
+    video: clip("auction-legacy"),
+    cover: clip("auction-legacy-card"),
+    brutal: {
+      video: clip("auction-legacy-brutal"),
+      cover: clip("auction-legacy-brutal-card"),
+    },
+    projectUrl: "https://www.xome.com/",
+    tag: "Internal",
+    details: {
+      role: "Software Development Engineer I",
       techStack: [
         { name: "Azure", icon: "azure" },
         { name: "Python", icon: "python" },
@@ -121,12 +188,11 @@ export const PROJECTS: Project[] = [
       ],
       highlights: [
         "Sole engineer running it since the original team left.",
-        "Worked across the legacy system and the modernized one: design, build and technical decisions.",
         "Covers the auction lifecycle: bidders, events, scheduling, assets and live monitoring.",
         "Queues and background workers behind real-time updates.",
       ],
       detailedDescription:
-        "## Overview\n\nThe Auction Management System is an internal, enterprise-grade platform used to manage and operate large-scale auctions. It covers the full auction lifecycle: bidder onboarding, event management, scheduling, asset processing and real-time monitoring. Operations teams use its dashboards and advanced filters to see active, upcoming and completed auctions at a glance.\n\n## Ownership\n\nThe original engineering team has since moved on, and I am now the engineer responsible for the platform. That means production support, new features, reliability and every technical decision that comes with them.\n\n## Legacy and Modernized\n\nI have worked in both the legacy application and the modernized one, across design, building and decision-making. Knowing how the old system behaves, and why it was built that way, is what makes changes to the new one safe.\n\n## Architecture\n\nA service-oriented system with message queues and background workers for asynchronous work such as asset processing, notifications and alerts. RabbitMQ, Redis and PostgreSQL handle messaging, caching and persistence, Dockerized services keep deployments consistent, and Azure supports scaling and operations. Role-based access control and bidder management keep access scoped by role.",
+        "## Overview\n\nThe legacy Auction Management System is an internal, enterprise-grade platform used to manage and operate large-scale auctions. It covers the full auction lifecycle: bidder onboarding, event management, scheduling, asset processing and real-time monitoring. Operations teams use its dashboards and advanced filters to see active, upcoming and completed auctions at a glance.\n\n## Ownership\n\nThe original engineering team has since moved on, and I am now the engineer responsible for the platform. That means production support, new features and reliability. Knowing how it behaves, and why it was built that way, is what makes moving to the new .NET services safe.\n\n## Architecture\n\nA service-oriented system with message queues and background workers for asynchronous work such as asset processing, notifications and alerts. RabbitMQ, Redis and PostgreSQL handle messaging, caching and persistence, Dockerized services keep deployments consistent, and Azure supports scaling and operations. Role-based access control and bidder management keep access scoped by role.",
     },
   },
   {
@@ -134,8 +200,9 @@ export const PROJECTS: Project[] = [
     title: "Live Auction Dashboard",
     description:
       "Minimal dashboard for stakeholders to monitor & manage auctions.",
-    imageUrl:
-      "https://images.unsplash.com/photo-1571327352610-1c5484ccc840?q=80&w=600&auto=format&fit=crop",
+    imageUrl: "/projects/live-dashboard-card-poster.jpg",
+    video: clip("live-dashboard"),
+    cover: clip("live-dashboard-card"),
     tag: "Internal",
     details: {
       role: "Frontend Developer",
@@ -244,8 +311,9 @@ export const PROJECTS: Project[] = [
     id: 6,
     title: "Ignite",
     description: "A portal to submit, track and manage ideas for employees.",
-    imageUrl:
-      "https://images.unsplash.com/photo-1499796683658-b659bc751db1?q=80&w=600&auto=format&fit=crop",
+    imageUrl: "/projects/ignite-card-poster.jpg",
+    video: clip("ignite"),
+    cover: clip("ignite-card"),
     tag: "Internal",
     details: {
       role: "Full Stack Developer",
