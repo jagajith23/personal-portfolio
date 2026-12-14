@@ -14,6 +14,7 @@ import { ArrowUpRight } from "@phosphor-icons/react";
 import { useState } from "react";
 import CompanyMark, { XOME } from "./company-mark";
 import HeroDoodle from "./hero-doodle";
+import StarSky from "./star-sky";
 
 const RESUME_URL = "/Jagajith B Software Engineer Resume.pdf";
 
@@ -45,6 +46,7 @@ export default function Hero() {
       id="home"
       className="relative flex min-h-[100dvh] w-full items-center overflow-hidden bg-black px-6 font-aoboshi lg:px-12"
     >
+      <StarSky />
       <div className="ambient-glow pointer-events-none absolute left-1/2 top-1/3 h-80 w-80 -translate-x-1/2 rounded-full bg-signature/5 blur-[140px]" />
 
       <motion.div

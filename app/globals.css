@@ -66,6 +66,96 @@ body {
 }
 
 /* -------------------------------------------------------
+   Night sky behind the home hero and the 404 page (refined mode), see components/star-sky.tsx
+------------------------------------------------------- */
+.sky {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  /* Thins out towards the bottom, so there is no edge where the section ends. */
+  -webkit-mask-image: linear-gradient(#000 55%, transparent);
+  mask-image: linear-gradient(#000 55%, transparent);
+}
+
+[data-design="brutal"] .sky {
+  display: none;
+}
+
+.star {
+  position: absolute;
+  width: var(--size);
+  height: var(--size);
+  translate: -50% -50%;
+  opacity: 0;
+  animation: star-twinkle 6s ease-in-out infinite;
+}
+
+.star-dot {
+  border-radius: 50%;
+  background: #fafafa;
+}
+
+/* Two thin rays that fade to nothing at the tips, over a soft core. */
+.star-sparkle {
+  background: radial-gradient(circle, rgb(255 255 255 / 0.8) 0 3%, rgb(255 255 255 / 0.18) 8%, transparent 22%);
+}
+.star-sparkle::before,
+.star-sparkle::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  margin: auto;
+}
+.star-sparkle::before {
+  height: 1.5px;
+  background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.55), transparent);
+}
+.star-sparkle::after {
+  width: 1.5px;
+  background: linear-gradient(transparent, rgb(255 255 255 / 0.55), transparent);
+}
+
+/* In, one blink, out. */
+@keyframes star-twinkle {
+  0%,
+  100% {
+    opacity: 0;
+    scale: 0.4;
+  }
+  20% {
+    opacity: 0.9;
+    scale: 1;
+  }
+  42% {
+    opacity: 0.25;
+    scale: 0.75;
+  }
+  58% {
+    opacity: 0.85;
+    scale: 1;
+  }
+  85% {
+    opacity: 0.4;
+  }
+}
+
+/* Half as many on small screens. */
+@media (max-width: 767px) {
+  .star:nth-child(2n) {
+    display: none;
+  }
+}
+
+/* Still stars for anyone who asked for less motion. */
+@media (prefers-reduced-motion: reduce) {
+  .star {
+    animation: none !important;
+    opacity: 0.45;
+  }
+}
+
+/* -------------------------------------------------------
    Hide Scrollbar (Cross-Browser)
 ------------------------------------------------------- */
 html,

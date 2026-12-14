@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import StarSky from "@/components/star-sky";
 
 export const metadata: Metadata = {
     title: "Lost in the multiverse",
@@ -11,8 +12,9 @@ export const metadata: Metadata = {
  */
 export default function NotFound() {
     return (
-        <main className="flex min-h-[100dvh] w-full items-center bg-black px-6 font-aoboshi lg:px-12">
-            <div className="mx-auto flex w-full max-w-2xl flex-col gap-7 lg:max-w-6xl">
+        <main className="relative flex min-h-[100dvh] w-full items-center bg-black px-6 font-aoboshi lg:px-12">
+            <StarSky />
+            <div className="relative mx-auto flex w-full max-w-2xl flex-col gap-7 lg:max-w-6xl">
                 <p
                     aria-hidden
                     className="multiverse relative w-fit select-none text-[clamp(7rem,26vw,18rem)] leading-none tracking-[0.02em] text-zinc-100"
