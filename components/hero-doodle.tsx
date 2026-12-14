@@ -1,12 +1,14 @@
 "use client";
 
 import {
+  AnimatePresence,
   motion,
   useMotionValue,
   useReducedMotion,
   useSpring,
 } from "framer-motion";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { hasUnlocked } from "./fun/achievements";
 import { emitFun } from "./fun/fun-events";
 import {
   DOODLE_PUPILS,
@@ -61,6 +63,71 @@ const SENSE = [-168, -150, -131, -112, -90, -68, -49, -30, -12].map(
 const SENSE_ON = 0.6;
 const SENSE_OFF = 0.68;
 
+// Whether the SIUUU has played. Listened for here as well as stored, because
+// the terminal and the palette can set it off too.
+let siuPlayed = false;
+const siuSeen = () => siuPlayed || hasUnlocked("siu");
+function watchSiu(onChange: () => void) {
+  const onPlay = () => {
+    siuPlayed = true;
+    onChange();
+  };
+  window.addEventListener("fun:siu", onPlay);
+  return () => window.removeEventListener("fun:siu", onPlay);
+}
+
+/**
+ * The nudge towards the secret: a note in the margin with an arrow, written
+ * once the portrait is finished and gone for good after the first SIUUU.
+ */
+function SiuNote() {
+  const reduce = useReducedMotion();
+  // Treated as seen on the server, so it never flashes for a returning visitor.
+  const seen = useSyncExternalStore(watchSiu, siuSeen, () => true);
+  const delay = reduce ? 0 : PUPILS_IN + 0.4;
+  const draw = (after: number) => ({
+    initial: reduce ? false : { pathLength: 0, opacity: 0 },
+    animate: { pathLength: 1, opacity: 1 },
+    transition: {
+      pathLength: { delay: delay + after, duration: 0.5 },
+      opacity: { delay: delay + after, duration: 0.05 },
+    },
+  });
+
+  return (
+    <AnimatePresence>
+      {!seen && (
+        <motion.div
+          aria-hidden
+          className="absolute left-[72%] top-[38%] select-none xl:left-[76%] text-zinc-400 transition-colors duration-300 group-hover/siu:text-signature"
+          exit={{ opacity: 0, transition: { duration: 0.2 } }}
+        >
+          <motion.p
+            className="font-wind-song -rotate-6 whitespace-nowrap text-xl font-semibold xl:text-2xl"
+            initial={reduce ? false : { clipPath: "inset(-40% 100% -40% 0)" }}
+            animate={{ clipPath: "inset(-40% -10% -40% 0)" }}
+            transition={{ delay, duration: 0.9 }}
+          >
+            psst, click me
+          </motion.p>
+          <svg
+            viewBox="0 0 80 56"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            className="ml-1 mt-1 h-14 w-20"
+          >
+            <motion.path d="M62 4C64 28 44 46 8 46" {...draw(0.8)} />
+            <motion.path d="M19 37L7 46L20 53" {...draw(1.2)} />
+          </svg>
+        </motion.div>
+      )}
+    </AnimatePresence>
+  );
+}
+
 /**
  * Line-doodle self portrait for the hero's right column. It draws itself on
  * load (CSS keyframes, so it stays smooth while the page hydrates), its eyes
@@ -112,7 +179,7 @@ export default function HeroDoodle({ className }: { className?: string }) {
   return (
     <div
       data-siu-stage
-      className={`relative cursor-pointer ${className ?? ""}`}
+      className={`group/siu relative cursor-pointer ${className ?? ""}`}
       onClick={() => emitFun("fun:siu")}
     >
       <svg
@@ -166,6 +233,7 @@ export default function HeroDoodle({ className }: { className?: string }) {
           </g>
         </motion.g>
       </svg>
+      <SiuNote />
     </div>
   );
 }

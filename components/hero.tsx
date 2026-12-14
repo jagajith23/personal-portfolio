@@ -13,6 +13,7 @@ import Image from "next/image";
 import { ArrowUpRight } from "@phosphor-icons/react";
 import { useState } from "react";
 import CompanyMark, { XOME } from "./company-mark";
+import { emitFun } from "./fun/fun-events";
 import HeroDoodle from "./hero-doodle";
 import StarSky from "./star-sky";
 
@@ -114,6 +115,10 @@ function TiltAvatar() {
     px.set(0);
     py.set(0);
   };
+  // Below lg the doodle is not shown, so the photo sets off the SIUUU instead.
+  const onClick = () => {
+    if (window.matchMedia("(max-width: 1023px)").matches) emitFun("fun:siu");
+  };
 
   return (
     <div className="group relative pb-3 [perspective:600px]">
@@ -126,8 +131,9 @@ function TiltAvatar() {
           <motion.div
             onPointerMove={onMove}
             onPointerLeave={onLeave}
+            onClick={onClick}
             style={{ rotateX, rotateY }}
-            className="hero-avatar relative h-20 w-20 overflow-hidden rounded-xl shadow-[0_18px_40px_-12px_rgba(0,0,0,0.8)] ring-1 ring-white/10 md:h-24 md:w-24"
+            className="hero-avatar relative max-lg:cursor-pointer h-20 w-20 overflow-hidden rounded-xl shadow-[0_18px_40px_-12px_rgba(0,0,0,0.8)] ring-1 ring-white/10 md:h-24 md:w-24"
           >
             <Image
               src="/me-cropped.jpg"

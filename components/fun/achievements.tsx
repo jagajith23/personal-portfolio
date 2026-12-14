@@ -110,6 +110,11 @@ function loadUnlocked(): Set<AchievementId> {
   }
 }
 
+/** For parts of the page that sit outside the provider. */
+export function hasUnlocked(id: AchievementId) {
+  return loadUnlocked().has(id);
+}
+
 type Toast = { uid: number; achievement: Achievement };
 
 export function AchievementsProvider({
