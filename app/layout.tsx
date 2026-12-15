@@ -6,8 +6,8 @@ import {
     WindSong,
     Bricolage_Grotesque,
 } from "next/font/google";
-import Script from "next/script";
 import "./globals.css";
+import IntroScreen from "@/components/intro-screen";
 import MotionProvider from "@/components/motion-provider";
 import {
     SITE_DESCRIPTION,
@@ -96,6 +96,10 @@ const bricolage = Bricolage_Grotesque({
     subsets: ["latin"],
 });
 
+// Runs while the HTML is still being read, so the first paint already has the
+// chosen theme and knows whether to show the intro (once per visit).
+const BEFORE_PAINT = `try{var d=document.documentElement;if(localStorage.getItem('design')==='brutal')d.setAttribute('data-design','brutal');if(!sessionStorage.getItem('intro')&&!matchMedia('(prefers-reduced-motion: reduce)').matches){sessionStorage.setItem('intro','1');d.setAttribute('data-intro','play')}}catch(e){}`;
+
 export default function RootLayout({
     children,
 }: {
@@ -114,9 +118,8 @@ export default function RootLayout({
           bg-black
         `}
             >
-                <Script id="design-no-flash" strategy="beforeInteractive">
-                    {`try{if(localStorage.getItem('design')==='brutal'){document.documentElement.setAttribute('data-design','brutal')}}catch(e){}`}
-                </Script>
+                <script dangerouslySetInnerHTML={{ __html: BEFORE_PAINT }} />
+                <IntroScreen />
                 <script
                     type="application/ld+json"
                     dangerouslySetInnerHTML={{

@@ -66,6 +66,67 @@ body {
 }
 
 /* -------------------------------------------------------
+   Intro screen, see components/intro-screen.tsx
+   Hidden unless <html> says this visit plays it.
+------------------------------------------------------- */
+.intro {
+  display: none;
+}
+html[data-intro] .intro {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg-void);
+  animation: intro-lift 0.7s cubic-bezier(0.76, 0, 0.24, 1) 2.4s forwards;
+}
+.intro-name {
+  clip-path: inset(-40% 100% -40% 0);
+  animation: intro-write 1.5s cubic-bezier(0.65, 0, 0.35, 1) 0.2s forwards;
+}
+.intro-line path {
+  opacity: 0;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: intro-draw 0.7s ease-in-out 1.45s forwards;
+}
+/* The doodle waits until it can be seen. */
+html[data-intro="play"] :is(.hero-doodle path, .hero-doodle-pupils) {
+  animation-play-state: paused !important;
+}
+
+html[data-design="brutal"][data-intro] .intro {
+  background: var(--bru-paper);
+}
+[data-design="brutal"] .intro-line path {
+  stroke: var(--bru-accent);
+  stroke-width: 7;
+}
+
+@keyframes intro-write {
+  to {
+    clip-path: inset(-40% -10% -40% 0);
+  }
+}
+@keyframes intro-draw {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 1;
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes intro-lift {
+  to {
+    transform: translateY(-100%);
+    visibility: hidden;
+  }
+}
+
+/* -------------------------------------------------------
    Night sky behind the home hero and the 404 page (refined mode), see components/star-sky.tsx
 ------------------------------------------------------- */
 .sky {

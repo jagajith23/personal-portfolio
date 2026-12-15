@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { smoothScrollTo } from "./smooth-scroll";
 import DesignToggle from "@/components/design-toggle";
+import { useIntroDone } from "../use-intro-done";
 
 const Navbar = () => {
     const [activeTab, setActiveTab] = useState<string>("about");
@@ -40,11 +41,13 @@ const Navbar = () => {
         return () => observer.disconnect();
     }, []);
 
+    const introDone = useIntroDone();
+
     return (
         <motion.header
             initial={{ y: -100, opacity: 0 }}
-            animate={{ y: 0, opacity: 1 }}
-            transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1], delay: 0.5 }}
+            animate={introDone ? { y: 0, opacity: 1 } : undefined}
+            transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1], delay: 0.3 }}
             className="fixed top-6 left-0 right-0 z-30 flex items-center justify-center pointer-events-none"
         >
             <nav

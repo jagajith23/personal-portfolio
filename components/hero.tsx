@@ -15,6 +15,7 @@ import { useState } from "react";
 import CompanyMark, { XOME } from "./company-mark";
 import { emitFun } from "./fun/fun-events";
 import HeroDoodle from "./hero-doodle";
+import { useIntroDone } from "./use-intro-done";
 import StarSky from "./star-sky";
 
 const RESUME_URL = "/Jagajith B Software Engineer Resume.pdf";
@@ -41,6 +42,7 @@ export default function Hero() {
   const { scrollY } = useScroll();
   const contentY = useTransform(scrollY, [0, 500], [0, -80]);
   const contentOpacity = useTransform(scrollY, [0, 400], [1, 0]);
+  const introDone = useIntroDone();
 
   return (
     <section
@@ -55,7 +57,7 @@ export default function Hero() {
         style={{ y: contentY, opacity: contentOpacity }}
         variants={container}
         initial="hidden"
-        animate="visible"
+        animate={introDone ? "visible" : "hidden"}
       >
         <div className="flex max-w-2xl flex-col gap-7">
           <motion.div variants={reveal} className="w-fit">

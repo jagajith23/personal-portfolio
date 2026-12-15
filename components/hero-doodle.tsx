@@ -10,6 +10,7 @@ import {
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { hasUnlocked } from "./fun/achievements";
 import { emitFun } from "./fun/fun-events";
+import { useIntroDone } from "./use-intro-done";
 import {
   DOODLE_PUPILS,
   DOODLE_SIZE,
@@ -84,6 +85,8 @@ function SiuNote() {
   const reduce = useReducedMotion();
   // Treated as seen on the server, so it never flashes for a returning visitor.
   const seen = useSyncExternalStore(watchSiu, siuSeen, () => true);
+  // Its timing is counted from when the portrait starts drawing.
+  const introDone = useIntroDone();
   const delay = reduce ? 0 : PUPILS_IN + 0.4;
   const draw = (after: number) => ({
     initial: reduce ? false : { pathLength: 0, opacity: 0 },
@@ -96,7 +99,7 @@ function SiuNote() {
 
   return (
     <AnimatePresence>
-      {!seen && (
+      {!seen && introDone && (
         <motion.div
           aria-hidden
           className="absolute left-[72%] top-[38%] select-none xl:left-[76%] text-zinc-400 transition-colors duration-300 group-hover/siu:text-signature"
