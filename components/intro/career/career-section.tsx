@@ -1,90 +1,103 @@
 "use client";
 
-import { motion, Variants } from "framer-motion";
-import CompanyMark, { XOME } from "@/components/company-mark";
 import SectionHeading from "@/components/section-heading";
+import CareerBadge, { type Role } from "./career-badge";
 
-// One short summary per role, drawn from the resume (Sep 2026).
-export const CAREER = [
-  {
-    id: "xome-sde",
-    period: "2024 - Now",
-    role: "Software Development Engineer I",
-    summary:
-      "Modernizing Xome's offer and auction platform. I build .NET microservices that serve 2M+ requests a day and ship real-time React dashboards for 16K daily users.",
-  },
-  {
-    id: "xome-intern",
-    period: "Jan - Jun 2024",
-    role: "Software Engineer Intern",
-    summary:
-      "Built responsive React interfaces and optimized MongoDB schemas and CRUD features for faster queries.",
-  },
+function Node({
+    name,
+    detail,
+    stat,
+}: {
+    name: string;
+    detail: string;
+    stat?: string;
+}) {
+    return (
+        <div className="badge-node">
+            {stat && <b>{stat}</b>}
+            {name}
+            <small>{detail}</small>
+        </div>
+    );
+}
+
+const Wire = ({ label }: { label: string }) => (
+    <div className="badge-wire">{label}</div>
+);
+
+// Drawn from the resume (Sep 2026).
+const CAREER: Role[] = [
+    {
+        id: "xome-sde",
+        role: "Software Development Engineer I",
+        period: "Jul 2024 - Now",
+        photo: "/career/current.png",
+        backTitle: "What I run",
+        back: (
+            <>
+                <Node
+                    name="xome.com"
+                    detail="React 19, daily users"
+                    stat="16K"
+                />
+                <Wire label="SignalR" />
+                <Node
+                    name=".NET 10 services"
+                    detail="API requests a day"
+                    stat="2M+"
+                />
+                <Wire label="events and data" />
+                <div className="grid grid-cols-2 gap-2">
+                    <Node name="Service Bus" detail="file pipeline" />
+                    <Node name="SQL Server" detail="with Redis" />
+                </div>
+                <p className="badge-note">
+                    Split one service into two and redesigned the database
+                    schemas.
+                </p>
+            </>
+        ),
+    },
+    {
+        id: "xome-intern",
+        role: "Software Engineer Intern",
+        period: "Jan - Jun 2024",
+        photo: "/career/intern.png",
+        past: true,
+        backTitle: "Where I started",
+        back: (
+            <>
+                <Node name="Responsive screens" detail="React and SCSS" />
+                <Wire label="CRUD features" />
+                <Node name="MongoDB" detail="better schemas, faster queries" />
+                <p className="badge-note">
+                    Six months of building and modernizing interfaces before
+                    joining full time.
+                </p>
+            </>
+        ),
+    },
 ];
 
-const EASE = [0.23, 1, 0.32, 1] as const;
-
-const reveal: Variants = {
-  hidden: { opacity: 0, filter: "blur(8px)", y: 12 },
-  show: {
-    opacity: 1,
-    filter: "blur(0px)",
-    y: 0,
-    transition: { duration: 0.7, ease: EASE },
-  },
-};
-
 const Career = () => (
-  <section
-    id="career"
-    className="relative w-full overflow-hidden bg-black font-aoboshi"
-  >
-    <div className="relative mx-auto max-w-7xl px-6 py-16 md:px-12 md:py-24">
-      {/* Heading on the left (only as wide as it needs), roles on the right.
-          1fr:2fr keeps the summaries near a 70ch measure with no dead gutter. */}
-      <div className="grid gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] lg:gap-16">
-        <SectionHeading
-          title="Career"
-          subtitle="The places I've worked and the problems I've helped solve."
-          className="mb-0 self-start lg:sticky lg:top-32"
-        />
-
-        <motion.dl
-          className="flex flex-col gap-12 lg:pt-10"
-          initial="hidden"
-          whileInView="show"
-          viewport={{ once: true, margin: "-100px" }}
-          variants={{
-            hidden: {},
-            show: { transition: { staggerChildren: 0.1 } },
-          }}
-        >
-          {CAREER.map((entry) => (
-            <motion.div
-              key={entry.id}
-              variants={reveal}
-              className="grid gap-x-8 gap-y-2 sm:grid-cols-[8rem_1fr]"
-            >
-              <dt className="career-date text-sm tabular-nums text-zinc-500 sm:pt-2">
-                {entry.period}
-              </dt>
-              <dd className="flex flex-col gap-3">
-                <h3 className="career-role text-xl tracking-tight text-zinc-100 md:text-2xl">
-                  {entry.role}{" "}
-                  <span className="whitespace-nowrap">
-                    at <CompanyMark {...XOME} />
-                  </span>
-                </h3>
-                <p className="career-summary max-w-[62ch] text-pretty text-base leading-relaxed text-zinc-400 md:text-[17px]">
-                  {entry.summary}
-                </p>
-              </dd>
-            </motion.div>
-          ))}
-        </motion.dl>
-      </div>
-    </div>
-  </section>
+    <section
+        id="career"
+        className="relative w-full overflow-hidden bg-black font-aoboshi"
+    >
+        {/* Heading beside the badges on wide screens, above them otherwise. */}
+        <div className="relative mx-auto grid max-w-7xl grid-cols-[minmax(0,1fr)] gap-6 px-6 py-16 md:px-12 md:py-24 xl:grid-cols-[minmax(0,1fr)_auto] xl:gap-16">
+            <SectionHeading
+                title="Career"
+                subtitle="The places I've worked and the problems I've helped solve."
+                className="mb-0 self-start xl:self-center"
+            />
+            <ul className="flex flex-col items-center gap-10 md:flex-row md:items-start md:justify-center md:gap-10 xl:-mt-24 xl:gap-16">
+                {CAREER.map((entry, i) => (
+                    <CareerBadge key={entry.id} entry={entry} index={i} />
+                ))}
+            </ul>
+        </div>
+    </section>
 );
 
 export default Career;
