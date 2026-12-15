@@ -82,7 +82,7 @@ const personJsonLd = {
     name: "Jagajith B",
     jobTitle: "Software Engineer",
     url: SITE_URL,
-    image: `${SITE_URL}/me-cropped.jpg`,
+    image: `${SITE_URL}/me-hills.jpg`,
     worksFor: { "@type": "Organization", name: "Xome", url: "https://www.xome.com/" },
     sameAs: [
         "https://github.com/jagajith23/",

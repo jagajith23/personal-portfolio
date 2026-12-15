@@ -199,7 +199,7 @@ export default function Footer() {
                         {/* Image Container */}
                         <div className="relative h-36 w-36 overflow-hidden rounded-lg border border-zinc-800 group-hover:border-zinc-600 transition-colors">
                             <Image
-                                src="/me-cropped.jpg"
+                                src="/me-hills.jpg"
                                 alt="Jagajith"
                                 fill
                                 className="

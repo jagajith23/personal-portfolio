@@ -136,7 +136,7 @@ function TiltAvatar() {
             className="hero-avatar relative max-lg:cursor-pointer h-20 w-20 overflow-hidden rounded-xl shadow-[0_18px_40px_-12px_rgba(0,0,0,0.8)] ring-1 ring-white/10 md:h-24 md:w-24"
           >
             <Image
-              src="/me-cropped.jpg"
+              src="/me-hills.jpg"
               alt="Portrait of Jagajith"
               fill
               sizes="96px"
