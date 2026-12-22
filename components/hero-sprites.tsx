@@ -38,7 +38,7 @@ const SPRITES: Sprite[] = [
   {
     name: "Laptop",
     px: 6,
-    place: "left-[33%] top-[17%]",
+    place: "left-[42%] top-[24%]",
     rotate: -6,
     float: { y: 8, duration: 5.2, delay: 0 },
     map: [
@@ -56,7 +56,7 @@ const SPRITES: Sprite[] = [
   {
     name: "Coffee",
     px: 6,
-    place: "left-[47%] top-[66%]",
+    place: "left-[44%] top-[74%]",
     rotate: 5,
     float: { y: 7, duration: 4.6, delay: 0.6 },
     map: [
@@ -75,7 +75,7 @@ const SPRITES: Sprite[] = [
   {
     name: "Bug",
     px: 5,
-    place: "left-[53%] top-[15%]",
+    place: "left-[67%] top-[15%]",
     rotate: 12,
     float: { y: 6, duration: 3.8, delay: 1.1 },
     map: [
@@ -94,7 +94,7 @@ const SPRITES: Sprite[] = [
   {
     name: "Floppy disk",
     px: 6,
-    place: "left-[7%] bottom-[15%]",
+    place: "left-[85%] bottom-[13%]",
     rotate: -9,
     float: { y: 9, duration: 5.8, delay: 0.3 },
     map: [
@@ -167,8 +167,15 @@ export function HeroSprites() {
             key={s.name}
             className={`pointer-events-auto absolute cursor-grab active:cursor-grabbing ${s.place} `}
             drag
-            dragMomentum={false}
+            dragMomentum
             dragElastic={0.2}
+            // Let go and it keeps gliding a little, then eases to a stop.
+            dragTransition={{
+              power: 0.35,
+              timeConstant: 420,
+              bounceStiffness: 140,
+              bounceDamping: 18,
+            }}
             initial={reduce ? false : { scale: 0, rotate: s.rotate - 25 }}
             animate={
               introDone

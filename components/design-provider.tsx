@@ -5,6 +5,7 @@ import {
   createContext,
   useCallback,
   useContext,
+  useEffect,
   useSyncExternalStore,
 } from "react";
 
@@ -22,6 +23,18 @@ type DesignContextValue = {
 const DesignContext = createContext<DesignContextValue | null>(null);
 
 const listeners = new Set<() => void>();
+
+// A view transition commits the new theme a beat after the click (the browser
+// snapshots the page first). A second click in that gap used to read the old
+// theme and flip to the same one, so it did nothing. Remember the theme we are
+// heading to, and settle any reveal still running so the next one starts clean.
+let pendingDesign: Design | null = null;
+let activeTransition: ViewTransition | null = null;
+// Each change gets a number; a late callback from a superseded one is ignored.
+let latestChange = 0;
+// When the toggle was last tapped. Continuous tapping keeps pushing it forward.
+let lastTapAt = -Infinity;
+const REVEAL_COOLDOWN_MS = 1200;
 
 function readStoredDesign(): Design {
   try {
@@ -58,12 +71,25 @@ export function DesignProvider({ children }: { children: React.ReactNode }) {
   );
 
   const setDesign = useCallback((d: Design, origin?: Origin) => {
+    pendingDesign = d;
+    const change = ++latestChange;
+    // Within the cooldown of the previous tap (or while a reveal is running)
+    // the change is instant. Otherwise every second tap of a burst would start
+    // a new full-page snapshot.
+    const now = performance.now();
+    const interrupting =
+      activeTransition !== null || now - lastTapAt < REVEAL_COOLDOWN_MS;
+    lastTapAt = now;
+    activeTransition?.skipTransition();
+    activeTransition = null;
     const commit = () => {
+      if (change !== latestChange) return;
       try {
         localStorage.setItem("design", d);
       } catch {}
       applyAttribute(d);
       listeners.forEach((l) => l());
+      if (pendingDesign === d) pendingDesign = null;
     };
 
     // Only a pointer click on the toggle passes an origin. Keyboard and
@@ -71,7 +97,10 @@ export function DesignProvider({ children }: { children: React.ReactNode }) {
     const reduce = window.matchMedia(
       "(prefers-reduced-motion: reduce)",
     ).matches;
-    if (!origin || reduce || !document.startViewTransition) {
+    // Tapping again mid-reveal swaps the theme at once. Stacking a fresh
+    // full-page snapshot on top of a running one, tap after tap, exhausts
+    // the renderer (it crashed in the embedded browser).
+    if (!origin || reduce || interrupting || !document.startViewTransition) {
       commit();
       return;
     }
@@ -102,6 +131,12 @@ export function DesignProvider({ children }: { children: React.ReactNode }) {
     const transition = document.startViewTransition(() => {
       flushSync(commit);
     });
+    activeTransition = transition;
+    transition.finished
+      .catch(() => {})
+      .finally(() => {
+        if (activeTransition === transition) activeTransition = null;
+      });
     transition.ready
       .then(() => {
         document.documentElement.animate(
@@ -112,7 +147,7 @@ export function DesignProvider({ children }: { children: React.ReactNode }) {
             ],
           },
           {
-            duration: 1200,
+            duration: 900,
             easing: "cubic-bezier(0.22, 1, 0.36, 1)",
             pseudoElement: "::view-transition-new(root)",
           },
@@ -123,10 +158,37 @@ export function DesignProvider({ children }: { children: React.ReactNode }) {
 
   const toggle = useCallback(
     (origin?: Origin) => {
-      setDesign(readStoredDesign() === "brutal" ? "refined" : "brutal", origin);
+      const current = pendingDesign ?? readStoredDesign();
+      setDesign(current === "brutal" ? "refined" : "brutal", origin);
     },
     [setDesign],
   );
+
+  // While a reveal runs, the browser paints snapshots over the page and the
+  // live DOM can't be hit-tested: elementFromPoint returns <html>, so a tap on
+  // the toggle never reaches the button and it feels dead until the reveal
+  // ends. Taps that land on <html> mid-reveal are matched to the toggle by
+  // position instead.
+  useEffect(() => {
+    const onPointerDown = (e: PointerEvent) => {
+      if (!activeTransition || e.button !== 0) return;
+      if (e.target !== document.documentElement) return;
+      for (const el of document.querySelectorAll(".design-toggle")) {
+        const r = el.getBoundingClientRect();
+        if (
+          e.clientX >= r.left &&
+          e.clientX <= r.right &&
+          e.clientY >= r.top &&
+          e.clientY <= r.bottom
+        ) {
+          toggle({ x: r.left + r.width / 2, y: r.top + r.height / 2 });
+          return;
+        }
+      }
+    };
+    window.addEventListener("pointerdown", onPointerDown, true);
+    return () => window.removeEventListener("pointerdown", onPointerDown, true);
+  }, [toggle]);
 
   return (
     <DesignContext.Provider value={{ design, toggle, setDesign }}>
