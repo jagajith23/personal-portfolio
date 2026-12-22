@@ -51,9 +51,14 @@ const CAREER: Role[] = [
                     <Node name="Service Bus" detail="file pipeline" />
                     <Node name="SQL Server" detail="with Redis" />
                 </div>
+                <div className="mt-2">
+                    <Node
+                        name="Legacy Python platform"
+                        detail="Flask and Celery, I run it solo"
+                    />
+                </div>
                 <p className="badge-note">
-                    Split one service into two and redesigned the database
-                    schemas.
+                    Split one service into two.
                 </p>
             </>
         ),
