@@ -63,6 +63,8 @@ const SENSE = [-168, -150, -131, -112, -90, -68, -49, -30, -12].map(
 // middle of the curls) and they rest again a little further out.
 const SENSE_ON = 0.6;
 const SENSE_OFF = 0.68;
+// Distance above the curls is multiplied by this, shrinking the range upward.
+const SENSE_TOP_SQUEEZE = 2;
 
 // Whether the SIUUU has played. Listened for here as well as stored, because
 // the terminal and the palette can set it off too.
@@ -167,10 +169,13 @@ export default function HeroDoodle({ className }: { className?: string }) {
       lookY.set((dy / dist) * reach * LOOK);
 
       // Curls are centred ~48% across, ~24% down.
+      // Above the head the range is cut short (the page's top bar is right
+      // there), so distance up counts for more than distance down.
+      const upDy = e.clientY - (r.top + r.height * 0.24);
       const near =
         Math.hypot(
           e.clientX - (r.left + r.width * 0.48),
-          e.clientY - (r.top + r.height * 0.24),
+          upDy < 0 ? upDy * SENSE_TOP_SQUEEZE : upDy,
         ) / r.width;
       setSense((on) => (on ? near < SENSE_OFF : near < SENSE_ON));
     };
