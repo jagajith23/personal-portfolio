@@ -240,7 +240,7 @@ export default function Footer() {
                 bottom-20
                 md:bottom-0
                 md:translate-y-[8%]
-                text-[15vw]
+                text-[length:min(15vw,12rem)]
                 leading-[0.8]
                 font-bold
                 text-zinc-900
