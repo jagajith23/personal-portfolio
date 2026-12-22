@@ -28,7 +28,7 @@ export default function NotFound() {
                     <p className="font-wind-song text-2xl font-semibold text-zinc-400 md:text-3xl">
                         Wrong universe
                     </p>
-                    <h1 className="text-3xl font-semibold tracking-[0.04em] text-zinc-100 md:text-5xl">
+                    <h1 className="text-3xl font-semibold tracking-[-0.02em] text-zinc-100 md:text-5xl">
                         Lost in the multiverse
                     </h1>
                     <p className="max-w-xl text-pretty text-lg leading-relaxed text-zinc-300">

@@ -71,7 +71,7 @@ export default function Hero() {
             <p className="font-wind-song text-2xl font-semibold text-zinc-400 md:text-3xl">
               Hey, I am
             </p>
-            <h1 className="text-4xl font-semibold tracking-[0.04em] text-zinc-100 md:text-6xl">
+            <h1 className="text-4xl font-semibold tracking-[-0.02em] text-zinc-100 md:text-6xl">
               Jagajith B
             </h1>
             <p className="max-w-xl text-pretty text-lg leading-relaxed text-zinc-300 md:text-xl">

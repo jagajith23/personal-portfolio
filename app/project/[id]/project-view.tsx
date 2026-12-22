@@ -136,7 +136,7 @@ export default function ProjectView({ id }: { id: string }) {
 
                     <motion.h1
                         variants={fadeInUp}
-                        className="text-4xl md:text-6xl font-bold tracking-tight mb-6"
+                        className="text-4xl md:text-6xl font-bold tracking-[-0.02em] mb-6"
                     >
                         {project.title}
                     </motion.h1>

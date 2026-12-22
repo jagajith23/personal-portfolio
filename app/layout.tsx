@@ -94,6 +94,7 @@ const personJsonLd = {
 const bricolage = Bricolage_Grotesque({
     variable: "--font-bricolage",
     subsets: ["latin"],
+    axes: ["opsz"],
 });
 
 // Runs while the HTML is still being read, so the first paint already has the

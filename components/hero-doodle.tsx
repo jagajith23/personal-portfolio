@@ -148,10 +148,22 @@ export default function HeroDoodle({ className }: { className?: string }) {
   const lookX = useSpring(useMotionValue(0), spring);
   const lookY = useSpring(useMotionValue(0), spring);
   const [sense, setSense] = useState(false);
+  // The spider-sense stays off until the portrait has finished drawing, so a
+  // cursor already resting near the curls can't set it off mid-sketch. The
+  // sketch is paused behind the intro, so the wait starts when that lifts.
+  const introDone = useIntroDone();
+  const [drawn, setDrawn] = useState(false);
+
+  useEffect(() => {
+    if (!introDone) return;
+    const t = window.setTimeout(() => setDrawn(true), (PUPILS_IN + 0.4) * 1000);
+    return () => window.clearTimeout(t);
+  }, [introDone]);
 
   useEffect(() => {
     if (
       reduce ||
+      !drawn ||
       !window.matchMedia("(hover: hover) and (pointer: fine)").matches
     )
       return;
@@ -182,7 +194,7 @@ export default function HeroDoodle({ className }: { className?: string }) {
 
     window.addEventListener("pointermove", onMove, { passive: true });
     return () => window.removeEventListener("pointermove", onMove);
-  }, [reduce, lookX, lookY]);
+  }, [reduce, drawn, lookX, lookY]);
 
   return (
     <div
@@ -214,6 +226,18 @@ export default function HeroDoodle({ className }: { className?: string }) {
           />
         ))}
         <g className="hero-doodle-sense" data-on={sense} aria-hidden>
+          {/* Each line is drawn twice, a blue copy nudged behind the red one,
+              like a misregistered print (the comics' tingle, the suit's two
+              colours). */}
+          {SENSE.map((d, i) => (
+            <path
+              key={`echo-${i}`}
+              d={d}
+              pathLength={1}
+              className="hero-doodle-sense-echo"
+              style={{ "--i": i } as React.CSSProperties}
+            />
+          ))}
           {SENSE.map((d, i) => (
             <path
               key={i}

@@ -70,7 +70,7 @@ const About = () => {
                 <SectionHeading title="About" />
 
                 <div ref={containerRef} className="relative">
-                    <p className="flex flex-wrap text-4xl font-bold tracking-tighter md:text-5xl 2xl:text-7xl">
+                    <p className="flex flex-wrap text-4xl font-semibold tracking-[-0.02em] md:text-5xl 2xl:text-7xl">
                         {words.map((word, i) => {
                             const start = i / words.length;
                             const end = start + 1 / words.length;

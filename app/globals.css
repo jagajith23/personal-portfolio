@@ -65,6 +65,17 @@ body {
   font-family: var(--font-sans), sans-serif;
 }
 
+/* Display type. Aoboshi One ships one weight, so anything set heavier than
+   regular was a browser-faked bold (smeared, crowded glyphs). Headings and any
+   text that asks for weight get Bricolage Grotesque, which has real weights;
+   running copy stays in Aoboshi. WindSong script is left alone. */
+:where(h1, h2, h3, h4, .font-medium, .font-semibold, .font-bold):not(
+    .font-wind-song
+  ) {
+  font-family: var(--font-bricolage), sans-serif;
+  font-optical-sizing: auto;
+}
+
 /* -------------------------------------------------------
    Intro screen, see components/intro-screen.tsx
    Hidden unless <html> says this visit plays it.
@@ -692,6 +703,9 @@ body {
    offset draws it on. Per-stroke delay/duration come from inline styles.
 ------------------------------------------------------- */
 .hero-doodle {
+  /* The suit's two colours: red lines with a blue echo, spider-sense only. */
+  --spidey-red: #e8222f;
+  --spidey-blue: #3b6cf5;
   color: #71717a;
   transition:
     color 300ms ease,
@@ -715,9 +729,20 @@ body {
     doodle-pupils-in 0.4s cubic-bezier(0.23, 1, 0.32, 1) both,
     doodle-blink 6s ease-in-out infinite;
 }
+/* The footer copy is not sketched on: fully drawn, the eyes only blink. */
+.hero-doodle-still path {
+  animation: none;
+  stroke-dashoffset: 0;
+  opacity: 1;
+}
+.hero-doodle-still .hero-doodle-pupils {
+  animation: doodle-blink 6s ease-in-out infinite;
+}
+/* On hover the line brightens a step rather than taking a colour, so the
+   red and blue sense lines are the only colour on the portrait. */
 @media (hover: hover) and (pointer: fine) {
   .hero-doodle:hover {
-    color: var(--color-signature);
+    color: #a1a1aa;
   }
 }
 /* Spider-sense: wavy lines that draw in around the curls when the cursor
@@ -727,11 +752,16 @@ body {
   transform-origin: 47.7% 24%;
 }
 .hero-doodle .hero-doodle-sense path {
-  stroke: var(--color-signature);
+  stroke: var(--spidey-red);
   stroke-dashoffset: 1;
   opacity: 0;
   animation: none;
   transition: opacity 150ms ease;
+}
+/* The blue copy sits a hair down and to the right of the red line. */
+.hero-doodle .hero-doodle-sense .hero-doodle-sense-echo {
+  stroke: var(--spidey-blue);
+  transform: translate(7px, 5px);
 }
 .hero-doodle .hero-doodle-sense[data-on="true"] {
   animation: sense-tingle 0.28s steps(1) infinite;
@@ -1199,10 +1229,11 @@ body {
   stroke-width: 9;
   filter: drop-shadow(5px 5px 0 var(--bru-accent));
 }
-@media (hover: hover) and (pointer: fine) {
-  [data-design="brutal"] .hero-doodle:hover {
-    color: var(--accent-signature);
-  }
+
+/* The yellow echo already trails down and to the right, so the sense lines'
+   blue echo goes the other way, up and to the left, and stays legible. */
+[data-design="brutal"] .hero-doodle .hero-doodle-sense .hero-doodle-sense-echo {
+  transform: translate(-8px, -6px);
 }
 
 [data-design="brutal"] .multiverse-b {

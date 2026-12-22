@@ -8,28 +8,38 @@ import DesignToggle from "@/components/design-toggle";
 import { useIntroDone } from "../use-intro-done";
 import { EASE_OUT } from "@/lib/motion";
 
+// w: the widest the drawing gets while it spins, in px. dx: how far right of
+// the frame's centre it sits. Equal 48px slots would leave the gaps between
+// icons uneven (a thin badge next to a wide atom), so each slot is sized to
+// its drawing instead and the space between drawings comes out the same.
 const LINKS = [
-    { id: "about", label: "About" },
-    { id: "career", label: "Career" },
-    { id: "projects", label: "Projects" },
-    { id: "skills", label: "Skills" },
-    { id: "contact", label: "Contact" },
+    { id: "about", label: "About", w: 32, dx: 0 },
+    { id: "career", label: "Career", w: 20, dx: 0 },
+    { id: "projects", label: "Projects", w: 22, dx: 2 },
+    { id: "skills", label: "Skills", w: 34, dx: 0 },
+    { id: "contact", label: "Contact", w: 30, dx: 0 },
 ] as const;
 
 // Each icon is a turntable sprite sheet: 12 frames of 48px in a row.
 const FRAMES = 12;
 const SIZE = 48;
 const SPIN_MS = 750;
+const ICON_PAD = 8; // clear space either side of each drawing
 
 function NavItem({
     id,
     label,
+    w,
+    dx,
     active,
 }: {
     id: string;
     label: string;
+    w: number;
+    dx: number;
     active: boolean;
 }) {
+    const inset = (w + ICON_PAD * 2 - SIZE) / 2;
     const sprite = useRef<HTMLSpanElement>(null);
     const running = useRef<Animation | null>(null);
     const reduce = useReducedMotion();
@@ -75,9 +85,8 @@ function NavItem({
                 onMouseEnter={spin}
                 onFocus={spin}
                 className={`nav-dock-btn group relative z-10 flex cursor-pointer items-center rounded-[999px] outline-none focus-visible:ring-2 focus-visible:ring-white/40 transition-transform duration-150 ease-out active:scale-[0.96] ${
-                    // The sprites are narrower than their 48px frames, so idle
-                    // icons drop the side padding the pill needs.
-                    active ? "px-1" : "sm:px-0 px-1"
+                    // The pill gets a little extra room round the drawing.
+                    active ? "px-1" : "px-0"
                 }`}
             >
                 <span
@@ -85,6 +94,8 @@ function NavItem({
                     aria-hidden
                     className="nav-sprite block size-12 shrink-0"
                     style={{
+                        marginLeft: inset - dx,
+                        marginRight: inset + dx,
                         backgroundImage: `url(/nav-icons/${id}.png)`,
                         backgroundSize: `${SIZE * FRAMES}px ${SIZE}px`,
                         imageRendering: "pixelated",
@@ -187,12 +198,16 @@ const Navbar = () => {
 
                 <div className="hidden sm:block h-4 w-px bg-white/10 shrink-0" />
 
-                <ul className="relative flex flex-1 items-center justify-between font-aoboshi sm:flex-none sm:justify-start sm:gap-0.5">
+                {/* On phones the list dissolves into the bar, so the icons and the
+                    toggle share one even spread. */}
+                <ul className="contents font-aoboshi sm:relative sm:flex sm:items-center sm:gap-0.5">
                     {LINKS.map((link) => (
                         <NavItem
                             key={link.id}
                             id={link.id}
                             label={link.label}
+                            w={link.w}
+                            dx={link.dx}
                             active={activeTab === link.id}
                         />
                     ))}
@@ -200,7 +215,7 @@ const Navbar = () => {
 
                 <div className="hidden sm:block h-4 w-px bg-white/10 shrink-0" />
 
-                <div className="grid size-12 shrink-0 place-items-center">
+                <div className="grid h-12 w-9 shrink-0 place-items-center sm:w-12">
                     <DesignToggle />
                 </div>
             </nav>
