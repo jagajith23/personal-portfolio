@@ -109,7 +109,7 @@ export default function MemeTrail() {
             <div className="max-w-7xl mx-auto px-6 md:px-12 mb-12 relative z-10">
                 <SectionHeading
                     title="After Hours"
-                    subtitle="Move your cursor around."
+                    subtitle="Wave your cursor around and see what turns up."
                     className="mb-0"
                 />
             </div>
@@ -133,11 +133,16 @@ export default function MemeTrail() {
                 <div className="meme-edge-fade pointer-events-none absolute top-0 left-0 w-full h-32 bg-linear-to-b from-black via-black/70 to-transparent z-30" />
                 <div className="meme-edge-fade pointer-events-none absolute bottom-0 left-0 w-full h-32 bg-linear-to-t from-black via-black/70 to-transparent z-30" />
                 <div className="absolute inset-0 z-0">
-                    <div className="absolute inset-0 bg-[radial-gradient(#e5e7eb20_2px,transparent_1px)] bg-size-[48px_48px]" />
+                    <div className="meme-dots absolute inset-0 bg-[radial-gradient(#e5e7eb20_2px,transparent_1px)] bg-size-[48px_48px]" />
                 </div>
-                <p className="relative z-10 pointer-events-none text-zinc-500 font-bold text-6xl md:text-8xl opacity-30 select-none tracking-tighter mix-blend-color-dodge">
-                    CHAOS
-                </p>
+                <div className="relative z-10 pointer-events-none flex flex-col items-center gap-4 select-none">
+                    <p className="text-zinc-500 font-bold text-5xl md:text-7xl opacity-30 tracking-tighter mix-blend-color-dodge">
+                        GROUP CHAT
+                    </p>
+                    <p className="meme-hint text-zinc-500 text-sm tracking-tight">
+                        Move around, or click, to send one.
+                    </p>
+                </div>
 
                 <AnimatePresence mode="popLayout">
                     {trail.map((item) => (

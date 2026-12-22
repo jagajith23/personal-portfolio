@@ -1167,6 +1167,15 @@ body {
   display: none !important;
 }
 
+/* After Hours dots: the refined ones are pale on black, so on paper they
+   disappear. The same grid, in faint ink instead. */
+[data-design="brutal"] .meme-dots {
+  background-image: radial-gradient(
+    rgba(10, 10, 10, 0.16) 2px,
+    transparent 1px
+  ) !important;
+}
+
 /* Footer giant name: no synthetic bold (Aoboshi only ships regular). Safari's
    fake bold leaves jagged overlaps on glyph terminals at this size. */
 .footer-watermark {
