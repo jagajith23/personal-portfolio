@@ -13,9 +13,9 @@ import { useIntroDone } from "./use-intro-done";
 const PALETTE: Record<string, string> = {
   // Ink, paper and screen swap with the theme (see .pixel-sprite-art): on a
   // dark page an ink outline would vanish.
-  k: "var(--px-k)",
-  w: "var(--px-w)",
-  g: "var(--px-g)",
+  k: "var(--px-k, #f2efe6)",
+  w: "var(--px-w, #d6d3c8)",
+  g: "var(--px-g, #16161a)",
   y: "#ffd400", // yellow
   b: "#7a4a21", // coffee
   s: "#b8b4a8", // steam
@@ -32,8 +32,6 @@ type Sprite = {
   place: string;
   rotate: number;
   float: { y: number; duration: number; delay: number };
-  /** Only in brutalist mode: the dark page already has its stars. */
-  brutalOnly?: boolean;
 };
 
 const SPRITES: Sprite[] = [
@@ -76,7 +74,6 @@ const SPRITES: Sprite[] = [
   },
   {
     name: "Bug",
-    brutalOnly: true,
     px: 5,
     place: "left-[53%] top-[15%]",
     rotate: 12,
@@ -96,7 +93,6 @@ const SPRITES: Sprite[] = [
   },
   {
     name: "Floppy disk",
-    brutalOnly: true,
     px: 6,
     place: "left-[7%] bottom-[15%]",
     rotate: -9,
@@ -169,7 +165,7 @@ export function HeroSprites() {
         {SPRITES.map((s, i) => (
           <motion.div
             key={s.name}
-            className={`pointer-events-auto absolute cursor-grab active:cursor-grabbing ${s.place} ${s.brutalOnly ? "pixel-brutal-only" : ""}`}
+            className={`pointer-events-auto absolute cursor-grab active:cursor-grabbing ${s.place} `}
             drag
             dragMomentum={false}
             dragElastic={0.2}

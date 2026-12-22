@@ -1,3 +1,5 @@
+import { getScrollEngine } from "@/lib/scroll-engine";
+
 export const smoothScrollTo = (targetId: string) => {
     const element = document.querySelector(targetId);
     if (!element) return;
@@ -24,6 +26,19 @@ export const smoothScrollTo = (targetId: string) => {
         offsetPosition = Math.min(headingScroll, centerScroll);
     }
     offsetPosition = Math.max(0, offsetPosition);
+
+    // Through the page's own smooth scroller when it is running, so nav jumps
+    // have the same feel as the wheel and the two never fight over the scroll.
+    const engine = getScrollEngine();
+    if (engine) {
+        engine.scrollTo(offsetPosition, {
+            duration: 1.3,
+            // Ease in and out gently: a long, soft landing, no sudden launch.
+            easing: (t: number) =>
+                t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2,
+        });
+        return;
+    }
 
     const duration = 1500;
     const start = window.scrollY;

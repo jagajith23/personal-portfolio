@@ -12,6 +12,7 @@ import Footer from "@/components/footer";
 import MemeTrail from "@/components/meme-trail";
 import { DesignProvider } from "@/components/design-provider";
 import FunZone from "@/components/fun/fun-zone";
+import { setScrollEngine } from "@/lib/scroll-engine";
 
 const Index = () => {
     useEffect(() => {
@@ -20,6 +21,7 @@ const Index = () => {
             return;
 
         const lenis = new Lenis();
+        setScrollEngine(lenis);
         let frame = 0;
 
         const raf = (time: number) => {
@@ -31,6 +33,7 @@ const Index = () => {
 
         return () => {
             cancelAnimationFrame(frame);
+            setScrollEngine(null);
             lenis.destroy();
         };
     }, []);

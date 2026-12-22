@@ -1,5 +1,6 @@
 "use client";
 
+import { revealInView } from "@/lib/motion";
 import {
   AnimatePresence,
   motion,
@@ -252,6 +253,7 @@ export default function SkillsVelocity() {
         {/* Both views live here permanently. The active one is in flow; the
             other is stacked on top (absolute), invisible and inert. The
             wrapper animates between their measured heights. */}
+        <motion.div {...revealInView(1)}>
         <motion.div
           id="skills-content"
           className="relative overflow-hidden"
@@ -318,6 +320,7 @@ export default function SkillsVelocity() {
           >
             <SkillsGrid visible={showAll} />
           </div>
+        </motion.div>
         </motion.div>
       </div>
     </section>

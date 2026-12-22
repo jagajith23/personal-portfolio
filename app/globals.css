@@ -1294,6 +1294,15 @@ body {
 /* Theme switch: the new page is revealed by a clip-path circle (see
    design-provider.tsx), so turn off the default crossfade and stack the
    snapshots instead. */
+/* The overlay would otherwise swallow every tap until the reveal ends, so the
+   toggle felt dead for a while. Input falls through to the live page. */
+::view-transition,
+::view-transition-group(*),
+::view-transition-image-pair(*),
+::view-transition-old(*),
+::view-transition-new(*) {
+  pointer-events: none;
+}
 ::view-transition-old(root),
 ::view-transition-new(root) {
   animation: none;
@@ -1360,9 +1369,9 @@ body {
 }
 /* Sprites: coloured parts stay put; outline and body swap with the theme. */
 .pixel-sprite-art {
-  --px-k: #e8e6df;
-  --px-w: #2b2b30;
-  --px-g: #101012;
+  --px-k: #f2efe6;
+  --px-w: #d6d3c8;
+  --px-g: #16161a;
   filter: drop-shadow(3px 3px 0 rgb(0 0 0 / 0.5));
 }
 [data-design="brutal"] .pixel-sprite-art {
@@ -1372,8 +1381,8 @@ body {
   filter: drop-shadow(3px 3px 0 var(--bru-ink));
 }
 
-/* The dark theme already has its star sky, so it only gets two props
-   and no dust. Brutalist has the plain paper and gets all of it. */
+/* The dark theme already has its star sky, so it gets no dust. Brutalist has
+   the plain paper and gets the dust as well. */
 html:not([data-design="brutal"]) .pixel-brutal-only {
   display: none;
 }

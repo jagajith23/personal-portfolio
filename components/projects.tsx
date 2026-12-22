@@ -6,22 +6,16 @@ import MagneticButton from "./magnetic-button";
 import ProjectMedia from "./project-media";
 import SectionHeading from "./section-heading";
 import { Project, PROJECTS } from "@/app/constants";
+import { EASE_OUT, revealVariants } from "@/lib/motion";
 
-const EASE = [0.16, 1, 0.3, 1] as const;
+const EASE = EASE_OUT;
 
 // First project is featured full-width; the rest sit in a 2-column grid.
 // Collapsed view = featured + one row (3 projects, as before).
 const [FEATURED, ...REST] = PROJECTS;
 const VISIBLE_REST = 2;
 
-const cardVariants: Variants = {
-    hidden: { opacity: 0, y: 40 },
-    visible: (i: number) => ({
-        opacity: 1,
-        y: 0,
-        transition: { duration: 0.5, delay: i * 0.08, ease: EASE },
-    }),
-};
+const cardVariants: Variants = revealVariants;
 
 const ProjectSection = () => {
     const [showAll, setShowAll] = useState(false);

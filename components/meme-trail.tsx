@@ -3,6 +3,7 @@
 import { AnimatePresence, motion } from "framer-motion";
 import React, { useEffect, useRef, useState } from "react";
 import SectionHeading from "./section-heading";
+import { revealInView } from "@/lib/motion";
 
 const MEMES = [
     "/memes/meme-01.webp",
@@ -115,7 +116,8 @@ export default function MemeTrail() {
             </div>
 
             {/* Interactive Area */}
-            <div
+            <motion.div
+                {...revealInView(1)}
                 onPointerMove={handlePointerMove}
                 onPointerDown={handlePointerDown}
                 className="
@@ -188,7 +190,7 @@ export default function MemeTrail() {
                         </motion.div>
                     ))}
                 </AnimatePresence>
-            </div>
+            </motion.div>
         </section>
     );
 }
