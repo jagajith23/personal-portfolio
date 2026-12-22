@@ -1305,3 +1305,75 @@ body {
 ::view-transition-new(root) {
   z-index: 2;
 }
+
+/* -------------------------------------------------------
+   Hero pixel dust: a dotted field along the bottom edge with coloured
+   squares scattered through it (see hero-sprites.tsx).
+------------------------------------------------------- */
+.pixel-dust {
+  --pd-dot: rgb(255 255 255 / 0.13);
+  --pd-a: var(--accent-signature);
+  --pd-b: #60a5fa;
+  --pd-n: rgb(255 255 255 / 0.4);
+}
+[data-design="brutal"] .pixel-dust {
+  --pd-dot: rgb(10 10 10 / 0.14);
+  --pd-a: #ffd400;
+  --pd-b: #2f5bff;
+  --pd-n: rgb(10 10 10 / 0.4);
+}
+.pixel-dust-grid {
+  background-image: radial-gradient(var(--pd-dot) 1.2px, transparent 1.4px);
+  background-size: 8px 8px;
+  -webkit-mask-image: linear-gradient(to top, #000 10%, transparent);
+  mask-image: linear-gradient(to top, #000 10%, transparent);
+}
+.pixel-dust-speck {
+  position: absolute;
+  display: block;
+}
+.pixel-dust-a {
+  background: var(--pd-a);
+}
+.pixel-dust-b {
+  background: var(--pd-b);
+}
+.pixel-dust-n {
+  background: var(--pd-n);
+}
+@keyframes pixel-twinkle {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.15;
+  }
+}
+.pixel-dust-twinkle {
+  animation: pixel-twinkle 2.6s steps(2, end) infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .pixel-dust-twinkle {
+    animation: none;
+  }
+}
+/* Sprites: coloured parts stay put; outline and body swap with the theme. */
+.pixel-sprite-art {
+  --px-k: #e8e6df;
+  --px-w: #2b2b30;
+  --px-g: #101012;
+  filter: drop-shadow(3px 3px 0 rgb(0 0 0 / 0.5));
+}
+[data-design="brutal"] .pixel-sprite-art {
+  --px-k: #0a0a0a;
+  --px-w: #fffdf6;
+  --px-g: #27272a;
+  filter: drop-shadow(3px 3px 0 var(--bru-ink));
+}
+
+/* The dark theme already has its star sky, so it only gets two props
+   and no dust. Brutalist has the plain paper and gets all of it. */
+html:not([data-design="brutal"]) .pixel-brutal-only {
+  display: none;
+}

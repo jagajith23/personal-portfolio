@@ -17,6 +17,7 @@ import { emitFun } from "./fun/fun-events";
 import HeroDoodle from "./hero-doodle";
 import { useIntroDone } from "./use-intro-done";
 import StarSky from "./star-sky";
+import { HeroSprites, PixelDust } from "./hero-sprites";
 
 const RESUME_URL = "/Jagajith B Software Engineer Resume.pdf";
 
@@ -50,6 +51,8 @@ export default function Hero() {
       className="relative flex min-h-[100dvh] w-full items-center overflow-hidden bg-black px-6 font-aoboshi lg:px-12"
     >
       <StarSky />
+      <PixelDust />
+      <HeroSprites />
       <div className="ambient-glow pointer-events-none absolute left-1/2 top-1/3 h-80 w-80 -translate-x-1/2 rounded-full bg-signature/5 blur-[140px]" />
 
       <motion.div
