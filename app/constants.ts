@@ -182,7 +182,7 @@ export const PROJECTS: Project[] = [
       video: clip("auction-legacy-brutal"),
       cover: clip("auction-legacy-brutal-card"),
     },
-    link: { label: "Visit", url: "https://www.xome.com/" },
+    link: { label: "Live on xome.com", url: "https://www.xome.com/" },
     tag: "Internal",
     details: {
       role: "Software Development Engineer I",
