@@ -1435,6 +1435,21 @@ body {
   mask-image: none;
 }
 
+/* Skills: a mouse over a row brings up the project's clip and a View badge,
+   and the whole row opens the project (components/skill-preview.tsx). */
+@media (hover: hover) and (pointer: fine) {
+  [data-preview] > li {
+    cursor: pointer;
+  }
+}
+/* Ink on the brutalist clips, which are mostly yellow. */
+[data-design="brutal"] .skill-preview-view {
+  border-radius: 0;
+  background: var(--bru-ink);
+  color: var(--bru-paper);
+  box-shadow: 4px 4px 0 var(--bru-accent);
+}
+
 /* Footer giant name: no synthetic bold (Aoboshi only ships regular). Safari's
    fake bold leaves jagged overlaps on glyph terminals at this size. */
 .footer-watermark {

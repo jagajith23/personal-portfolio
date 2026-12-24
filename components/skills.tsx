@@ -12,6 +12,7 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { Pause, Play } from "@phosphor-icons/react";
 import SectionHeading from "./section-heading";
+import { SkillPreview, useSkillPreview } from "./skill-preview";
 import { PROJECTS, projectPath } from "@/app/constants";
 import { revealInView } from "@/lib/motion";
 import {
@@ -68,6 +69,7 @@ const projectById = (id: number) => {
 const MODERNIZED = projectById(2);
 const RIDERS = projectById(1);
 const LEGACY = projectById(7);
+const PREVIEWED = [MODERNIZED, RIDERS, LEGACY];
 
 /** What I work in most, each with the project that shows it best. */
 const CORE = [
@@ -115,6 +117,7 @@ const ALSO_USED: { name: string; icon?: string }[] = [
 ];
 
 export default function Skills() {
+  const { listProps, rowProps, preview } = useSkillPreview();
   return (
     <section
       id="skills"
@@ -124,11 +127,13 @@ export default function Skills() {
 
       <motion.ul
         {...revealInView(1)}
+        {...listProps}
         className="grid grid-cols-1 border-b border-zinc-800 md:grid-cols-2 md:gap-x-12"
       >
         {CORE.map((skill) => (
           <li
             key={skill.name}
+            {...rowProps(skill.project)}
             className="flex flex-wrap items-center gap-x-4 border-t border-zinc-800 py-3 max-sm:pb-0"
           >
             <span aria-hidden className="h-7 w-7 shrink-0">
@@ -153,6 +158,7 @@ export default function Skills() {
           </li>
         ))}
       </motion.ul>
+      <SkillPreview projects={PREVIEWED} {...preview} />
 
       <motion.div {...revealInView(2)} className="mt-10">
         <AlsoUsed />
