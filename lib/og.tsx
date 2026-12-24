@@ -49,12 +49,35 @@ type CardProps = {
     kicker?: string;
     body?: string;
     imageUrl?: string;
+    /** A photo is framed on its centre; a screen recording on its top left. */
+    imageFocus?: "center" | "top-left";
+    /** The line along the bottom. Defaults to the name and role. */
+    footer?: string;
 };
 
-export async function ogCard({ title, kicker, body, imageUrl }: CardProps) {
+/** The site-wide card: photo, name, role and what I work on. */
+export function homeCard() {
+    return ogCard({
+        title: "Jagajith B",
+        kicker: "Software Engineer at Xome",
+        body: "Modernizing the offer and auction platform behind xome.com.",
+        imageUrl: "/me-hills.jpg",
+        imageFocus: "center",
+        footer: new URL(SITE_URL).host,
+    });
+}
+
+export async function ogCard({
+    title,
+    kicker,
+    body,
+    imageUrl,
+    imageFocus = "top-left",
+    footer = "Jagajith B · Software Engineer",
+}: CardProps) {
     const host = new URL(SITE_URL).host;
     const poster = imageUrl ? await posterDataUri(imageUrl) : null;
-    const text = `${title}${kicker ?? ""}${body ?? ""}Jagajith B Software Engineer ${host}`;
+    const text = `${title}${kicker ?? ""}${body ?? ""}${footer}${host}`;
     const font = await loadFont(text);
 
     return new ImageResponse(
@@ -129,7 +152,7 @@ export async function ogCard({ title, kicker, body, imageUrl }: CardProps) {
                         }}
                     >
                         <div style={{ width: 40, height: 3, background: ACCENT, display: "flex" }} />
-                        Jagajith B · Software Engineer
+                        {footer}
                     </div>
                 </div>
 
@@ -151,7 +174,11 @@ export async function ogCard({ title, kicker, body, imageUrl }: CardProps) {
                             alt=""
                             width={480}
                             height={480}
-                            style={{ objectFit: "cover", objectPosition: "0% 0%" }}
+                            style={{
+                                objectFit: "cover",
+                                objectPosition:
+                                    imageFocus === "center" ? "50% 50%" : "0% 0%",
+                            }}
                         />
                     </div>
                 )}
