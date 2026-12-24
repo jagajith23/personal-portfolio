@@ -211,7 +211,7 @@ export default function MusicWidget() {
 
                         <div className="h-0.5 w-full bg-zinc-800 rounded-full overflow-hidden">
                             <motion.div
-                                className="h-full bg-signature"
+                                className="h-full bg-signature-fill"
                                 style={{ width: `${progress}%` }}
                                 animate={{ width: `${progress}%` }}
                                 transition={{ duration: 0.1, ease: "linear" }}

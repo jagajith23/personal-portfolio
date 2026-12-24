@@ -263,7 +263,7 @@ export default function MysticPlayground() {
                             <button
                                 type="button"
                                 onClick={run}
-                                className="playground-run inline-flex items-center gap-2 rounded-full bg-signature px-4 py-1.5 text-sm font-medium text-black transition-transform duration-150 active:scale-[0.97]"
+                                className="playground-run inline-flex items-center gap-2 rounded-full bg-signature-fill px-4 py-1.5 text-sm font-medium text-zinc-50 transition-transform duration-150 active:scale-[0.97]"
                             >
                                 <Play size={14} weight="fill" aria-hidden />
                                 Run

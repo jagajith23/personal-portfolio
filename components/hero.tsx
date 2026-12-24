@@ -37,7 +37,7 @@ export default function Hero() {
     >
       <StarSky />
       <PixelDust />
-      <div className="ambient-glow pointer-events-none absolute left-1/2 top-1/3 h-80 w-80 -translate-x-1/2 rounded-full bg-signature/5 blur-[140px]" />
+      <div className="ambient-glow pointer-events-none absolute left-1/2 top-1/3 h-80 w-80 -translate-x-1/2 rounded-full bg-signature-fill/10 blur-[140px]" />
 
       <motion.div
         className="relative mx-auto grid w-full max-w-2xl items-center gap-x-16 pb-24 pt-24 lg:max-w-6xl lg:grid-cols-[minmax(0,1fr)_auto]"

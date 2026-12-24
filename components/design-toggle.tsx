@@ -5,7 +5,7 @@ import { useDesign } from "./design-provider";
 // Each swatch previews the theme you'd switch TO, split on the diagonal.
 const SWATCH = {
     toBrutal: "linear-gradient(135deg, #f3f1e9 50%, #ffd400 50%)",
-    toRefined: "linear-gradient(135deg, #0a0a0a 50%, #f2b33d 50%)",
+    toRefined: "linear-gradient(135deg, #0a0a0a 50%, #a8324f 50%)",
 };
 
 export default function DesignToggle() {

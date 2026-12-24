@@ -162,7 +162,7 @@ export function SkillPreview({
         style={{ x, y }}
       >
         <motion.div
-          className="skill-preview-view -translate-x-1/2 -translate-y-1/2 grid h-20 w-20 place-items-center rounded-full bg-signature text-sm text-zinc-950"
+          className="skill-preview-view -translate-x-1/2 -translate-y-1/2 grid h-20 w-20 place-items-center rounded-full bg-signature-fill text-sm text-zinc-50"
           initial={false}
           animate={{ scale: open ? 1 : 0 }}
           transition={pop}

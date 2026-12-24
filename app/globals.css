@@ -9,7 +9,11 @@
   --bg-void: #0a0a0a;
 
   /* Signature accent, change this single value to re-theme the site */
-  --accent-signature: #f2b33d;
+  /* Burgundy, in two strengths: a lighter one for text and thin marks (AA on
+     the black canvas) and a deeper one for filled surfaces, which carry white
+     text. */
+  --accent-signature: #c9566f;
+  --accent-signature-fill: #a8324f;
 
   /* Shape rule: interactive controls and tags (nav, pills, buttons) are
      rounded-full, except the hero's Resume button, a 12px rectangle
@@ -35,6 +39,7 @@
   /* ...and white to an off-white, never pure #fff */
   --color-white: #fafafa;
   --color-signature: var(--accent-signature);
+  --color-signature-fill: var(--accent-signature-fill);
 
   /* Fonts (from next/font variables) */
   --font-sans: var(--font-geist-sans);
@@ -723,7 +728,7 @@ html[data-intro="skip"] .intro {
   top: 0.95em;
   width: 8px;
   height: 2px;
-  background: var(--color-signature);
+  background: var(--color-signature-fill);
 }
 
 /* -------------------------------------------------------
@@ -1110,8 +1115,9 @@ body {
   --bru-ink: #0a0a0a;
   --bru-accent: #ffd400;
   --bru-shadow: #0a0a0a;
-  /* recolor the marigold "signature" utilities site-wide */
+  /* recolor the burgundy "signature" utilities site-wide */
   --accent-signature: #2b5fff;
+  --accent-signature-fill: #2b5fff;
 }
 
 /* Canvas */
@@ -1466,8 +1472,8 @@ body {
   --roll-ease: cubic-bezier(0.76, 0, 0.24, 1);
   --roll-bg: #f4f4f5;
   --roll-text: #09090b;
-  --roll-fill: var(--color-signature);
-  --roll-text-over: #09090b;
+  --roll-fill: var(--color-signature-fill);
+  --roll-text-over: #fafafa;
   /* A lit key: a soft bloom of its own light around it, which turns to the
      signature colour as the fill rises. The gloss is the ::after below. */
   --roll-glow: rgb(244 244 245 / 0.3);
@@ -1511,11 +1517,11 @@ body {
 }
 @media (hover: hover) {
   .roll-btn:hover {
-    --roll-glow: rgb(242 179 61 / 0.5);
+    --roll-glow: rgb(168 50 79 / 0.55);
   }
 }
 .roll-btn:focus-visible {
-  --roll-glow: rgb(242 179 61 / 0.5);
+  --roll-glow: rgb(168 50 79 / 0.55);
 }
 .roll-fill {
   position: absolute;
@@ -1732,7 +1738,7 @@ body {
   background: rgb(0 0 0 / 0.45);
 }
 .player-fill {
-  background: var(--color-signature);
+  background: var(--color-signature-fill);
 }
 /* The native range is the (invisible) input layer: it owns pointer, touch and
    keyboard seeking, while the track and fill above it are drawn by hand so the
