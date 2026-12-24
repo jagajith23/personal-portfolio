@@ -2,7 +2,6 @@
 
 import { useEffect } from "react";
 import { useDesign } from "../design-provider";
-import { useAchievements } from "./achievements";
 import { fireBalloons, fireConfetti } from "./confetti";
 
 const SEQUENCE = [
@@ -19,7 +18,6 @@ const SEQUENCE = [
 ];
 
 export default function KonamiCode() {
-    const { unlock } = useAchievements();
     const { toggle } = useDesign();
 
     useEffect(() => {
@@ -34,7 +32,6 @@ export default function KonamiCode() {
                     fireConfetti();
                     fireBalloons();
                     toggle();
-                    unlock("konami");
                 }
             } else {
                 index = key === SEQUENCE[0] ? 1 : 0;
@@ -43,7 +40,7 @@ export default function KonamiCode() {
 
         window.addEventListener("keydown", onKey);
         return () => window.removeEventListener("keydown", onKey);
-    }, [unlock, toggle]);
+    }, [toggle]);
 
     return null;
 }

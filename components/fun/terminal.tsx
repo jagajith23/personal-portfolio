@@ -6,7 +6,6 @@ import { useRouter } from "next/navigation";
 import { PROJECTS, projectLink, projectPath } from "@/app/constants";
 import { useDesign } from "../design-provider";
 import { smoothScrollTo } from "../navigation/smooth-scroll";
-import { useAchievements } from "./achievements";
 import { emitFun, useFunEvent } from "./fun-events";
 import { fireConfetti } from "./confetti";
 import { BIO, EMAIL, RESUME_URL, SKILLS, SOCIALS } from "./fun-data";
@@ -26,7 +25,6 @@ const COMMANDS = [
     "resume",
     "design",
     "goto",
-    "emote",
     "confetti",
     "siu",
     "thwip",
@@ -66,14 +64,30 @@ export default function Terminal() {
 
     const { design, setDesign } = useDesign();
     const router = useRouter();
-    const { unlock } = useAchievements();
+    // Whatever had focus before the terminal opened gets it back on close.
+    const opener = useRef<HTMLElement | null>(null);
 
     const push = (node: ReactNode) =>
         setLines((prev) => [...prev, { id: lineId.current++, node }]);
 
     const openTerminal = () => {
+        if (open) return;
+        const active = document.activeElement;
+        opener.current =
+            active instanceof HTMLElement && active !== document.body
+                ? active
+                : null;
         setOpen(true);
-        unlock("hacker");
+    };
+
+    const closeTerminal = () => {
+        setOpen(false);
+        const back =
+            opener.current ??
+            document.querySelector<HTMLElement>("[data-terminal-opener]");
+        opener.current = null;
+        // After the exit starts, so focus lands on the page, not the panel.
+        requestAnimationFrame(() => back?.focus({ preventScroll: true }));
     };
 
     useFunEvent("fun:open-terminal", openTerminal);
@@ -91,29 +105,30 @@ export default function Terminal() {
         }
     }, [open]); // eslint-disable-line react-hooks/exhaustive-deps
 
-    // Backtick toggles the terminal (unless typing somewhere else).
+    // Backtick opens the terminal, and closes it from its own prompt. It never
+    // fires while someone is typing in any other field. Escape closes it.
     useEffect(() => {
         const onKey = (e: KeyboardEvent) => {
             const target = e.target as HTMLElement | null;
+            const inPrompt = target === inputRef.current;
             const typing =
-                target &&
+                !!target &&
                 (target.tagName === "INPUT" ||
                     target.tagName === "TEXTAREA" ||
+                    target.tagName === "SELECT" ||
                     target.isContentEditable);
-            if (e.key === "`" && (!typing || open)) {
+            const plain = !e.metaKey && !e.ctrlKey && !e.altKey;
+            if (e.key === "`" && plain && (!typing || (open && inPrompt))) {
                 e.preventDefault();
-                setOpen((o) => {
-                    const next = !o;
-                    if (next) unlock("hacker");
-                    return next;
-                });
+                if (open) closeTerminal();
+                else openTerminal();
             } else if (e.key === "Escape" && open) {
-                setOpen(false);
+                closeTerminal();
             }
         };
         window.addEventListener("keydown", onKey);
         return () => window.removeEventListener("keydown", onKey);
-    }, [open, unlock]);
+    });
 
     useEffect(() => {
         if (open) {
@@ -156,7 +171,6 @@ export default function Terminal() {
                             ["email", "say hello"],
                             ["design <mode>", "refined / brutal"],
                             ["goto <section>", "scroll the page"],
-                            ["emote", "clash royale emotes"],
                             ["confetti", "🎉"],
                             ["siu", "the celebration"],
                             ["mystic", "my language"],
@@ -337,12 +351,6 @@ export default function Terminal() {
                 }
                 break;
             }
-            case "emote":
-                emitFun("fun:toggle-emotes");
-                push(
-                    <span className="text-zinc-300">Emote tray ready 👑</span>,
-                );
-                break;
             case "confetti":
             case "party":
                 fireConfetti();
@@ -418,7 +426,7 @@ export default function Terminal() {
                 break;
             case "exit":
             case "close":
-                setOpen(false);
+                closeTerminal();
                 break;
             default:
                 push(
@@ -476,7 +484,7 @@ export default function Terminal() {
                 >
                     <div
                         className="absolute inset-0 bg-black/60 backdrop-blur-sm"
-                        onClick={() => setOpen(false)}
+                        onClick={closeTerminal}
                     />
                     <motion.div
                         initial={{ opacity: 0, y: 16, scale: 0.98 }}
@@ -488,6 +496,9 @@ export default function Terminal() {
                             damping: 30,
                         }}
                         onClick={() => inputRef.current?.focus()}
+                        role="dialog"
+                        aria-modal="true"
+                        aria-label="Terminal"
                         data-fun-surface
                         className="relative z-10 flex h-[70vh] max-h-[560px] w-full max-w-2xl flex-col overflow-hidden rounded-xl border border-white/10 bg-zinc-950/95 shadow-2xl shadow-black/60 backdrop-blur-xl"
                     >

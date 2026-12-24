@@ -2,8 +2,8 @@
 
 import { useEffect, useRef } from "react";
 
-const SPARKLES = 14;
-const DOTS = 20;
+const SPARKLES = 6;
+const DOTS = 12;
 
 const between = (min: number, max: number) => min + Math.random() * (max - min);
 

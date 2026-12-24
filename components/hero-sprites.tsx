@@ -36,43 +36,6 @@ type Sprite = {
 
 const SPRITES: Sprite[] = [
   {
-    name: "Laptop",
-    px: 6,
-    place: "left-[42%] top-[24%]",
-    rotate: -6,
-    float: { y: 8, duration: 5.2, delay: 0 },
-    map: [
-      "..kkkkkkkkkk..",
-      "..kggggggggk..",
-      "..kgyggggggk..",
-      "..kggygggggk..",
-      "..kgyggyyggk..",
-      "..kggggggggk..",
-      "..kkkkkkkkkk..",
-      ".kwwwwwwwwwwk.",
-      ".kkkkkkkkkkkk.",
-    ],
-  },
-  {
-    name: "Coffee",
-    px: 6,
-    place: "left-[44%] top-[74%]",
-    rotate: 5,
-    float: { y: 7, duration: 4.6, delay: 0.6 },
-    map: [
-      "..s..s......",
-      "...s..s.....",
-      "............",
-      ".kkkkkkkk...",
-      ".kbbbbbbkkk.",
-      ".kwwwwwwk.k.",
-      ".kwwwwwwk.k.",
-      ".kwwwwwwkkk.",
-      "..kwwwwwk...",
-      "..kkkkkkk...",
-    ],
-  },
-  {
     name: "Bug",
     px: 5,
     place: "left-[67%] top-[15%]",

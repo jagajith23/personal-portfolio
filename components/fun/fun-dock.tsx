@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Command, Crown, TerminalWindow } from "@phosphor-icons/react";
+import { Command, TerminalWindow } from "@phosphor-icons/react";
 import { emitFun } from "./fun-events";
 import { useModKey } from "./use-mod-key";
 
@@ -9,14 +9,6 @@ import { useModKey } from "./use-mod-key";
 export default function FunDock() {
     const mod = useModKey();
     const buttons = [
-        {
-            label: "Emotes",
-            shortcut: null,
-            mobile: false,
-            keys: undefined,
-            icon: <Crown size={18} />,
-            onClick: () => emitFun("fun:toggle-emotes"),
-        },
         {
             label: "Terminal",
             shortcut: "`",
@@ -53,6 +45,9 @@ export default function FunDock() {
                         type="button"
                         aria-label={b.label}
                         aria-keyshortcuts={b.keys}
+                        data-terminal-opener={
+                            b.label === "Terminal" ? "" : undefined
+                        }
                         onClick={b.onClick}
                         className="fun-dock-btn grid h-11 w-11 place-items-center rounded-full text-zinc-400 transition-[background-color,color,transform] duration-150 ease-out hover:bg-white/10 hover:text-white active:scale-[0.94]"
                     >

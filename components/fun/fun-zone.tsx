@@ -1,7 +1,5 @@
 "use client";
 
-import { AchievementsProvider } from "./achievements";
-import ClashRoyaleEmotes from "./clash-royale-emotes";
 import CommandPalette from "./command-palette";
 import FunDock from "./fun-dock";
 import KonamiCode from "./konami";
@@ -15,14 +13,13 @@ import Terminal from "./terminal";
  */
 export default function FunZone() {
     return (
-        <AchievementsProvider>
+        <>
             <FunDock />
             <CommandPalette />
             <Terminal />
-            <ClashRoyaleEmotes />
             <KonamiCode />
             <TabTitle />
             <Siu />
-        </AchievementsProvider>
+        </>
     );
 }

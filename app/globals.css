@@ -1004,16 +1004,16 @@ body {
   backdrop-filter: none !important;
 }
 
-/* Fun overlays (terminal, command palette, emote tray, achievement toasts)
-   become paper panels to match the brutalist canvas. */
+/* Fun overlays (terminal, command palette) become paper panels to match
+   the brutalist canvas. */
 [data-design="brutal"] [data-fun-surface] {
   background-color: var(--bru-paper) !important;
   backdrop-filter: none !important;
 }
 
 /* Brutal: only the outer fun panel keeps the ink frame, strip the heavy
-   border + hard shadow from inner buttons so the command-palette list and the
-   emote grid don't turn into a stack of boxes. */
+   border + hard shadow from inner buttons so the command-palette list doesn't
+   turn into a stack of boxes. */
 [data-design="brutal"] [data-fun-surface] button {
   border: none !important;
   box-shadow: none !important;
@@ -1273,20 +1273,6 @@ body {
   background: var(--bru-paper) !important;
   color: var(--bru-ink) !important;
   border: 2px solid var(--bru-ink) !important;
-}
-
-/* Meme edge fades, drop the soft black gradients on paper */
-[data-design="brutal"] .meme-edge-fade {
-  display: none !important;
-}
-
-/* After Hours dots: the refined ones are pale on black, so on paper they
-   disappear. The same grid, in faint ink instead. */
-[data-design="brutal"] .meme-dots {
-  background-image: radial-gradient(
-    rgba(10, 10, 10, 0.16) 2px,
-    transparent 1px
-  ) !important;
 }
 
 /* Footer giant name: no synthetic bold (Aoboshi only ships regular). Safari's

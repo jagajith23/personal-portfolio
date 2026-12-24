@@ -1,12 +1,11 @@
 "use client";
 
 import { AnimatePresence, motion } from "framer-motion";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import MagneticButton from "./magnetic-button";
 import { smoothScrollTo } from "./navigation/smooth-scroll";
 import Image from "next/image";
 import { ArrowUpRight, Copy } from "@phosphor-icons/react";
-import BadgeStack from "./leetcode-badge-stack";
 import MusicWidget from "./music-widget";
 import FooterDoodle from "./footer-doodle";
 
@@ -44,35 +43,7 @@ const NAV_LINKS = [
     { name: "Skills", href: "#skills" },
 ];
 
-export type LeetCodeBadge = {
-    id: string;
-    name: string;
-    shortName: string;
-    icon: string;
-    hoverText: string;
-    creationDate: number;
-    category: string;
-    medal: {
-        slug: string;
-        config: {
-            iconGif: string;
-        };
-    };
-};
-
 export default function Footer() {
-    const [badges, setBadges] = useState<LeetCodeBadge[]>([]);
-
-    useEffect(() => {
-        fetch("/api/leetcode-badges?username=jagajith23")
-            .then((res) => res.json())
-            .then((data) => {
-                setBadges(data?.data?.matchedUser?.badges ?? []);
-            })
-            // Badges are decorative; on failure the stack just stays empty.
-            .catch(() => setBadges([]));
-    }, []);
-
     return (
         <footer
             id="contact"
@@ -132,14 +103,23 @@ export default function Footer() {
 
                 {/* --- SECTION 2: FUNCTIONAL GRID (LINKS & INFO) --- */}
                 <div className="grid grid-cols-1 md:grid-cols-4 gap-12 md:gap-8 mb-8 md:mb-12">
-                    {/* Column 1: Time & Location */}
+                    {/* Column 1: practice and music */}
                     <div className="flex flex-col gap-4">
-
-                        <p className="text-zinc-400 tracking-tighter text-sm">
-                            LeetCode badges
-                        </p>
-
-                        <BadgeStack badges={badges} />
+                        <div className="flex flex-col">
+                            <p className="text-zinc-400 tracking-tighter text-sm">
+                                LeetCode
+                            </p>
+                            {/* Stats go here once the owner supplies them. */}
+                            <a
+                                href="https://leetcode.com/u/jagajith23/"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="group flex min-h-11 w-fit items-center gap-2 text-sm text-zinc-300 transition-colors duration-300 hover:text-signature"
+                            >
+                                leetcode.com/u/jagajith23
+                                <ArrowIcon />
+                            </a>
+                        </div>
                         {/* Label hides itself while the widget renders nothing
                             (loading, or the preview lookup failed). */}
                         <div className="flex flex-col gap-2 [&:not(:has(>:nth-child(2)))]:hidden">

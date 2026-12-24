@@ -100,7 +100,9 @@ const bricolage = Bricolage_Grotesque({
 
 // Runs while the HTML is still being read, so the first paint already has the
 // chosen theme and knows whether to show the intro (once per visit).
-const BEFORE_PAINT = `try{var d=document.documentElement;if(localStorage.getItem('design')==='brutal')d.setAttribute('data-design','brutal');if(!sessionStorage.getItem('intro')&&!matchMedia('(prefers-reduced-motion: reduce)').matches){sessionStorage.setItem('intro','1');d.setAttribute('data-intro','play')}}catch(e){}`;
+// It also clears the data of the removed achievements feature, keeping only
+// whether the SIUUU hint was already used.
+const BEFORE_PAINT = `try{var d=document.documentElement,A='portfolio:achievements',a=localStorage.getItem(A);if(a!==null){if(a.indexOf('"siu"')>-1)localStorage.setItem('siu-seen','1');localStorage.removeItem(A)}if(localStorage.getItem('design')==='brutal')d.setAttribute('data-design','brutal');if(!sessionStorage.getItem('intro')&&!matchMedia('(prefers-reduced-motion: reduce)').matches){sessionStorage.setItem('intro','1');d.setAttribute('data-intro','play')}}catch(e){}`;
 
 const NO_SCRIPT_CSS = `[style*="opacity:0"]{opacity:1!important;transform:none!important;filter:none!important}#about p span{color:#f4f4f5!important}`;
 

@@ -5,7 +5,6 @@ import { useRouter } from "next/navigation";
 import { PROJECTS, projectLink, projectPath } from "@/app/constants";
 import { useDesign } from "../design-provider";
 import { smoothScrollTo } from "../navigation/smooth-scroll";
-import { useAchievements } from "./achievements";
 import { emitFun } from "./fun-events";
 import { fireConfetti } from "./confetti";
 import { EMAIL, RESUME_URL, SECTIONS, SOCIALS } from "./fun-data";
@@ -23,7 +22,6 @@ export type FunAction = {
 export function useFunActions(): FunAction[] {
     const { setDesign } = useDesign();
     const router = useRouter();
-    const { unlock } = useAchievements();
 
     return useMemo<FunAction[]>(() => {
         const actions: FunAction[] = [];
@@ -132,13 +130,6 @@ export function useFunActions(): FunAction[] {
                 perform: () => emitFun("fun:open-terminal"),
             },
             {
-                id: "open-emotes",
-                label: "Send a Clash Royale emote",
-                group: "Fun",
-                keywords: "emoji react clash royale gg",
-                perform: () => emitFun("fun:toggle-emotes"),
-            },
-            {
                 id: "confetti",
                 label: "Throw some confetti",
                 group: "Fun",
@@ -152,18 +143,8 @@ export function useFunActions(): FunAction[] {
                 keywords: "celebrate goal football ronaldo cr7 siuuu",
                 perform: () => emitFun("fun:siu"),
             },
-            {
-                id: "unlock-power-user",
-                label: "Surprise me",
-                group: "Fun",
-                keywords: "random fun",
-                perform: () => {
-                    fireConfetti(80);
-                    unlock("power_user");
-                },
-            },
         );
 
         return actions;
-    }, [setDesign, unlock, router]);
+    }, [setDesign, router]);
 }

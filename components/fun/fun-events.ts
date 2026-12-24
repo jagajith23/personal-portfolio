@@ -9,7 +9,6 @@ import { useEffect, useRef } from "react";
 export type FunEventName =
     | "fun:open-terminal"
     | "fun:open-palette"
-    | "fun:toggle-emotes"
     | "fun:confetti"
     | "fun:siu";
 

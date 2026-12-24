@@ -9,7 +9,6 @@ import Lenis from "@studio-freight/lenis";
 import { useEffect } from "react";
 import ProjectSection from "@/components/projects";
 import Footer from "@/components/footer";
-import MemeTrail from "@/components/meme-trail";
 import { DesignProvider } from "@/components/design-provider";
 import FunZone from "@/components/fun/fun-zone";
 import { setScrollEngine } from "@/lib/scroll-engine";
@@ -51,7 +50,6 @@ const Index = () => {
                     <CareerSection />
                     <ProjectSection />
                     <Skills />
-                    <MemeTrail />
                 </main>
                 <Footer />
             </div>

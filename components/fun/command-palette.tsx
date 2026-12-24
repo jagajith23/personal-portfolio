@@ -2,7 +2,6 @@
 
 import { AnimatePresence, motion } from "framer-motion";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { useAchievements } from "./achievements";
 import { useFunEvent } from "./fun-events";
 import { useModKey } from "./use-mod-key";
 import { type FunAction, useFunActions } from "./use-fun-actions";
@@ -21,33 +20,23 @@ export default function CommandPalette() {
     const [active, setActive] = useState(0);
     const inputRef = useRef<HTMLInputElement>(null);
     const listRef = useRef<HTMLDivElement>(null);
-    const { unlock } = useAchievements();
     const actions = useFunActions();
     const mod = useModKey();
 
-    const openPalette = () => {
-        setOpen(true);
-        unlock("power_user");
-    };
-
-    useFunEvent("fun:open-palette", openPalette);
+    useFunEvent("fun:open-palette", () => setOpen(true));
 
     useEffect(() => {
         const onKey = (e: KeyboardEvent) => {
             if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
                 e.preventDefault();
-                setOpen((o) => {
-                    const next = !o;
-                    if (next) unlock("power_user");
-                    return next;
-                });
+                setOpen((o) => !o);
             } else if (e.key === "Escape") {
                 setOpen(false);
             }
         };
         window.addEventListener("keydown", onKey);
         return () => window.removeEventListener("keydown", onKey);
-    }, [unlock]);
+    }, []);
 
     useEffect(() => {
         if (open) {

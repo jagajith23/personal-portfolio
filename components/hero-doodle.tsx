@@ -8,7 +8,6 @@ import {
   useSpring,
 } from "framer-motion";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
-import { hasUnlocked } from "./fun/achievements";
 import { emitFun } from "./fun/fun-events";
 import { useIntroDone } from "./use-intro-done";
 import {
@@ -66,13 +65,24 @@ const SENSE_OFF = 0.68;
 // Distance above the curls is multiplied by this, shrinking the range upward.
 const SENSE_TOP_SQUEEZE = 2;
 
-// Whether the SIUUU has played. Listened for here as well as stored, because
-// the terminal and the palette can set it off too.
+// Whether the SIUUU has played, remembered across visits so the hint only
+// shows until the first time. The terminal and the palette can set it off too.
+const SIU_KEY = "siu-seen";
 let siuPlayed = false;
-const siuSeen = () => siuPlayed || hasUnlocked("siu");
+const siuSeen = () => {
+  if (siuPlayed) return true;
+  try {
+    return localStorage.getItem(SIU_KEY) === "1";
+  } catch {
+    return false;
+  }
+};
 function watchSiu(onChange: () => void) {
   const onPlay = () => {
     siuPlayed = true;
+    try {
+      localStorage.setItem(SIU_KEY, "1");
+    } catch {}
     onChange();
   };
   window.addEventListener("fun:siu", onPlay);

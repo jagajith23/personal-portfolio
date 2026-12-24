@@ -3,7 +3,6 @@
 import dynamic from "next/dynamic";
 import { useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { useAchievements } from "./achievements";
 import { useFunEvent } from "./fun-events";
 
 // The stage carries the traced drawings, so it only loads on demand.
@@ -26,7 +25,6 @@ function findHeroStage() {
  * bottom of the screen.
  */
 export default function Siu() {
-    const { unlock } = useAchievements();
     const [run, setRun] = useState<{
         id: number;
         host: HTMLElement | null;
@@ -35,7 +33,6 @@ export default function Siu() {
 
     useFunEvent("fun:siu", () => {
         if (run) return;
-        unlock("siu");
         setRun({ id: runs.current++, host: findHeroStage() });
     });
 
