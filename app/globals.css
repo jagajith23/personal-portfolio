@@ -1827,12 +1827,16 @@ body {
 /* Nav wordmark: the refined script needs pb-1 for its descending tails, but
    the brutal uppercase grotesque has none, so that padding lifts it 2px above
    the nav links. Drop it so both share one centre line. */
+/* The nav keeps the handwritten name in both themes; brutalist only
+   recolours it to ink. */
 [data-design="brutal"] .nav-logo {
-  padding-bottom: 0 !important;
-  /* All-caps sits high next to mixed-case links: measured ink put its
-     baseline 1px above theirs and its optical centre ~2px above. Nudge it
-     down so the baselines meet. */
-  transform: translateY(1.5px);
+  font-family: var(--font-wind-song), cursive !important;
+  text-transform: none;
+  letter-spacing: 0.025em;
+  font-weight: 700 !important;
+}
+[data-design="brutal"] .nav-logo:hover {
+  color: var(--accent-signature) !important;
 }
 
 /* Mystic playground: ink on the blue accent was 3.9:1, so the Run button
