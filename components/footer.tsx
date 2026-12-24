@@ -94,11 +94,11 @@ export default function Footer() {
                             }}
                         >
                             <h2 className="text-5xl md:text-7xl font-bold tracking-tight text-white">
-                                Have an idea?
+                                Hiring, or have a project?
                             </h2>
                             <div className="flex items-center gap-3">
                                 <h2 className="text-5xl md:text-7xl font-bold tracking-tight text-zinc-500 font-wind-song">
-                                    Let’s build it.
+                                    Let’s talk.
                                 </h2>
                             </div>
                         </motion.div>
