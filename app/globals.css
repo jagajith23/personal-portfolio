@@ -1504,6 +1504,13 @@ body {
   transform: translateY(1.5px);
 }
 
+/* Mystic playground: ink on the blue accent was 3.9:1, so the Run button
+   takes the yellow accent like the other brutalist buttons. */
+[data-design="brutal"] .playground-run {
+  background-color: var(--bru-accent) !important;
+  color: var(--bru-ink) !important;
+}
+
 /* Mystic playground: the Code / Output divider is an element, so ink it. */
 [data-design="brutal"] .playground-divider {
   background-color: var(--bru-ink) !important;

@@ -27,52 +27,12 @@ export default function MusicWidget() {
         const fetchMusic = async () => {
             setLoading(true);
             try {
-                const spotifyRes = await fetch("/api/spotify");
-                if (!spotifyRes.ok) throw new Error("Failed to reach API");
-
-                const spotifyData = await spotifyRes.json();
-                if (!spotifyData.tracks || spotifyData.tracks.length === 0) {
-                    throw new Error("No tracks found");
-                }
-
-                const promises = spotifyData.tracks.map(async (track: { searchQuery: string }) => {
-                    try {
-                        const res = await fetch(
-                            `https://itunes.apple.com/search?term=${encodeURIComponent(
-                                track.searchQuery,
-                            )}&media=music&entity=song&limit=1`,
-                        );
-                        const data = await res.json();
-                        const itunesTrack = data.results[0];
-
-                        if (!itunesTrack || !itunesTrack.previewUrl)
-                            return null;
-
-                        return {
-                            title: itunesTrack.trackName,
-                            artist: itunesTrack.artistName,
-                            albumArt: itunesTrack.artworkUrl100.replace(
-                                "100x100bb",
-                                "600x600bb",
-                            ),
-                            audioSrc: itunesTrack.previewUrl,
-                        };
-                    } catch (e) {
-                        return null;
-                    }
-                });
-
-                const results = await Promise.all(promises);
-                const validSongs = results.filter(
-                    (song): song is Song => song !== null,
-                );
-
-                if (validSongs.length === 0)
-                    throw new Error("No valid previews found");
-
-                setPlaylist(validSongs);
-            } catch (error) {
-                console.error("Music Widget Error:", error);
+                const res = await fetch("/api/spotify");
+                const songs: Song[] = res.ok ? ((await res.json()).songs ?? []) : [];
+                // Decorative: with no previews the widget simply hides.
+                setPlaylist(songs);
+            } catch {
+                setPlaylist([]);
             } finally {
                 setLoading(false);
             }
@@ -136,15 +96,12 @@ export default function MusicWidget() {
 
     const handleAudioError = () => {
         if (errorCount >= playlist.length) {
-            console.error("All songs failed to load. Stopping playback.");
+            // Every preview failed to load: stop rather than loop forever.
             setIsPlaying(false);
             setErrorCount(0);
             return;
         }
 
-        console.warn(
-            `Error loading ${currentSong?.title}. Skipping to next...`,
-        );
         setErrorCount((prev) => prev + 1);
         setCurrentIndex((prev) => (prev + 1) % playlist.length);
         setIsPlaying(true);
@@ -162,13 +119,12 @@ export default function MusicWidget() {
             if (isPlaying) {
                 const playPromise = audioRef.current.play();
                 if (playPromise !== undefined) {
-                    playPromise.catch((e) => {
-                        console.log("Playback prevented (Autoplay policy):", e);
-                        setIsPlaying(false);
-                    });
+                    playPromise.catch(() => setIsPlaying(false));
                 }
             }
         }
+        // Only a track change reloads; play/pause is handled by togglePlay.
+        // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [currentIndex, currentSong]);
 
     if (loading) {

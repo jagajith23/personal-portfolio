@@ -33,6 +33,50 @@ const tracks = [
   searchQuery: `${track.artist} ${track.title}`,
 }));
 
+type Song = {
+  title: string;
+  artist: string;
+  albumArt: string;
+  audioSrc: string;
+};
+
+// Previews are looked up here rather than in the browser: iTunes search sends
+// no CORS headers when it rate-limits, which showed up as console errors.
+async function lookup(searchQuery: string): Promise<Song | null> {
+  try {
+    const res = await fetch(
+      `https://itunes.apple.com/search?term=${encodeURIComponent(searchQuery)}&media=music&entity=song&limit=1`,
+      { next: { revalidate: 60 * 60 * 24 } },
+    );
+    if (!res.ok) return null;
+    const hit = (await res.json())?.results?.[0];
+    if (!hit?.previewUrl) return null;
+    return {
+      title: hit.trackName,
+      artist: hit.artistName,
+      albumArt: String(hit.artworkUrl100).replace("100x100bb", "600x600bb"),
+      audioSrc: hit.previewUrl,
+    };
+  } catch {
+    return null;
+  }
+}
+
+export const dynamic = "force-dynamic";
+
 export async function GET() {
-  return NextResponse.json({ tracks });
+  const songs = (await Promise.all(tracks.map((t) => lookup(t.searchQuery)))).filter(
+    (s): s is Song => s !== null,
+  );
+  return NextResponse.json(
+    { songs },
+    {
+      headers: {
+        // Cache a good list at the edge for an hour; never cache a failure.
+        "Cache-Control": songs.length
+          ? "public, s-maxage=3600, stale-while-revalidate=86400"
+          : "no-store",
+      },
+    },
+  );
 }
