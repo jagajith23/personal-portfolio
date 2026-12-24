@@ -41,6 +41,8 @@ export type Project = {
   context?: string;
   isInternal?: boolean;
   tag: ProjectTag;
+  /** Built mostly by prompting an AI coding assistant; shown as a second tag. */
+  vibeCoded?: boolean;
   details?: ProjectDetails;
 };
 
@@ -260,6 +262,7 @@ export const PROJECTS: Project[] = [
     },
     year: "2026",
     tag: "Side Project",
+    vibeCoded: true,
     details: {
       techStack: [
         { name: "TypeScript", icon: "typescript" },
@@ -283,6 +286,7 @@ export const PROJECTS: Project[] = [
       "Uses the GitHub API and OpenAI GPT to find duplicated components in a codebase and plan refactors.",
     year: "2026",
     tag: "Internal",
+    vibeCoded: true,
     details: {
       techStack: [
         { name: "React", icon: "react" },

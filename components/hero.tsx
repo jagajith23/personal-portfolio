@@ -9,7 +9,7 @@ import {
   useTransform,
 } from "framer-motion";
 import Image from "next/image";
-import { ArrowUpRight, GithubLogo } from "@phosphor-icons/react";
+import { ArrowUpRight, FolderOpen, GithubLogo } from "@phosphor-icons/react";
 import { useState } from "react";
 import CompanyMark, { XOME } from "./company-mark";
 import { Magnetic, RollButton } from "./creative-button";
@@ -234,6 +234,13 @@ function HeroActions() {
     <div className="flex flex-wrap items-center gap-3">
       <RollButton
         href={RESUME_URL}
+        hover={
+          <FolderOpen
+            aria-hidden
+            weight="fill"
+            className="roll-icon h-6 w-6 text-white"
+          />
+        }
         target="_blank"
         rel="noopener noreferrer"
         className="hero-cta h-11 rounded-[0.75rem] px-6 text-sm font-medium md:text-base"

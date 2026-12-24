@@ -10,24 +10,27 @@ import { useRef } from "react";
 
 /**
  * A lit key whose hover fills it from the bottom with a rising curve while
- * the label rolls up and a second copy, in the fill's colour, rolls in under it.
+ * the label rolls up and a second line, in the fill's colour, rolls in under
+ * it: `hover` if given (an icon, say), otherwise a copy of the label.
  * Styles live with .roll-btn in globals.css.
  */
 export function RollButton({
   className = "",
   children,
+  hover,
   ...props
 }: {
   children: React.ReactNode;
+  hover?: React.ReactNode;
 } & React.AnchorHTMLAttributes<HTMLAnchorElement>) {
   return (
     <a {...props} className={`roll-btn ${className}`}>
       <span aria-hidden className="roll-fill" />
       <span className="roll-label">
         <span className="roll-line">{children}</span>
-        {/* The copy is decoration; the first line carries the name. */}
-        <span aria-hidden className="roll-line roll-copy">
-          {children}
+        {/* Decoration; the first line carries the name. */}
+        <span aria-hidden className="roll-line roll-copy justify-center">
+          {hover ?? children}
         </span>
       </span>
     </a>

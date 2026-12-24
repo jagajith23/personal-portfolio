@@ -68,12 +68,18 @@ export function SkillPreview({
   armed,
   x,
   y,
+  size = "sm",
+  lines,
 }: {
   projects: Project[];
   active: string | null;
   armed: boolean;
   x: ReturnType<typeof useMotionValue<number>>;
   y: ReturnType<typeof useMotionValue<number>>;
+  /** sm for the Skills rows, lg for the bigger More projects rows. */
+  size?: "sm" | "lg";
+  /** A line to show, with the name, for a project that has no clip yet. */
+  lines?: Record<string, string>;
 }) {
   const reduce = !!useReducedMotion();
   const isBrutal = useIsBrutal();
@@ -85,6 +91,10 @@ export function SkillPreview({
   const [index, setIndex] = useState(0);
   const at = projects.findIndex((p) => p.slug === active);
   if (at >= 0 && at !== index) setIndex(at);
+  // A clip is fetched the first time its row is hovered; until then, and for
+  // the rows never hovered, the column holds only posters.
+  const [seen, setSeen] = useState<Set<string>>(() => new Set());
+  if (active && !seen.has(active)) setSeen(new Set(seen).add(active));
 
   // Only the clip on show plays; the others wait where they stopped.
   useEffect(() => {
@@ -92,7 +102,7 @@ export function SkillPreview({
       if (slug === active && !reduce) el.play().catch(() => {});
       else el.pause();
     });
-  }, [active, reduce]);
+  }, [active, reduce, seen]);
 
   // Nothing loads until the first hover. It lives on <body>: a transformed
   // ancestor (the section's reveal) would pin a fixed box to itself instead
@@ -113,7 +123,7 @@ export function SkillPreview({
         style={{ x: reduce ? x : sx, y: reduce ? y : sy }}
       >
         <motion.div
-          className="skill-preview relative -translate-x-1/2 -translate-y-1/2 aspect-[16/10] w-72 overflow-hidden rounded-xl bg-zinc-900 shadow-2xl ring-1 ring-white/15"
+          className={`skill-preview relative -translate-x-1/2 -translate-y-1/2 aspect-[16/10] ${size === "lg" ? "w-96" : "w-72"} overflow-hidden rounded-xl bg-zinc-900 shadow-2xl ring-1 ring-white/15`}
           initial={false}
           animate={{ scale: open ? 1 : 0, opacity: open ? 1 : 0 }}
           transition={pop}
@@ -132,7 +142,28 @@ export function SkillPreview({
               const clip = (isBrutal && p.brutal?.cover) || p.cover || p.video;
               return (
                 <div key={p.slug} className="relative h-full w-full">
-                  {clip && (
+                  {clip && !seen.has(p.slug) && (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img
+                      src={clip.poster}
+                      alt=""
+                      className="absolute inset-0 h-full w-full object-cover object-top"
+                    />
+                  )}
+                  {!clip && (
+                    // No recording yet: the name and its line, nothing made up.
+                    <div className="skill-preview-plain flex h-full flex-col justify-end gap-1.5 p-5">
+                      <span className="text-lg font-semibold tracking-[-0.01em] text-zinc-100">
+                        {p.title}
+                      </span>
+                      {lines?.[p.slug] && (
+                        <span className="text-xs text-zinc-400">
+                          {lines[p.slug]}
+                        </span>
+                      )}
+                    </div>
+                  )}
+                  {clip && seen.has(p.slug) && (
                     <video
                       key={clip.mp4}
                       ref={(el) => {
@@ -162,7 +193,7 @@ export function SkillPreview({
         style={{ x, y }}
       >
         <motion.div
-          className="skill-preview-view -translate-x-1/2 -translate-y-1/2 grid h-20 w-20 place-items-center rounded-full bg-signature-gradient text-sm text-zinc-950"
+          className="skill-preview-view -translate-x-1/2 -translate-y-1/2 grid h-14 w-14 place-items-center rounded-full bg-signature-gradient font-bricolage text-xs font-semibold on-gradient"
           initial={false}
           animate={{ scale: open ? 1 : 0 }}
           transition={pop}

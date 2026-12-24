@@ -128,7 +128,7 @@ export default function ProjectPlayer({
             {/* Play/pause and time. Always shown while paused and on touch
                 screens; otherwise only on hover or keyboard focus. */}
             <div
-                className={`player-bar absolute bottom-6 left-3 flex items-center gap-1 rounded-md py-1 pl-1 pr-3 transition-opacity duration-150 ease-out ${
+                className={`player-bar absolute bottom-6 left-3 flex items-center gap-1 rounded-[0.75rem] py-1 pl-1 pr-3 transition-opacity duration-150 ease-out ${
                     playing
                         ? "pointer-events-none opacity-0 focus-within:pointer-events-auto focus-within:opacity-100 group-hover/player:pointer-events-auto group-hover/player:opacity-100 [@media(hover:none)]:pointer-events-auto [@media(hover:none)]:opacity-100"
                         : "opacity-100"
@@ -138,7 +138,7 @@ export default function ProjectPlayer({
                     type="button"
                     onClick={toggle}
                     aria-label={playing ? "Pause demo" : "Play demo"}
-                    className="player-btn grid h-8 w-8 shrink-0 place-items-center rounded transition-[transform,background-color] duration-150 ease-out hover:bg-white/10 active:scale-[0.94]"
+                    className="player-btn grid h-8 w-8 shrink-0 place-items-center rounded-lg transition-[transform,background-color] duration-150 ease-out hover:bg-white/10 active:scale-[0.94]"
                 >
                     {playing ? (
                         <Pause size={16} weight="fill" aria-hidden />

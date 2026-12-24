@@ -93,13 +93,13 @@ export default function MagneticButton({
 
       <motion.div className="relative z-2 flex flex-col items-center gap-1">
         {title && (
-          <span className="font-aoboshi text-xs tracking-widest text-white transition-colors duration-500 group-hover:text-black md:text-sm">
+          <span className="font-aoboshi text-xs tracking-widest text-white transition-colors duration-500 group-hover:[filter:drop-shadow(0_1px_2px_rgb(46_16_101/0.55))] md:text-sm">
             {title}
           </span>
         )}
 
         <motion.span
-          className="inline-flex text-white transition-colors duration-500 group-hover:text-black"
+          className="inline-flex text-white transition-colors duration-500 group-hover:[filter:drop-shadow(0_1px_2px_rgb(46_16_101/0.55))]"
           variants={{
             initial: { rotate: rotationMap[arrowDirection] },
             hover: { rotate: rotationMap[arrowHoverDirection] },

@@ -84,7 +84,7 @@ export default function ProjectView({ slug }: { slug: string }) {
                         <motion.div
                             whileHover={{ scale: 1.05 }}
                             whileTap={{ scale: 0.95 }}
-                            className="project-nav-btn flex items-center gap-2 text-sm text-zinc-400 hover:text-white transition-colors border border-zinc-800 rounded-full px-4 py-2 bg-black/60 backdrop-blur"
+                            className="project-nav-btn glass-btn flex items-center gap-2 rounded-[0.75rem] px-4 py-2 text-sm text-zinc-300 transition-colors hover:text-white"
                         >
                             <ArrowLeft size={14} weight="bold" aria-hidden />
                             Back
@@ -106,7 +106,7 @@ export default function ProjectView({ slug }: { slug: string }) {
                                 hover: { scale: 1.05 },
                                 tap: { scale: 0.95 },
                             }}
-                            className="project-nav-btn pointer-events-auto flex items-center gap-2 text-sm text-zinc-400 hover:text-white transition-colors border border-zinc-800 rounded-full px-4 py-2 bg-black/60 backdrop-blur"
+                            className="project-nav-btn glass-btn pointer-events-auto flex items-center gap-2 rounded-[0.75rem] px-4 py-2 text-sm text-zinc-300 transition-colors hover:text-white"
                         >
                             {link.label}
                             <motion.span
@@ -143,12 +143,21 @@ export default function ProjectView({ slug }: { slug: string }) {
                     variants={staggerContainer}
                     className="max-w-4xl mb-16"
                 >
-                    <motion.span
+                    <motion.div
                         variants={fadeInUp}
-                        className="inline-block mb-6 rounded-full px-4 py-1 text-xs tracking-wide bg-white/[0.08] text-zinc-300 ring-1 ring-white/10"
+                        className="mb-6 flex flex-wrap gap-2"
                     >
-                        {project.tag}
-                    </motion.span>
+                        {[project.tag, project.vibeCoded && "Vibe coded"]
+                            .filter(Boolean)
+                            .map((tag) => (
+                                <span
+                                    key={tag as string}
+                                    className="inline-block rounded-full px-4 py-1 text-xs tracking-wide bg-white/[0.08] text-zinc-300 ring-1 ring-white/10"
+                                >
+                                    {tag}
+                                </span>
+                            ))}
+                    </motion.div>
 
                     <motion.h1
                         variants={fadeInUp}

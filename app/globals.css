@@ -13,37 +13,41 @@
      surfaces use the gradient and carry dark text (6:1 or better at every
      stop); text and thin marks use the lilac between violet and pink, and
      bars and progress fills use the violet. The gradient is one period of a
-     loop (violet, pink, white, pink, violet) drawn twice the surface's
-     height, so sliding it by its own height (see .accent-flow) keeps the
-     colours moving with no seam. */
+     loop (violet, pink, white, pink, violet) drawn three times the surface's
+     height, so a surface shows about a third of it at a time, and sliding it
+     by one loop (see .accent-flow) keeps the colours moving with no seam. */
   --accent-violet: #9d7bff;
   --accent-pink: #f29bd4;
   --accent-signature: #c58cf0;
   --accent-signature-fill: var(--accent-violet);
-  /* Eased in OKLab between the key colours (smoothstep, 5% steps), so no
-     band shows a hard edge where one colour hands over to the next. */
+  /* Text on the gradient: a deep violet from the same family instead of
+     black (4.9:1 on the violet, more on the lighter stops). */
+  --accent-ink: #2e1065;
+  /* A smooth curve through the key colours in OKLab (5% steps): no hard
+     edge where one colour hands over, and no colour lingering in a wide
+     band. */
   --accent-gradient: linear-gradient(
     to bottom,
     #9d7bff 0%,
-    #a67ffb 5%,
-    #ba88f1 10%,
-    #d392e4 15%,
-    #e998d9 20%,
+    #a47dfb 5%,
+    #b682f1 10%,
+    #cc89e5 15%,
+    #e291da 20%,
     #f29bd4 25%,
-    #f4a4d8 30%,
-    #f7bae1 35%,
-    #fad4ed 40%,
-    #fbeaf6 45%,
+    #faacd7 30%,
+    #fec3e0 35%,
+    #ffdaec 40%,
+    #fcecf6 45%,
     #fbf3fa 50%,
-    #fbeaf6 55%,
-    #fad4ed 60%,
-    #f7bae1 65%,
-    #f4a4d8 70%,
+    #fcecf6 55%,
+    #ffdaec 60%,
+    #fec3e0 65%,
+    #faacd7 70%,
     #f29bd4 75%,
-    #e998d9 80%,
-    #d392e4 85%,
-    #ba88f1 90%,
-    #a67ffb 95%,
+    #e291da 80%,
+    #cc89e5 85%,
+    #b682f1 90%,
+    #a47dfb 95%,
     #9d7bff 100%
   );
 
@@ -72,6 +76,7 @@
   --color-white: #fafafa;
   --color-signature: var(--accent-signature);
   --color-signature-fill: var(--accent-signature-fill);
+  --color-signature-ink: var(--accent-ink);
 
   /* Fonts (from next/font variables) */
   --font-sans: var(--font-geist-sans);
@@ -1106,7 +1111,7 @@ body {
 /* Filled accent surfaces: the violet, pink and white gradient, flowing. */
 @utility bg-signature-gradient {
   background-image: var(--accent-gradient);
-  background-size: 100% 200%;
+  background-size: 100% 300%;
   animation: accent-flow 8s linear infinite;
 }
 @keyframes accent-flow {
@@ -1114,7 +1119,7 @@ body {
     background-position: 0 0;
   }
   to {
-    background-position: 0 200%;
+    background-position: 0 150%;
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -1132,6 +1137,7 @@ body {
   --accent-signature: #2b5fff;
   --accent-signature-fill: #2b5fff;
   --accent-gradient: linear-gradient(#2b5fff, #2b5fff);
+  --accent-ink: #fffdf6;
 }
 
 /* Canvas */
@@ -1477,6 +1483,34 @@ body {
   box-shadow: 4px 4px 0 var(--bru-accent);
 }
 
+/* Frosted glass for small floating buttons (the project page's Back and
+   outward link): a faint top-lit gradient, blur behind, a hairline ring and
+   a highlight along the top edge. Brutalist replaces it (see .project-nav-btn). */
+.glass-btn {
+  background: linear-gradient(
+    to bottom,
+    rgb(255 255 255 / 0.09),
+    rgb(255 255 255 / 0.03)
+  );
+  -webkit-backdrop-filter: blur(14px) saturate(1.4);
+  backdrop-filter: blur(14px) saturate(1.4);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.16),
+    inset 0 0 0 1px rgb(255 255 255 / 0.09),
+    0 8px 24px -12px rgb(0 0 0 / 0.9);
+  transition:
+    color 150ms ease-out,
+    box-shadow 300ms ease-out;
+}
+@media (hover: hover) {
+  .glass-btn:hover {
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.24),
+      inset 0 0 0 1px rgb(255 255 255 / 0.16),
+      0 10px 28px -10px rgb(197 140 240 / 0.35);
+  }
+}
+
 /* Magnetic arrow buttons (components/magnetic-button.tsx): frosted glass,
    lit along the top edge, with the flowing accent as the hover fill. */
 .magnetic-glass {
@@ -1524,7 +1558,7 @@ body {
   --roll-bg: #f4f4f5;
   --roll-text: #09090b;
   --roll-fill: var(--accent-gradient);
-  --roll-text-over: #09090b;
+  --roll-text-over: var(--accent-ink);
   /* A lit key: a soft bloom of its own light around it, which turns to the
      signature colour as the fill rises. The gloss is the ::after below. */
   --roll-glow: rgb(244 244 245 / 0.3);
@@ -1583,7 +1617,7 @@ body {
   height: 160%;
   border-radius: 50% 50% 0 0;
   background: var(--roll-fill);
-  background-size: 100% 200%;
+  background-size: 100% 300%;
   /* The colours flow only while the fill is up (see the hover rules). */
   animation: accent-flow 8s linear infinite paused;
   transition:
@@ -1605,6 +1639,23 @@ body {
 .roll-copy {
   color: var(--roll-text-over);
   transform: translateY(110%);
+}
+/* A white icon on the moving gradient, lifted off its palest band by a
+   soft violet shadow. */
+.roll-icon {
+  filter: drop-shadow(0 1px 2px rgb(46 16 101 / 0.55));
+}
+/* White text on the moving gradient, with the same shadow. */
+.on-gradient {
+  color: #fff;
+  text-shadow: 0 1px 2px rgb(46 16 101 / 0.55);
+}
+[data-design="brutal"] .on-gradient {
+  text-shadow: none;
+}
+[data-design="brutal"] .roll-icon {
+  filter: none;
+  color: var(--roll-text-over) !important;
 }
 @media (hover: hover) {
   .roll-btn:hover .roll-fill {
@@ -1650,30 +1701,53 @@ body {
   color: var(--roll-text-over) !important;
 }
 
-/* More projects rows (components/more-projects.tsx): the whole row is the
-   link; hover and keyboard focus light it the same way. */
-.more-row {
-  border-radius: 0.5rem;
-  transition: background-color 200ms ease-out;
+/* More projects (components/more-projects.tsx): a numbered index. Hovering
+   or focusing a row dims the others, and the row's title and arrow ease
+   forward; no colour change. */
+.more-item {
+  transition: opacity 300ms ease-out;
 }
-.more-row:hover,
-.more-row:focus-visible {
-  background-color: rgb(255 255 255 / 0.04);
+.more-list:has(.more-row:hover) > .more-item:not(:has(.more-row:hover)),
+.more-list:has(.more-row:focus-visible)
+  > .more-item:not(:has(.more-row:focus-visible)) {
+  opacity: 0.35;
+}
+.more-row-title,
+.more-num {
+  transition:
+    transform 400ms cubic-bezier(0.23, 1, 0.32, 1),
+    color 300ms ease-out;
 }
 .more-row:hover .more-row-title,
 .more-row:focus-visible .more-row-title {
-  color: var(--color-signature);
+  transform: translateX(0.5rem);
+  color: #fff;
 }
-[data-design="brutal"] .more-row {
-  border-radius: 0;
+.more-row:hover .more-num,
+.more-row:focus-visible .more-num {
+  color: #f4f4f5;
 }
-[data-design="brutal"] .more-row:hover,
+.more-row:focus-visible {
+  outline: 2px solid rgb(255 255 255 / 0.5);
+  outline-offset: 4px;
+  border-radius: 0.5rem;
+}
+@media (prefers-reduced-motion: reduce) {
+  .more-row-title {
+    transition: color 300ms ease-out;
+  }
+  .more-row:hover .more-row-title,
+  .more-row:focus-visible .more-row-title {
+    transform: none;
+  }
+}
 [data-design="brutal"] .more-row:focus-visible {
-  background-color: var(--bru-accent);
+  border-radius: 0;
+  outline-color: var(--bru-ink);
 }
 [data-design="brutal"] .more-row:hover .more-row-title,
 [data-design="brutal"] .more-row:focus-visible .more-row-title,
-[data-design="brutal"] .more-row:hover .group-hover\:text-signature {
+[data-design="brutal"] .more-row:hover .more-num {
   color: var(--bru-ink);
 }
 
@@ -1787,16 +1861,33 @@ body {
 /* Project demo player. Colours live here rather than in utilities so the
    brutalist overrides below always win. */
 .player-bar {
-  background: rgb(0 0 0 / 0.72);
-  -webkit-backdrop-filter: blur(8px);
-  backdrop-filter: blur(8px);
+  /* The same frosted glass as .glass-btn, a little darker to sit on video. */
+  background:
+    linear-gradient(to bottom, rgb(255 255 255 / 0.1), rgb(255 255 255 / 0.03)),
+    rgb(0 0 0 / 0.45);
+  -webkit-backdrop-filter: blur(14px) saturate(1.4);
+  backdrop-filter: blur(14px) saturate(1.4);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.16),
+    inset 0 0 0 1px rgb(255 255 255 / 0.09);
   color: #f4f4f5;
 }
 .player-track {
   background: rgb(0 0 0 / 0.45);
 }
 .player-fill {
-  background: var(--color-signature-fill);
+  /* Violet into pink into white along the played part, with a soft glow in
+     the same colours. */
+  background: linear-gradient(
+    to right,
+    var(--accent-violet),
+    var(--accent-pink) 70%,
+    #fbf3fa
+  );
+  box-shadow:
+    0 0 10px rgb(197 140 240 / 0.7),
+    0 0 22px rgb(242 155 212 / 0.35);
+  border-radius: 0 999px 999px 0;
 }
 /* The native range is the (invisible) input layer: it owns pointer, touch and
    keyboard seeking, while the track and fill above it are drawn by hand so the
@@ -1824,6 +1915,8 @@ body {
 }
 [data-design="brutal"] .player-fill {
   background: var(--bru-accent);
+  box-shadow: none;
+  border-radius: 0;
 }
 
 /* Theme switch: the new page is revealed by a clip-path circle (see
