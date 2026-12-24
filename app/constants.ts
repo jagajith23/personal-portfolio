@@ -67,7 +67,8 @@ const clip = (name: string): ProjectVideo => ({
   poster: `/projects/${name}-poster.jpg`,
 });
 
-// Order is the order on the page: the first is the featured card.
+// Order is the order on the page: the first is the featured card, the first
+// four are the main cards and the rest are the More projects list.
 export const PROJECTS: Project[] = [
   {
     id: 2,
@@ -213,47 +214,6 @@ export const PROJECTS: Project[] = [
     },
   },
   {
-    id: 3,
-    slug: "live-auction-dashboard",
-    title: "Live Auction Dashboard",
-    description:
-      "Minimal dashboard for stakeholders to monitor & manage auctions.",
-    imageUrl: "/projects/live-dashboard-card-poster.jpg",
-    video: clip("live-dashboard"),
-    cover: clip("live-dashboard-card"),
-    tag: "Internal",
-    details: {
-      role: "Frontend Developer",
-      techStack: [
-        { name: "Next.js", icon: "nextjs" },
-        { name: "Sass", icon: "sass" },
-        { name: "Tanstack", icon: "tanstack" },
-        {
-          name: "Slickgrid",
-          icon: "slickgrid",
-          url: "https://img.icons8.com/parakeet/48/grid.png",
-        },
-        {
-          name: "Zustand",
-          icon: "zustand",
-          url: "https://zustand-demo.pmnd.rs/logo192.png",
-        },
-        {
-          name: "Socket",
-          icon: "socket",
-        },
-        { name: "Docker", icon: "docker" },
-      ],
-      highlights: [
-        "Another engineer and I wrote it from scratch in a short window.",
-        "An auction dashboard plus role-based access, kept deliberately small.",
-        "Data-dense live tables on SlickGrid, state in Zustand, updates over sockets.",
-      ],
-      detailedDescription:
-        "## Overview\n\nA small dashboard for internal stakeholders to follow ongoing and scheduled auctions without opening the full auction system. It has an auction dashboard and role-based access, and nothing more on purpose.\n\n## Scope\n\nTables and summaries show the key details of each auction, with filters and status views.\n\n## How we worked\n\nAnother engineer and I wrote it from scratch in a short window, covering the frontend setup, architecture, state management and UI.\n\n## Frontend\n\nIt runs on Next.js. TanStack handles data fetching and caching, Zustand holds global state, SlickGrid draws the dense auction tables, and Sass styles it.\n\n## Deployment\n\nIt runs in Docker in an internal environment.",
-    },
-  },
-  {
     id: 4,
     slug: "mystic",
     title: "Mystic",
@@ -265,7 +225,7 @@ export const PROJECTS: Project[] = [
       webm: "/projects/mystic-playground.webm",
       poster: "/projects/mystic-playground-poster.jpg",
     },
-    link: { label: "Visit", url: "https://github.com/jagajith23/mystic" },
+    link: { label: "View code", url: "https://github.com/jagajith23/mystic" },
     playground: "mystic",
     tag: "Side Project",
     details: {
@@ -323,6 +283,47 @@ export const PROJECTS: Project[] = [
         "Reads a repository through the GitHub API and analyzes its ASTs.",
         "OpenAI GPT finds duplicated components and plans the refactors.",
       ],
+    },
+  },
+  {
+    id: 3,
+    slug: "live-auction-dashboard",
+    title: "Live Auction Dashboard",
+    description:
+      "Minimal dashboard for stakeholders to monitor & manage auctions.",
+    imageUrl: "/projects/live-dashboard-card-poster.jpg",
+    video: clip("live-dashboard"),
+    cover: clip("live-dashboard-card"),
+    tag: "Internal",
+    details: {
+      role: "Frontend Developer",
+      techStack: [
+        { name: "Next.js", icon: "nextjs" },
+        { name: "Sass", icon: "sass" },
+        { name: "Tanstack", icon: "tanstack" },
+        {
+          name: "Slickgrid",
+          icon: "slickgrid",
+          url: "https://img.icons8.com/parakeet/48/grid.png",
+        },
+        {
+          name: "Zustand",
+          icon: "zustand",
+          url: "https://zustand-demo.pmnd.rs/logo192.png",
+        },
+        {
+          name: "Socket",
+          icon: "socket",
+        },
+        { name: "Docker", icon: "docker" },
+      ],
+      highlights: [
+        "Another engineer and I wrote it from scratch in a short window.",
+        "An auction dashboard plus role-based access, kept deliberately small.",
+        "Data-dense live tables on SlickGrid, state in Zustand, updates over sockets.",
+      ],
+      detailedDescription:
+        "## Overview\n\nA small dashboard for internal stakeholders to follow ongoing and scheduled auctions without opening the full auction system. It has an auction dashboard and role-based access, and nothing more on purpose.\n\n## Scope\n\nTables and summaries show the key details of each auction, with filters and status views.\n\n## How we worked\n\nAnother engineer and I wrote it from scratch in a short window, covering the frontend setup, architecture, state management and UI.\n\n## Frontend\n\nIt runs on Next.js. TanStack handles data fetching and caching, Zustand holds global state, SlickGrid draws the dense auction tables, and Sass styles it.\n\n## Deployment\n\nIt runs in Docker in an internal environment.",
     },
   },
   {

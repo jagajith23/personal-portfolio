@@ -1,110 +1,59 @@
-import { AnimatePresence, motion, Variants } from "framer-motion";
+import { motion, Variants } from "framer-motion";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useState } from "react";
-import { ArrowDown, ArrowRight, ArrowUpRight } from "@phosphor-icons/react";
+import { ArrowRight, ArrowUpRight } from "@phosphor-icons/react";
 import MagneticButton from "./magnetic-button";
+import MoreProjects from "./more-projects";
 import ProjectMedia from "./project-media";
 import SectionHeading from "./section-heading";
 import { Project, PROJECTS, projectLink, projectPath } from "@/app/constants";
-import { EASE_OUT, revealVariants } from "@/lib/motion";
+import { revealVariants } from "@/lib/motion";
 
-const EASE = EASE_OUT;
-
-// First project is featured full-width; the rest sit in a 2-column grid.
-// Collapsed view = featured + one row (3 projects, as before).
+// The first project is featured full width, the next three sit under it as
+// cards, and everything after them is the More projects list.
 const [FEATURED, ...REST] = PROJECTS;
-const VISIBLE_REST = 2;
+const MAIN = REST.slice(0, 3);
+const MORE = REST.slice(3);
 
 const cardVariants: Variants = revealVariants;
 
-const ProjectSection = () => {
-    const [showAll, setShowAll] = useState(false);
-    const hidden = REST.slice(VISIBLE_REST);
+const ProjectSection = () => (
+    <section
+        className="mx-auto w-full max-w-7xl bg-black px-6 py-16 font-aoboshi md:px-12 md:py-24"
+        id="projects"
+    >
+        <SectionHeading title="Projects" />
 
-    return (
-        <section
-            className="mx-auto w-full max-w-7xl bg-black px-6 py-16 font-aoboshi md:px-12 md:py-24"
-            id="projects"
+        <motion.div
+            variants={cardVariants}
+            custom={0}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, margin: "-80px" }}
         >
-            <SectionHeading title="Projects" />
+            <ProjectCard project={FEATURED} featured />
+        </motion.div>
 
-            <motion.div
-                variants={cardVariants}
-                custom={0}
-                initial="hidden"
-                whileInView="visible"
-                viewport={{ once: true, margin: "-80px" }}
-            >
-                <ProjectCard project={FEATURED} featured />
-            </motion.div>
+        <div className="mt-16 grid grid-cols-1 gap-x-8 gap-y-14 md:grid-cols-2 lg:grid-cols-3">
+            {MAIN.map((p, i) => (
+                <motion.div
+                    key={p.id}
+                    variants={cardVariants}
+                    custom={i + 1}
+                    initial="hidden"
+                    whileInView="visible"
+                    viewport={{ once: true, margin: "-80px" }}
+                    // Two columns leave the third card alone, so it spans both.
+                    className={i === 2 ? "md:max-lg:col-span-2" : undefined}
+                >
+                    <ProjectCard project={p} />
+                </motion.div>
+            ))}
+        </div>
 
-            <div className="mt-16 grid grid-cols-1 gap-x-8 gap-y-14 md:grid-cols-2">
-                {REST.slice(0, VISIBLE_REST).map((p, i) => (
-                    <motion.div
-                        key={p.id}
-                        variants={cardVariants}
-                        custom={i + 1}
-                        initial="hidden"
-                        whileInView="visible"
-                        viewport={{ once: true, margin: "-80px" }}
-                    >
-                        <ProjectCard project={p} />
-                    </motion.div>
-                ))}
-            </div>
-
-            <AnimatePresence initial={false}>
-                {showAll && (
-                    <motion.div
-                        key="more"
-                        initial={{ height: 0, opacity: 0 }}
-                        animate={{ height: "auto", opacity: 1 }}
-                        transition={{ duration: 0.6, ease: EASE }}
-                        className="overflow-hidden"
-                    >
-                        <div className="grid grid-cols-1 gap-x-8 gap-y-14 pt-14 md:grid-cols-2">
-                            {hidden.map((p, i) => (
-                                <motion.div
-                                    key={p.id}
-                                    variants={cardVariants}
-                                    custom={i}
-                                    initial="hidden"
-                                    animate="visible"
-                                >
-                                    <ProjectCard project={p} />
-                                </motion.div>
-                            ))}
-                        </div>
-                    </motion.div>
-                )}
-            </AnimatePresence>
-
-            <AnimatePresence>
-                {hidden.length > 0 && !showAll && (
-                    <motion.button
-                        key="see-more"
-                        type="button"
-                        onClick={() => setShowAll(true)}
-                        aria-expanded={showAll}
-                        exit={{ opacity: 0, y: 24 }}
-                        transition={{ duration: 0.4, ease: EASE }}
-                        whileTap={{ scale: 0.97 }}
-                        className="group mx-auto mt-16 flex min-h-11 min-w-24 flex-col items-center justify-center gap-2 px-4 py-2 text-zinc-300 transition-colors hover:text-white"
-                    >
-                        <span className="text-sm tracking-tight">See more</span>
-                        <ArrowDown
-                            size={18}
-                            weight="bold"
-                            aria-hidden
-                            className="transition-transform duration-300 group-hover:translate-y-1"
-                        />
-                    </motion.button>
-                )}
-            </AnimatePresence>
-        </section>
-    );
-};
+        {MORE.length > 0 && <MoreProjects projects={MORE} />}
+    </section>
+);
 
 const ProjectCard = ({
     project,
@@ -184,6 +133,21 @@ const ProjectCard = ({
             </p>
 
             <div className="-my-2 flex flex-wrap items-center gap-x-6 text-sm">
+                {project.playground && (
+                    <Link
+                        href={`${href}#playground`}
+                        className="group inline-flex min-h-11 items-center gap-1 text-zinc-300 transition-colors hover:text-signature"
+                    >
+                        Try it
+                        <span className="sr-only"> in the {title} playground</span>
+                        <ArrowRight
+                            size={14}
+                            weight="bold"
+                            aria-hidden
+                            className="transition-transform duration-200 group-hover:translate-x-1"
+                        />
+                    </Link>
+                )}
                 <Link
                     href={href}
                     className="group inline-flex min-h-11 items-center gap-1 text-zinc-300 underline underline-offset-4 transition-colors hover:text-white"

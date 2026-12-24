@@ -1555,6 +1555,33 @@ body {
   color: var(--roll-text-over) !important;
 }
 
+/* More projects rows (components/more-projects.tsx): the whole row is the
+   link; hover and keyboard focus light it the same way. */
+.more-row {
+  border-radius: 0.5rem;
+  transition: background-color 200ms ease-out;
+}
+.more-row:hover,
+.more-row:focus-visible {
+  background-color: rgb(255 255 255 / 0.04);
+}
+.more-row:hover .more-row-title,
+.more-row:focus-visible .more-row-title {
+  color: var(--color-signature);
+}
+[data-design="brutal"] .more-row {
+  border-radius: 0;
+}
+[data-design="brutal"] .more-row:hover,
+[data-design="brutal"] .more-row:focus-visible {
+  background-color: var(--bru-accent);
+}
+[data-design="brutal"] .more-row:hover .more-row-title,
+[data-design="brutal"] .more-row:focus-visible .more-row-title,
+[data-design="brutal"] .more-row:hover .group-hover\:text-signature {
+  color: var(--bru-ink);
+}
+
 /* Footer giant name: no synthetic bold (Aoboshi only ships regular). Safari's
    fake bold leaves jagged overlaps on glyph terminals at this size. */
 .footer-watermark {

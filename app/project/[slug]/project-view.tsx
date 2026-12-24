@@ -323,7 +323,8 @@ export default function ProjectView({ slug }: { slug: string }) {
                         whileInView={{ y: 0 }}
                         viewport={{ once: true, margin: "-100px" }}
                         transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-                        className="mt-24"
+                        id="playground"
+                        className="mt-24 scroll-mt-28"
                     >
                         <h2 className="mb-2 text-2xl font-bold text-zinc-100">
                             Try it
