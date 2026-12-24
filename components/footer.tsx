@@ -1,11 +1,12 @@
 "use client";
 
 import { AnimatePresence, motion } from "framer-motion";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import MagneticButton from "./magnetic-button";
 import { smoothScrollTo } from "./navigation/smooth-scroll";
 import Image from "next/image";
 import { ArrowUpRight, Copy } from "@phosphor-icons/react";
+import BadgeStack from "./leetcode-badge-stack";
 import MusicWidget from "./music-widget";
 import FooterDoodle from "./footer-doodle";
 
@@ -43,7 +44,35 @@ const NAV_LINKS = [
     { name: "Skills", href: "#skills" },
 ];
 
+export type LeetCodeBadge = {
+    id: string;
+    name: string;
+    shortName: string;
+    icon: string;
+    hoverText: string;
+    creationDate: number;
+    category: string;
+    medal: {
+        slug: string;
+        config: {
+            iconGif: string;
+        };
+    };
+};
+
 export default function Footer() {
+    const [badges, setBadges] = useState<LeetCodeBadge[]>([]);
+
+    useEffect(() => {
+        fetch("/api/leetcode-badges?username=jagajith23")
+            .then((res) => res.json())
+            .then((data) => {
+                setBadges(data?.data?.matchedUser?.badges ?? []);
+            })
+            // Badges are decorative; on failure the stack just stays empty.
+            .catch(() => setBadges([]));
+    }, []);
+
     return (
         <footer
             id="contact"
@@ -107,9 +136,9 @@ export default function Footer() {
                     <div className="flex flex-col gap-4">
                         <div className="flex flex-col">
                             <p className="text-zinc-400 tracking-tighter text-sm">
-                                LeetCode
+                                LeetCode badges
                             </p>
-                            {/* Stats go here once the owner supplies them. */}
+                            <BadgeStack badges={badges} />
                             <a
                                 href="https://leetcode.com/u/jagajith23/"
                                 target="_blank"
