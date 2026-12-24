@@ -143,7 +143,7 @@ export default function Footer() {
                                         onClick={() =>
                                             smoothScrollTo(link.href)
                                         }
-                                        className="inline-flex min-h-11 items-center text-zinc-400 hover:text-white transition-colors duration-300 text-sm"
+                                        className="inline-flex min-h-11 min-w-11 items-center text-zinc-400 hover:text-white transition-colors duration-300 text-sm"
                                     >
                                         {link.name}
                                     </a>
