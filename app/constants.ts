@@ -20,11 +20,19 @@ export type Project = {
   brutal?: { video: ProjectVideo; cover: ProjectVideo };
   /** Optional in-browser demo rendered on the project page. */
   playground?: "mystic";
-  projectUrl?: string;
+  /**
+   * The project's one outward link. `demo` points at the recorded demo on the
+   * project's own page instead of an outside address.
+   */
+  link?: ProjectLink;
   isInternal?: boolean;
   tag: ProjectTag;
   details?: ProjectDetails;
 };
+
+type ProjectLink =
+  | { label: string; url: string }
+  | { label: string; demo: true };
 
 type ProjectDetails = {
   role?: string;
@@ -56,7 +64,7 @@ export const PROJECTS: Project[] = [
       webm: "/projects/portfolio-riders.webm",
       poster: "/projects/portfolio-riders-poster.jpg",
     },
-    projectUrl: "https://qa-web-admin.captainasadgroupofcompanies.com/",
+    link: { label: "Watch demo", demo: true },
     tag: "Freelance",
     details: {
       role: "Full Stack Developer",
@@ -103,7 +111,7 @@ export const PROJECTS: Project[] = [
       video: clip("auction-modern-brutal"),
       cover: clip("auction-modern-brutal-card"),
     },
-    projectUrl: "https://www.xome.com/",
+    link: { label: "Visit", url: "https://www.xome.com/" },
     tag: "Internal",
     details: {
       role: "Software Development Engineer I",
@@ -154,7 +162,7 @@ export const PROJECTS: Project[] = [
       video: clip("auction-legacy-brutal"),
       cover: clip("auction-legacy-brutal-card"),
     },
-    projectUrl: "https://www.xome.com/",
+    link: { label: "Visit", url: "https://www.xome.com/" },
     tag: "Internal",
     details: {
       role: "Software Development Engineer I",
@@ -247,7 +255,7 @@ export const PROJECTS: Project[] = [
       webm: "/projects/mystic-playground.webm",
       poster: "/projects/mystic-playground-poster.jpg",
     },
-    projectUrl: "https://github.com/jagajith23/mystic",
+    link: { label: "Visit", url: "https://github.com/jagajith23/mystic" },
     playground: "mystic",
     tag: "Side Project",
     details: {
@@ -276,7 +284,7 @@ export const PROJECTS: Project[] = [
       webm: "/projects/paprika-butchery.webm",
       poster: "/projects/paprika-butchery-poster.jpg",
     },
-    projectUrl: "https://qa-butchery.captainasadgroupofcompanies.com",
+    link: { label: "Watch demo", demo: true },
     tag: "Freelance",
     details: {
       role: "Full Stack Developer",
@@ -360,6 +368,17 @@ export const PROJECTS: Project[] = [
   //   },
   // },
 ];
+
+/** Where a project's page lives. */
+export const projectPath = (p: Pick<Project, "id">) => `/project/${p.id}`;
+
+/** Where a project's link goes, and whether that is another site. */
+export function projectLink(p: Project) {
+  if (!p.link) return null;
+  return "url" in p.link
+    ? { label: p.link.label, href: p.link.url, external: true }
+    : { label: p.link.label, href: `${projectPath(p)}#demo`, external: false };
+}
 
 export const DURATION = 1.2;
 export const DELAY = 0.4;

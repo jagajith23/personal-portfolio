@@ -1,7 +1,8 @@
 "use client";
 
 import { useMemo } from "react";
-import { PROJECTS } from "@/app/constants";
+import { useRouter } from "next/navigation";
+import { PROJECTS, projectLink, projectPath } from "@/app/constants";
 import { useDesign } from "../design-provider";
 import { smoothScrollTo } from "../navigation/smooth-scroll";
 import { useAchievements } from "./achievements";
@@ -21,6 +22,7 @@ export type FunAction = {
 /** Actions shared by the command palette (and reused by the terminal). */
 export function useFunActions(): FunAction[] {
     const { setDesign } = useDesign();
+    const router = useRouter();
     const { unlock } = useAchievements();
 
     return useMemo<FunAction[]>(() => {
@@ -42,19 +44,25 @@ export function useFunActions(): FunAction[] {
                 label: `Project: ${project.title}`,
                 group: "Projects",
                 keywords: `${project.tag} work ${project.description}`,
-                hint: project.projectUrl ? "Open ↗" : "View",
-                perform: () => {
-                    if (project.projectUrl) {
-                        window.open(
-                            project.projectUrl,
-                            "_blank",
-                            "noopener,noreferrer",
-                        );
-                    } else {
-                        smoothScrollTo("#projects");
-                    }
-                },
+                hint: "View",
+                perform: () => router.push(projectPath(project)),
             });
+
+            const link = projectLink(project);
+            if (link) {
+                actions.push({
+                    id: `project-link-${project.id}`,
+                    label: `${link.label}: ${project.title}`,
+                    group: "Projects",
+                    keywords: `${project.tag} link demo live`,
+                    hint: link.external ? "Open ↗" : "View",
+                    perform: () => {
+                        if (link.external)
+                            window.open(link.href, "_blank", "noopener,noreferrer");
+                        else router.push(link.href);
+                    },
+                });
+            }
         }
 
         actions.push(
@@ -157,5 +165,5 @@ export function useFunActions(): FunAction[] {
         );
 
         return actions;
-    }, [setDesign, unlock]);
+    }, [setDesign, unlock, router]);
 }

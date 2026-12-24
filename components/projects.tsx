@@ -1,11 +1,12 @@
 import { AnimatePresence, motion, Variants } from "framer-motion";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { ArrowDown, ArrowRight, ArrowUpRight } from "@phosphor-icons/react";
 import MagneticButton from "./magnetic-button";
 import ProjectMedia from "./project-media";
 import SectionHeading from "./section-heading";
-import { Project, PROJECTS } from "@/app/constants";
+import { Project, PROJECTS, projectLink, projectPath } from "@/app/constants";
 import { EASE_OUT, revealVariants } from "@/lib/motion";
 
 const EASE = EASE_OUT;
@@ -112,8 +113,15 @@ const ProjectCard = ({
     project: Project;
     featured?: boolean;
 }) => {
-    const { id, title, description, imageUrl, video, cover, brutal, projectUrl, tag } = project;
-    const href = `/project/${id}`;
+    const { title, description, imageUrl, video, cover, brutal, tag } = project;
+    const href = projectPath(project);
+    const link = projectLink(project);
+    const router = useRouter();
+    const openLink = () => {
+        if (!link) return;
+        if (link.external) window.open(link.href, "_blank", "noopener");
+        else router.push(link.href);
+    };
     // The featured tile is wider, so ask Unsplash for a larger rendition.
     const src = featured ? imageUrl.replace("w=600", "w=1400") : imageUrl;
 
@@ -132,14 +140,14 @@ const ProjectCard = ({
                     className="transition-transform duration-500 ease-out group-hover/media:scale-[1.03]"
                 />
             </Link>
-            {projectUrl && (
-                // Magnetic "visit" button on hover for pointer devices only.
+            {link && (
+                // Magnetic link button on hover for pointer devices only.
                 <div className="pointer-events-none absolute inset-0 hidden items-center justify-center bg-black/30 opacity-0 transition-opacity duration-300 group-hover/media:opacity-100 [@media(hover:hover)]:flex">
                     <div className="pointer-events-auto">
                         <MagneticButton
-                            ariaLabel={`Visit ${title}`}
-                            onClick={() => window.open(projectUrl, "_blank", "noopener")}
-                            arrowHoverDirection="north-east"
+                            ariaLabel={`${link.label}: ${title}`}
+                            onClick={openLink}
+                            arrowHoverDirection={link.external ? "north-east" : "south-east"}
                         />
                     </div>
                 </div>
@@ -183,15 +191,16 @@ const ProjectCard = ({
                         className="transition-transform duration-200 group-hover:translate-x-1"
                     />
                 </Link>
-                {projectUrl && (
-                    // Always-visible external link so touch users can reach it too.
+                {link && (
+                    // Always-visible link so touch users can reach it too.
                     <a
-                        href={projectUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
+                        href={link.href}
+                        {...(link.external
+                            ? { target: "_blank", rel: "noopener noreferrer" }
+                            : {})}
                         className="group inline-flex items-center gap-1 text-zinc-400 transition-colors hover:text-signature"
                     >
-                        Visit
+                        {link.label}
                         <ArrowUpRight
                             size={14}
                             weight="bold"

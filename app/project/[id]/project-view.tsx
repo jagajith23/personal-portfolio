@@ -1,12 +1,13 @@
 "use client";
 
-import { Project, PROJECTS } from "@/app/constants";
+import { Project, PROJECTS, projectLink } from "@/app/constants";
 import dynamic from "next/dynamic";
 import Link from "next/link";
 import Image from "next/image";
 import { AnimatePresence, motion, Variants } from "framer-motion";
 import { useState } from "react";
 import {
+    ArrowDown,
     ArrowLeft,
     ArrowRight,
     ArrowUpRight,
@@ -58,6 +59,7 @@ export default function ProjectView({ id }: { id: string }) {
     // A short stack would sit in a tall, mostly empty side card, so those
     // projects give the media the full width and list role and stack below.
     const compact = (project?.details?.techStack.length ?? 0) <= COMPACT_STACK_MAX;
+    const link = project ? projectLink(project) : null;
 
 
     if (!project) {
@@ -87,11 +89,13 @@ export default function ProjectView({ id }: { id: string }) {
                         </motion.div>
                     </Link>
 
-                    {project.projectUrl && (
+                    {link && (
                         <motion.a
-                            href={project.projectUrl}
-                            target="_blank"
-                            rel="noreferrer"
+                            // On its own page the demo link is just a jump down.
+                            href={link.external ? link.href : "#demo"}
+                            {...(link.external
+                                ? { target: "_blank", rel: "noopener noreferrer" }
+                                : {})}
                             initial="rest"
                             whileHover="hover"
                             whileTap="tap"
@@ -102,16 +106,22 @@ export default function ProjectView({ id }: { id: string }) {
                             }}
                             className="project-nav-btn pointer-events-auto flex items-center gap-2 text-sm text-zinc-400 hover:text-white transition-colors border border-zinc-800 rounded-full px-4 py-2 bg-black/60 backdrop-blur"
                         >
-                            Visit
+                            {link.label}
                             <motion.span
                                 className="inline-flex"
                                 variants={{
                                     rest: { x: 0, y: 0 },
-                                    hover: { x: 2, y: -2 },
+                                    hover: link.external
+                                        ? { x: 2, y: -2 }
+                                        : { x: 0, y: 2 },
                                 }}
                                 transition={{ duration: 0.2 }}
                             >
-                                <ArrowUpRight size={14} weight="bold" aria-hidden />
+                                {link.external ? (
+                                    <ArrowUpRight size={14} weight="bold" aria-hidden />
+                                ) : (
+                                    <ArrowDown size={14} weight="bold" aria-hidden />
+                                )}
                             </motion.span>
                         </motion.a>
                     )}
@@ -158,7 +168,8 @@ export default function ProjectView({ id }: { id: string }) {
                         transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
                         // A clip keeps its own 16:10 frame so nothing is
                         // cropped; a still image fills the fixed height.
-                        className={`${compact ? "lg:col-span-3" : "lg:col-span-2"} relative rounded-xl overflow-hidden group ${
+                        id="demo"
+                        className={`${compact ? "lg:col-span-3" : "lg:col-span-2"} relative scroll-mt-28 rounded-xl overflow-hidden group ${
                             project.video ? "aspect-[16/10]" : "h-100 lg:h-125"
                         }`}
                     >

@@ -2,7 +2,8 @@
 
 import { AnimatePresence, motion } from "framer-motion";
 import { Fragment, useEffect, useRef, useState, type ReactNode } from "react";
-import { PROJECTS } from "@/app/constants";
+import { useRouter } from "next/navigation";
+import { PROJECTS, projectLink, projectPath } from "@/app/constants";
 import { useDesign } from "../design-provider";
 import { smoothScrollTo } from "../navigation/smooth-scroll";
 import { useAchievements } from "./achievements";
@@ -64,6 +65,7 @@ export default function Terminal() {
     const bodyRef = useRef<HTMLDivElement>(null);
 
     const { design, setDesign } = useDesign();
+    const router = useRouter();
     const { unlock } = useAchievements();
 
     const push = (node: ReactNode) =>
@@ -220,27 +222,20 @@ export default function Terminal() {
                             <span className="text-signature">projects</span>.
                         </span>,
                     );
-                } else if (project.projectUrl) {
-                    window.open(
-                        project.projectUrl,
-                        "_blank",
-                        "noopener,noreferrer",
-                    );
-                    push(
-                        <span className="text-zinc-300">
-                            Opening{" "}
-                            <Link href={project.projectUrl}>
-                                {project.title}
-                            </Link>{" "}
-                            ↗
-                        </span>,
-                    );
                 } else {
-                    smoothScrollTo("#projects");
+                    const link = projectLink(project);
+                    router.push(projectPath(project));
                     setOpen(false);
                     push(
                         <span className="text-zinc-300">
-                            Scrolling to {project.title}…
+                            Opening {project.title}…
+                            {link?.external && (
+                                <>
+                                    {" "}
+                                    ({link.label}:{" "}
+                                    <Link href={link.href}>{link.href}</Link>)
+                                </>
+                            )}
                         </span>,
                     );
                 }
