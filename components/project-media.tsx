@@ -18,13 +18,16 @@ export default function ProjectMedia({
     sizes,
     priority = false,
     className = "",
+    fallback,
 }: {
-    imageUrl: string;
+    imageUrl?: string;
     video?: ProjectVideo;
     brutalVideo?: ProjectVideo;
     sizes: string;
     priority?: boolean;
     className?: string;
+    /** Shown when there is neither a clip nor an image. */
+    fallback?: React.ReactNode;
 }) {
     const ref = useRef<HTMLVideoElement>(null);
     const reduce = useReducedMotion();
@@ -52,6 +55,7 @@ export default function ProjectMedia({
     }, [reduce, clip?.mp4]);
 
     if (!clip) {
+        if (!imageUrl) return <>{fallback}</>;
         return (
             <Image
                 src={imageUrl}

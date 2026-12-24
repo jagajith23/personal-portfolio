@@ -17,6 +17,7 @@ import { Fragment, useEffect, useRef, useState } from "react";
 import SectionHeading from "./section-heading";
 import {
   ClaudeAI,
+  CloudflareWorkers,
   CSharp,
   CSS,
   Dart,
@@ -30,6 +31,8 @@ import {
   FramerLight,
   Git,
   GitHubCopilotDark,
+  GitHubDark,
+  GitHubLight,
   HTML5,
   Java,
   JavaScript,
@@ -43,11 +46,14 @@ import {
   Nextjs,
   Nginx,
   Nodejs,
+  OpenAIDark,
+  OpenAILight,
   PostgreSQL,
   Python,
   ReactDark,
   Redis,
   Sass,
+  SQLite,
   SocketIODark,
   SocketIOLight,
   TailwindCSS,
@@ -561,6 +567,10 @@ export const TechIcon = ({ icon }: { icon: string }) => {
     sqlserver: <MicrosoftSQLServer />,
     kubernetes: <Kubernetes />,
     ember: <Ember />,
+    cloudflare: <CloudflareWorkers />,
+    sqlite: <SQLite />,
+    openai: isBrutal ? <OpenAILight /> : <OpenAIDark />,
+    github: isBrutal ? <GitHubLight /> : <GitHubDark />,
   };
 
   const content = paths[icon] || <circle cx="12" cy="12" r="10" />;

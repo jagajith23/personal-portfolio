@@ -10,8 +10,13 @@ export type Project = {
   id: number;
   title: string;
   description: string;
-  /** Static cover; also used for Open Graph. With a video, use its poster. */
-  imageUrl: string;
+  /**
+   * Static cover; also used for Open Graph. With a video, use its poster.
+   * Without one the card shows a type-only cover built from the stack.
+   */
+  imageUrl?: string;
+  /** Shown on the type-only cover. */
+  year?: string;
   /** Optional muted looping clip shown in place of the image. */
   video?: ProjectVideo;
   /** A version of the clip made for cards, without captions. */
@@ -275,6 +280,51 @@ export const PROJECTS: Project[] = [
       ],
       detailedDescription:
         "## Overview\n\nMystic is a small, dynamically typed programming language I built to understand how interpreters work. I started from the design in Crafting Interpreters and wrote the whole pipeline by hand, twice: once in Java and once in Python.\n\n## How it works\n\nSource code passes through a scanner, a recursive descent parser that builds a syntax tree, a resolver that binds each variable to its scope before the program runs, and a tree-walking interpreter. The resolver is what lets closures capture the right variable.\n\n## What I added\n\nOn top of the base design I added break and continue (checked before the program runs), a ternary operator, string and number concatenation, and a division-by-zero error. Both implementations run the same example programs in CI and must print identical output.",
+    },
+  },
+  {
+    id: 8,
+    title: "AI Interview Coach",
+    description:
+      "An interview-prep agent that remembers your weak topics, built on Cloudflare Durable Objects and Llama 3.3.",
+    year: "2026",
+    tag: "Side Project",
+    details: {
+      techStack: [
+        { name: "TypeScript", icon: "typescript" },
+        { name: "React", icon: "react" },
+        { name: "Workers AI", icon: "cloudflare" },
+        { name: "Durable Objects", icon: "cloudflare" },
+        { name: "SQLite", icon: "sqlite" },
+      ],
+      highlights: [
+        "Each user gets a Durable Object with SQLite memory of their weak topics.",
+        "Llama 3.3 grades each answer, then replies, using tool calling.",
+      ],
+      detailedDescription:
+        "## Overview\n\nAI Interview Coach is an interview-prep agent. Every user gets their own Durable Object, which keeps a SQLite memory of the topics they are weak on. Llama 3.3 on Cloudflare Workers AI grades each answer first and then replies, using tool calling.",
+    },
+  },
+  {
+    id: 9,
+    title: "Codebase Duplication Analyzer",
+    description:
+      "Uses the GitHub API and OpenAI GPT to find duplicated components in a codebase and plan refactors.",
+    year: "2026",
+    tag: "Side Project",
+    details: {
+      techStack: [
+        { name: "React", icon: "react" },
+        { name: "Next.js", icon: "nextjs" },
+        { name: "GitHub API", icon: "github" },
+        { name: "OpenAI GPT API", icon: "openai" },
+      ],
+      highlights: [
+        "Reads a repository through the GitHub API and analyzes its ASTs.",
+        "OpenAI GPT finds duplicated components and plans the refactors.",
+      ],
+      detailedDescription:
+        "## Overview\n\nThe Codebase Duplication Analyzer reads a repository through the GitHub API, analyzes the code's ASTs and uses OpenAI GPT to detect duplicated components and plan refactors to remove them.",
     },
   },
   {

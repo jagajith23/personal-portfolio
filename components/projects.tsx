@@ -123,7 +123,7 @@ const ProjectCard = ({
         else router.push(link.href);
     };
     // The featured tile is wider, so ask Unsplash for a larger rendition.
-    const src = featured ? imageUrl.replace("w=600", "w=1400") : imageUrl;
+    const src = featured ? imageUrl?.replace("w=600", "w=1400") : imageUrl;
 
     const media = (
         <div
@@ -138,6 +138,7 @@ const ProjectCard = ({
                     brutalVideo={brutal?.cover}
                     sizes={featured ? "(min-width: 1024px) 60vw, 100vw" : "(min-width: 768px) 50vw, 100vw"}
                     className="transition-transform duration-500 ease-out group-hover/media:scale-[1.03]"
+                    fallback={<TypeCover project={project} />}
                 />
             </Link>
             {link && (
@@ -238,5 +239,22 @@ const ProjectCard = ({
         </article>
     );
 };
+
+/**
+ * Cover for a project with no recording yet: its year and stack, set in type
+ * on the card surface, so the picture still says something about the work.
+ */
+const TypeCover = ({ project }: { project: Project }) => (
+    <div className="project-type-cover absolute inset-0 flex flex-col justify-between p-6 md:p-8">
+        <span className="font-mono text-sm text-zinc-400">
+            {project.year ?? project.tag}
+        </span>
+        <ul className="flex flex-wrap gap-x-4 gap-y-1 text-xl font-semibold tracking-[-0.01em] text-zinc-300 md:text-2xl">
+            {project.details?.techStack.map((t) => (
+                <li key={t.name}>{t.name}</li>
+            ))}
+        </ul>
+    </div>
+);
 
 export default ProjectSection;

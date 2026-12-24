@@ -177,6 +177,7 @@ export default function ProjectView({ id }: { id: string }) {
 
                 {/* BENTO GRID LAYOUT */}
                 <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                    {(video || project.imageUrl) && (
                     <motion.div
                         initial={{ opacity: 0, scale: 0.95 }}
                         whileInView={{ opacity: 1, scale: 1 }}
@@ -205,6 +206,7 @@ export default function ProjectView({ id }: { id: string }) {
                             />
                         )}
                     </motion.div>
+                    )}
 
                     {!compact && (
                     <motion.div
