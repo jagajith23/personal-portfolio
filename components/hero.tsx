@@ -232,7 +232,7 @@ function HeroActions() {
               title={name}
               className="hero-cta-icon grid h-11 w-11 place-items-center rounded-full text-zinc-400 transition-colors duration-150 ease-out hover:bg-white/[0.06] hover:text-zinc-100"
             >
-              <Icon aria-hidden size={22} />
+              <Icon aria-hidden size={26} weight="fill" />
             </a>
           </Magnetic>
         ))}
