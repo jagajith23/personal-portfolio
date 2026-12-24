@@ -284,6 +284,10 @@ export const PROJECTS: Project[] = [
     title: "Codebase Duplication Analyzer",
     description:
       "Uses the GitHub API and OpenAI GPT to find duplicated components in a codebase and plan refactors.",
+    // An animated walk-through of the flow; the tool itself is internal.
+    imageUrl: "/projects/duplication-analyzer-card-poster.jpg",
+    video: clip("duplication-analyzer"),
+    cover: clip("duplication-analyzer-card"),
     year: "2026",
     tag: "Internal",
     vibeCoded: true,
