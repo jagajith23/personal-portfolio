@@ -6,7 +6,11 @@ import type { Transition, Variants } from "framer-motion";
  */
 export const EASE_OUT = [0.23, 1, 0.32, 1] as const;
 
-/** Section content scrolling into view: fade and rise, then settle. */
+/**
+ * Section content scrolling into view: it rises and settles. Only the
+ * position moves, never the opacity, so the text is readable in the server
+ * HTML and before any script runs.
+ */
 export const REVEAL_DURATION = 0.6;
 export const REVEAL_RISE = 24;
 /** Gap between siblings that enter together. */
@@ -20,9 +24,8 @@ export const revealTransition = (index = 0): Transition => ({
 
 /** For `variants` use; pass the sibling index as `custom`. */
 export const revealVariants: Variants = {
-    hidden: { opacity: 0, y: REVEAL_RISE },
+    hidden: { y: REVEAL_RISE },
     visible: (index: number = 0) => ({
-        opacity: 1,
         y: 0,
         transition: revealTransition(index),
     }),
@@ -31,8 +34,8 @@ export const revealVariants: Variants = {
 /** Props for a plain "reveal once when it scrolls in" wrapper. */
 export const revealInView = (index = 0) =>
     ({
-        initial: { opacity: 0, y: REVEAL_RISE },
-        whileInView: { opacity: 1, y: 0 },
+        initial: { y: REVEAL_RISE },
+        whileInView: { y: 0 },
         viewport: { once: true, margin: "-60px" },
         transition: revealTransition(index),
     }) as const;

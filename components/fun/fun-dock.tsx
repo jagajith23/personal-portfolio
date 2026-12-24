@@ -29,8 +29,8 @@ export default function FunDock() {
 
     return (
         <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
+            initial={{ y: 20 }}
+            animate={{ y: 0 }}
             transition={{ duration: 0.6, delay: 1.2, ease: [0.16, 1, 0.3, 1] }}
             className="fun-dock fixed bottom-4 right-4 z-55 flex items-center gap-1 rounded-full border border-white/10 bg-zinc-950/60 p-1 md:bottom-6 md:right-6 shadow-2xl shadow-black/50 backdrop-blur-xl"
         >

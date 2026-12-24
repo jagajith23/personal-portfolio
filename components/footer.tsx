@@ -85,8 +85,8 @@ export default function Footer() {
                 <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-12 mb-20">
                     <div className="flex flex-col gap-4 max-w-3xl">
                         <motion.div
-                            initial={{ opacity: 0, y: 20 }}
-                            whileInView={{ opacity: 1, y: 0 }}
+                            initial={{ y: 20 }}
+                            whileInView={{ y: 0 }}
                             viewport={{ once: true }}
                             transition={{
                                 duration: 0.5,
@@ -104,8 +104,8 @@ export default function Footer() {
                         </motion.div>
 
                         <motion.div
-                            initial={{ opacity: 0, y: 20 }}
-                            whileInView={{ opacity: 1, y: 0 }}
+                            initial={{ y: 20 }}
+                            whileInView={{ y: 0 }}
                             viewport={{ once: true }}
                             transition={{ duration: 0.8, delay: 0.1 }}
                             className="mt-6"
@@ -116,8 +116,8 @@ export default function Footer() {
 
                     {/* Back to Top */}
                     <motion.div
-                        initial={{ opacity: 0, scale: 0.9 }}
-                        whileInView={{ opacity: 1, scale: 1 }}
+                        initial={{ scale: 0.9 }}
+                        whileInView={{ scale: 1 }}
                         viewport={{ once: true }}
                         transition={{ duration: 0.5, delay: 0.2 }}
                     >

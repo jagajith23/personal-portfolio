@@ -29,18 +29,16 @@ const MysticPlayground = dynamic(
 const COMPACT_STACK_MAX = 6;
 
 const fadeInUp: Variants = {
-    hidden: { opacity: 0, y: 20 },
+    hidden: { y: 20 },
     visible: {
-        opacity: 1,
         y: 0,
         transition: { duration: 0.6, ease: [0.22, 1, 0.36, 1] },
     },
 };
 
 const staggerContainer: Variants = {
-    hidden: { opacity: 0 },
+    hidden: {},
     visible: {
-        opacity: 1,
         transition: {
             staggerChildren: 0.1,
             delayChildren: 0.2,
@@ -180,8 +178,8 @@ export default function ProjectView({ slug }: { slug: string }) {
                 <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
                     {(video || project.imageUrl) && (
                     <motion.div
-                        initial={{ opacity: 0, scale: 0.95 }}
-                        whileInView={{ opacity: 1, scale: 1 }}
+                        initial={{ scale: 0.95 }}
+                        whileInView={{ scale: 1 }}
                         viewport={{ once: true }}
                         transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
                         // A clip keeps its own 16:10 frame so nothing is
@@ -275,8 +273,8 @@ export default function ProjectView({ slug }: { slug: string }) {
 
                 {compact && project.details && (
                     <motion.section
-                        initial={{ opacity: 0, y: 20 }}
-                        whileInView={{ opacity: 1, y: 0 }}
+                        initial={{ y: 20 }}
+                        whileInView={{ y: 0 }}
                         viewport={{ once: true, margin: "-100px" }}
                         transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
                         className="mt-16 max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-x-12 gap-y-6"
@@ -321,8 +319,8 @@ export default function ProjectView({ slug }: { slug: string }) {
 
                 {project.playground === "mystic" && (
                     <motion.section
-                        initial={{ opacity: 0, y: 20 }}
-                        whileInView={{ opacity: 1, y: 0 }}
+                        initial={{ y: 20 }}
+                        whileInView={{ y: 0 }}
                         viewport={{ once: true, margin: "-100px" }}
                         transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
                         className="mt-24"
@@ -341,8 +339,8 @@ export default function ProjectView({ slug }: { slug: string }) {
                 {/* HIGHLIGHTS */}
                 {project.details?.highlights && (
                     <motion.section
-                        initial={{ opacity: 0, y: 20 }}
-                        whileInView={{ opacity: 1, y: 0 }}
+                        initial={{ y: 20 }}
+                        whileInView={{ y: 0 }}
                         viewport={{ once: true, margin: "-100px" }}
                         transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
                         className="mt-24 max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-12"
@@ -365,8 +363,8 @@ export default function ProjectView({ slug }: { slug: string }) {
 
                 {project.caseStudy?.diagram === "auction" && (
                     <motion.section
-                        initial={{ opacity: 0, y: 20 }}
-                        whileInView={{ opacity: 1, y: 0 }}
+                        initial={{ y: 20 }}
+                        whileInView={{ y: 0 }}
                         viewport={{ once: true, margin: "-100px" }}
                         transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
                         className="mt-24 max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-12"
@@ -442,8 +440,8 @@ export default function ProjectView({ slug }: { slug: string }) {
                                     return (
                                         <motion.div
                                             key={index}
-                                            initial={{ opacity: 0, y: 20 }}
-                                            whileInView={{ opacity: 1, y: 0 }}
+                                            initial={{ y: 20 }}
+                                            whileInView={{ y: 0 }}
                                             viewport={{ once: true }}
                                             transition={{
                                                 delay: index * 0.1,
