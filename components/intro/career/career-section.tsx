@@ -30,6 +30,7 @@ const Wire = ({ label }: { label: string }) => (
 // From the resume. The same facts are on the back of the current badge.
 const PROOF = [
     ".NET 10 services handling 2M+ API requests a day",
+    "Sole engineer on the Python auction platform, with user-module test coverage raised to 98%",
     "Split one service into separate Auction and Offer services",
     "Reconciled 438K rows across 16 tables, catching 70K orphaned bids before go-live",
 ];
@@ -103,7 +104,7 @@ const Career = () => (
             <div className="self-start xl:max-w-md xl:self-center">
                 <SectionHeading
                     title="Career"
-                    subtitle="The places I've worked and the problems I've helped solve."
+                    subtitle="Intern to SDE I at Xome, working across Python, .NET and React."
                     className="mb-0"
                 />
                 {/* The headline numbers, readable without flipping a badge. */}

@@ -52,7 +52,7 @@ const About = () => {
         design === "brutal" ? ["#85827a", "#0a0a0a"] : ["#71717a", "#f4f4f5"];
 
     // The hero already covers who/what/where. This is the "why" and the person.
-    const paragraph = `I care about the unglamorous parts that make software last: clean schemas, reliable pipelines, and interfaces that feel instant. Off the clock, it's LeetCode, Clash Royale, and far too many memes.`;
+    const paragraph = `I like the work nobody notices when it goes right: data migrations, bid race conditions, file pipelines that finish on time. Off the clock, it's LeetCode, Clash Royale and far too many memes.`;
 
     const containerRef = useRef<HTMLDivElement>(null);
 

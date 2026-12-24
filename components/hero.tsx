@@ -61,9 +61,10 @@ export default function Hero() {
               Jagajith B
             </h1>
             <p className="max-w-xl text-pretty text-lg leading-relaxed text-zinc-300 md:text-xl">
-              Software engineer building <Scribble>systems that last</Scribble>.
-              Currently at <CompanyMark {...XOME} />, modernizing the offer and
-              auction platform.
+              Software engineer working in{" "}
+              <Scribble>Python, .NET and React</Scribble>. At{" "}
+              <CompanyMark {...XOME} />, I run the auction platform and build
+              the services replacing it.
             </p>
           </div>
 
