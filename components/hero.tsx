@@ -9,7 +9,7 @@ import {
   useTransform,
 } from "framer-motion";
 import Image from "next/image";
-import { ArrowUpRight, GithubLogo, LinkedinLogo } from "@phosphor-icons/react";
+import { ArrowUpRight, GithubLogo } from "@phosphor-icons/react";
 import { useState } from "react";
 import CompanyMark, { XOME } from "./company-mark";
 import { Magnetic, RollButton } from "./creative-button";
@@ -197,17 +197,37 @@ function Scribble({ children }: { children: React.ReactNode }) {
   );
 }
 
+/** LinkedIn's bare "in", without the box, to sit beside the solid GitHub cat. */
+function LinkedinIn({ size }: { size: number }) {
+  return (
+    <svg
+      aria-hidden
+      width={size}
+      height={size}
+      viewBox="3 3 18 18"
+      fill="currentColor"
+    >
+      <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452z" />
+    </svg>
+  );
+}
+
 const SOCIALS = [
-  { name: "GitHub", url: "https://github.com/jagajith23/", Icon: GithubLogo },
+  {
+    name: "GitHub",
+    url: "https://github.com/jagajith23/",
+    icon: <GithubLogo aria-hidden size={26} weight="fill" />,
+  },
   {
     name: "LinkedIn",
     url: "https://linkedin.com/in/jagajith23/",
-    Icon: LinkedinLogo,
+    icon: <LinkedinIn size={21} />,
   },
 ] as const;
 
 /**
- * Resume is the one button, and the two profiles sit beside it as icons. Every target is at least 44px tall.
+ * Resume is the one button, and the two profiles sit beside it as icons.
+ * Every target is at least 44px tall.
  */
 function HeroActions() {
   return (
@@ -222,7 +242,7 @@ function HeroActions() {
         <ArrowUpRight aria-hidden weight="bold" className="h-4 w-4" />
       </RollButton>
       <span className="flex items-center">
-        {SOCIALS.map(({ name, url, Icon }) => (
+        {SOCIALS.map(({ name, url, icon }) => (
           <Magnetic key={name}>
             <a
               href={url}
@@ -230,9 +250,9 @@ function HeroActions() {
               rel="noopener noreferrer"
               aria-label={name}
               title={name}
-              className="hero-cta-icon grid h-11 w-11 place-items-center rounded-full text-zinc-400 transition-colors duration-150 ease-out hover:bg-white/[0.06] hover:text-zinc-100"
+              className="hero-cta-icon grid h-11 w-11 place-items-center rounded-full text-zinc-400 transition-colors duration-150 ease-out hover:text-zinc-100"
             >
-              <Icon aria-hidden size={26} weight="fill" />
+              {icon}
             </a>
           </Magnetic>
         ))}

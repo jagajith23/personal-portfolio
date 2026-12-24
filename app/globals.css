@@ -1651,8 +1651,8 @@ body {
   --siu-paper: var(--bru-paper);
 }
 
-/* Hero actions: an accent block with an ink frame for the primary, a paper
-   block for the secondary, and bare ink icons. */
+/* Hero actions: an accent block with an ink frame for Resume, and bare ink
+   icons that turn the signature blue on hover. */
 [data-design="brutal"] .hero-cta {
   border: 2px solid var(--bru-ink);
   box-shadow: 4px 4px 0 var(--bru-shadow);
@@ -1672,7 +1672,7 @@ body {
   color: var(--bru-ink) !important;
 }
 [data-design="brutal"] .hero-cta-icon:hover {
-  background: var(--bru-accent);
+  color: var(--color-signature) !important;
 }
 
 /* Hero avatar gets the ink frame instead of the soft ring. */
