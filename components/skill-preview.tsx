@@ -27,12 +27,18 @@ export function useSkillPreview() {
   const [armed, setArmed] = useState(false);
   const x = useMotionValue(0);
   const y = useMotionValue(0);
+  const sx = useSpring(x, FOLLOW);
+  const sy = useSpring(y, FOLLOW);
+  const open = useRef(false);
 
   // The list closes the box, not each row, so moving between rows slides
   // from one clip to the next instead of closing and reopening.
   const listProps = {
     "data-preview": "",
-    onPointerLeave: () => setActive(null),
+    onPointerLeave: () => {
+      open.current = false;
+      setActive(null);
+    },
   };
 
   const rowProps = (project: Project) => ({
@@ -40,6 +46,14 @@ export function useSkillPreview() {
       if (e.pointerType !== "mouse") return;
       x.set(e.clientX);
       y.set(e.clientY);
+      // Opening from closed: start the box at the pointer. Rows scrolled
+      // under a still mouse send no moves, so a box left to glide in from
+      // where it last was (or the corner) would stay there.
+      if (!open.current) {
+        sx.jump(e.clientX);
+        sy.jump(e.clientY);
+        open.current = true;
+      }
       setArmed(true);
       setActive(project.slug);
     },
@@ -55,7 +69,7 @@ export function useSkillPreview() {
     },
   });
 
-  return { listProps, rowProps, preview: { active, armed, x, y } };
+  return { listProps, rowProps, preview: { active, armed, x, y, sx, sy } };
 }
 
 /** The open/close and slide curves of the reference gallery. */
@@ -68,6 +82,8 @@ export function SkillPreview({
   armed,
   x,
   y,
+  sx,
+  sy,
   size = "sm",
   lines,
 }: {
@@ -76,6 +92,9 @@ export function SkillPreview({
   armed: boolean;
   x: ReturnType<typeof useMotionValue<number>>;
   y: ReturnType<typeof useMotionValue<number>>;
+  /** x and y with a soft trail, for the box. */
+  sx: ReturnType<typeof useSpring>;
+  sy: ReturnType<typeof useSpring>;
   /** sm for the Skills rows, lg for the bigger More projects rows. */
   size?: "sm" | "lg";
   /** A line to show, with the name, for a project that has no clip yet. */
@@ -83,8 +102,6 @@ export function SkillPreview({
 }) {
   const reduce = !!useReducedMotion();
   const isBrutal = useIsBrutal();
-  const sx = useSpring(x, FOLLOW);
-  const sy = useSpring(y, FOLLOW);
   const videos = useRef(new Map<string, HTMLVideoElement>());
   // Where the strip rests. It keeps the last project while closing, so the
   // box shrinks on the clip it showed instead of sliding back to the first.
