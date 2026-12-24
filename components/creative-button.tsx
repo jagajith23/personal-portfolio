@@ -9,21 +9,19 @@ import {
 import { useRef } from "react";
 
 /**
- * A pill whose hover fills it from the bottom with a rising curve while the
- * label rolls up and a second copy, in the fill's colour, rolls in under it.
+ * A lit key whose hover fills it from the bottom with a rising curve while
+ * the label rolls up and a second copy, in the fill's colour, rolls in under it.
  * Styles live with .roll-btn in globals.css.
  */
 export function RollButton({
-  tone,
   className = "",
   children,
   ...props
 }: {
-  tone: "primary" | "secondary";
   children: React.ReactNode;
 } & React.AnchorHTMLAttributes<HTMLAnchorElement>) {
   return (
-    <a {...props} className={`roll-btn roll-btn-${tone} ${className}`}>
+    <a {...props} className={`roll-btn ${className}`}>
       <span aria-hidden className="roll-fill" />
       <span className="roll-label">
         <span className="roll-line">{children}</span>

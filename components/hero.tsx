@@ -10,14 +10,13 @@ import {
 } from "framer-motion";
 import Image from "next/image";
 import { ArrowUpRight, GithubLogo, LinkedinLogo } from "@phosphor-icons/react";
-import { smoothScrollTo } from "./navigation/smooth-scroll";
 import { useState } from "react";
 import CompanyMark, { XOME } from "./company-mark";
 import { Magnetic, RollButton } from "./creative-button";
 import { emitFun } from "./fun/fun-events";
 import HeroDoodle from "./hero-doodle";
 import StarSky from "./star-sky";
-import { HeroSprites, PixelDust } from "./hero-sprites";
+import { PixelDust } from "./pixel-dust";
 
 const RESUME_URL = "/Jagajith B Software Engineer Resume.pdf";
 
@@ -38,7 +37,6 @@ export default function Hero() {
     >
       <StarSky />
       <PixelDust />
-      <HeroSprites />
       <div className="ambient-glow pointer-events-none absolute left-1/2 top-1/3 h-80 w-80 -translate-x-1/2 rounded-full bg-signature/5 blur-[140px]" />
 
       <motion.div
@@ -209,32 +207,19 @@ const SOCIALS = [
 ] as const;
 
 /**
- * Resume is the primary action, projects the secondary one, and the two
- * profiles sit beside them as icons. Every target is at least 44px tall.
+ * Resume is the one button, and the two profiles sit beside it as icons. Every target is at least 44px tall.
  */
 function HeroActions() {
   return (
     <div className="flex flex-wrap items-center gap-3">
       <RollButton
-        tone="primary"
         href={RESUME_URL}
         target="_blank"
         rel="noopener noreferrer"
-        className="hero-cta hero-cta-primary h-11 rounded-full px-5 text-sm font-medium md:text-base"
+        className="hero-cta h-11 rounded-[0.75rem] px-6 text-sm font-medium md:text-base"
       >
         Resume
         <ArrowUpRight aria-hidden weight="bold" className="h-4 w-4" />
-      </RollButton>
-      <RollButton
-        tone="secondary"
-        href="#projects"
-        onClick={(e) => {
-          e.preventDefault();
-          smoothScrollTo("#projects");
-        }}
-        className="hero-cta hero-cta-secondary h-11 rounded-full px-5 text-sm font-medium md:text-base"
-      >
-        View projects
       </RollButton>
       <span className="flex items-center">
         {SOCIALS.map(({ name, url, Icon }) => (

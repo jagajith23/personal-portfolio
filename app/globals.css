@@ -12,7 +12,8 @@
   --accent-signature: #f2b33d;
 
   /* Shape rule: interactive controls and tags (nav, pills, buttons) are
-     rounded-full; media, cards and overlay panels are rounded-xl;
+     rounded-full, except the hero's Resume button, a 12px rectangle
+     (rounded-[0.75rem]); media, cards and overlay panels are rounded-xl;
      tooltips/popovers are rounded-lg; small inner chips (kbd, thumbnails)
      are rounded-md. Brutal mode squares everything. */
   --radius: 0.625rem;
@@ -1463,6 +1464,13 @@ body {
 ------------------------------------------------------- */
 .roll-btn {
   --roll-ease: cubic-bezier(0.76, 0, 0.24, 1);
+  --roll-bg: #f4f4f5;
+  --roll-text: #09090b;
+  --roll-fill: var(--color-signature);
+  --roll-text-over: #09090b;
+  /* A lit key: a soft bloom of its own light around it, which turns to the
+     signature colour as the fill rises. The gloss is the ::after below. */
+  --roll-glow: rgb(244 244 245 / 0.3);
   position: relative;
   isolation: isolate;
   display: inline-flex;
@@ -1470,23 +1478,44 @@ body {
   overflow: hidden;
   color: var(--roll-text);
   background-color: var(--roll-bg);
-  transition: transform 150ms ease-out;
+  box-shadow:
+    0 0 0 1px rgb(255 255 255 / 0.06),
+    0 12px 32px -6px var(--roll-glow),
+    0 4px 14px -2px var(--roll-glow);
+  transition:
+    transform 150ms ease-out,
+    box-shadow 400ms ease-out;
+}
+/* Gloss over the face and the fill alike: bright at the top, a highlight
+   along the top edge, a shaded lip at the bottom. It sits under the label. */
+.roll-btn::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(
+    to bottom,
+    rgb(255 255 255 / 0.7),
+    rgb(255 255 255 / 0) 48%,
+    rgb(0 0 0 / 0.14)
+  );
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.95),
+    inset 0 0 0 1px rgb(255 255 255 / 0.35),
+    inset 0 -3px 6px -2px rgb(0 0 0 / 0.18);
 }
 .roll-btn:active {
   transform: scale(0.97);
 }
-.roll-btn-primary {
-  --roll-bg: #f4f4f5;
-  --roll-text: #09090b;
-  --roll-fill: var(--color-signature);
-  --roll-text-over: #09090b;
+@media (hover: hover) {
+  .roll-btn:hover {
+    --roll-glow: rgb(242 179 61 / 0.5);
+  }
 }
-.roll-btn-secondary {
-  --roll-bg: transparent;
-  --roll-text: #f4f4f5;
-  --roll-fill: #f4f4f5;
-  --roll-text-over: #09090b;
-  box-shadow: inset 0 0 0 1px #3f3f46;
+.roll-btn:focus-visible {
+  --roll-glow: rgb(242 179 61 / 0.5);
 }
 .roll-fill {
   position: absolute;
@@ -1545,17 +1574,14 @@ body {
     transition: none;
   }
 }
-[data-design="brutal"] .roll-btn-primary {
+[data-design="brutal"] .roll-btn {
   --roll-bg: var(--bru-accent);
   --roll-text: var(--bru-ink);
   --roll-fill: var(--bru-ink);
   --roll-text-over: var(--bru-paper);
 }
-[data-design="brutal"] .roll-btn-secondary {
-  --roll-bg: var(--bru-paper);
-  --roll-text: var(--bru-ink);
-  --roll-fill: var(--bru-accent);
-  --roll-text-over: var(--bru-ink);
+[data-design="brutal"] .roll-btn::after {
+  content: none;
 }
 [data-design="brutal"] .roll-copy {
   color: var(--roll-text-over) !important;
@@ -1762,7 +1788,7 @@ body {
 
 /* -------------------------------------------------------
    Hero pixel dust: a dotted field along the bottom edge with coloured
-   squares scattered through it (see hero-sprites.tsx).
+   squares scattered through it (see pixel-dust.tsx).
 ------------------------------------------------------- */
 .pixel-dust {
   --pd-dot: rgb(255 255 255 / 0.13);
@@ -1817,20 +1843,6 @@ body {
     animation: none;
   }
 }
-/* Sprites: coloured parts stay put; outline and body swap with the theme. */
-.pixel-sprite-art {
-  --px-k: #f2efe6;
-  --px-w: #d6d3c8;
-  --px-g: #16161a;
-  filter: drop-shadow(3px 3px 0 rgb(0 0 0 / 0.5));
-}
-[data-design="brutal"] .pixel-sprite-art {
-  --px-k: #0a0a0a;
-  --px-w: #fffdf6;
-  --px-g: #27272a;
-  filter: drop-shadow(3px 3px 0 var(--bru-ink));
-}
-
 /* The dark theme already has its star sky, so it gets no dust. Brutalist has
    the plain paper and gets the dust as well. */
 html:not([data-design="brutal"]) .pixel-brutal-only {
