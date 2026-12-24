@@ -91,17 +91,17 @@ html[data-intro] .intro {
   align-items: center;
   justify-content: center;
   background: var(--bg-void);
-  animation: intro-lift 0.7s cubic-bezier(0.76, 0, 0.24, 1) 2.4s forwards;
+  animation: intro-lift 0.4s cubic-bezier(0.76, 0, 0.24, 1) 0.55s forwards;
 }
 .intro-name {
   clip-path: inset(-40% 100% -40% 0);
-  animation: intro-write 1.5s cubic-bezier(0.65, 0, 0.35, 1) 0.2s forwards;
+  animation: intro-write 0.45s cubic-bezier(0.65, 0, 0.35, 1) forwards;
 }
 .intro-line path {
   opacity: 0;
   stroke-dasharray: 1;
   stroke-dashoffset: 1;
-  animation: intro-draw 0.7s ease-in-out 1.45s forwards;
+  animation: intro-draw 0.25s ease-in-out 0.3s forwards;
 }
 /* Hero copy and the nav bar: CSS entrances, so the server HTML is already
    readable and nothing waits for hydration. Transform only, never opacity. */
@@ -123,10 +123,10 @@ html[data-intro] .intro {
   }
 }
 html[data-intro="play"] .hero-in {
-  animation-delay: calc(var(--i, 0) * 80ms + 2.5s);
+  animation-delay: calc(var(--i, 0) * 80ms + 0.6s);
 }
 html[data-intro="play"] .nav-in {
-  animation-delay: 2.7s;
+  animation-delay: 0.75s;
 }
 @media (prefers-reduced-motion: reduce) {
   .hero-in,
@@ -160,6 +160,16 @@ html[data-design="brutal"][data-intro] .intro {
   to {
     opacity: 1;
     stroke-dashoffset: 0;
+  }
+}
+/* Any click, key or scroll during the intro ends it at once. */
+html[data-intro="skip"] .intro {
+  animation: intro-skip 0.2s ease-out forwards;
+}
+@keyframes intro-skip {
+  to {
+    opacity: 0;
+    visibility: hidden;
   }
 }
 @keyframes intro-lift {
