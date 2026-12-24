@@ -58,9 +58,9 @@ export const SKILLS = [
 ];
 
 export const BIO = [
-    "Jagajith, software engineer & full-stack web developer.",
-    "I build end-to-end products and love systems, side projects",
-    "and the occasional rabbit hole (I built my own programming",
-    "language, Mystic). Currently a SWE working on large-scale",
-    "auction platforms. Always up for building something cool.",
+    "Jagajith, full-stack software engineer.",
+    "I work in Python, .NET and React, and love systems, side",
+    "projects and the occasional rabbit hole (I wrote my own",
+    "programming language, Mystic). At Xome I run the auction",
+    "platform and build the services replacing it.",
 ];
