@@ -383,7 +383,9 @@ export default function ProjectView({ slug }: { slug: string }) {
                 {/* FULL WRITE-UP: collapsed behind a toggle when highlights
                     exist, open by default for a case study */}
                 <section className="mt-10 max-w-5xl mx-auto">
-                    {project.details?.highlights && !project.caseStudy && (
+                    {project.details?.highlights &&
+                        project.details.detailedDescription &&
+                        !project.caseStudy && (
                         <div className="md:grid md:grid-cols-12 md:gap-12">
                             <button
                                 type="button"

@@ -57,7 +57,8 @@ type ProjectDetails = {
     name: string;
     url?: string;
   }[];
-  detailedDescription: string;
+  /** Left out while it would only repeat the highlights. */
+  detailedDescription?: string;
 };
 
 const clip = (name: string): ProjectVideo => ({
@@ -302,8 +303,6 @@ export const PROJECTS: Project[] = [
         "Each user gets a Durable Object with SQLite memory of their weak topics.",
         "Llama 3.3 grades each answer, then replies, using tool calling.",
       ],
-      detailedDescription:
-        "## Overview\n\nAI Interview Coach is an interview-prep agent. Every user gets their own Durable Object, which keeps a SQLite memory of the topics they are weak on. Llama 3.3 on Cloudflare Workers AI grades each answer first and then replies, using tool calling.",
     },
   },
   {
@@ -325,8 +324,6 @@ export const PROJECTS: Project[] = [
         "Reads a repository through the GitHub API and analyzes its ASTs.",
         "OpenAI GPT finds duplicated components and plans the refactors.",
       ],
-      detailedDescription:
-        "## Overview\n\nThe Codebase Duplication Analyzer reads a repository through the GitHub API, analyzes the code's ASTs and uses OpenAI GPT to detect duplicated components and plan refactors to remove them.",
     },
   },
   {
