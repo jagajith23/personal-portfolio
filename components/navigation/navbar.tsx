@@ -97,7 +97,7 @@ function NavItem({
                 }}
                 onMouseEnter={spin}
                 onFocus={spin}
-                className={`nav-dock-btn relative z-10 flex cursor-pointer flex-col items-center rounded-[999px] outline-none transition-[color,transform] duration-150 ease-out focus-visible:ring-2 focus-visible:ring-white/40 active:scale-[0.96] max-md:px-1.5 md:flex-row md:pr-3.5 ${
+                className={`nav-dock-btn relative z-10 flex cursor-pointer flex-col items-center rounded-[999px] outline-none transition-[color,transform] duration-150 ease-out focus-visible:ring-2 focus-visible:ring-white/40 active:scale-[0.96] min-w-11 max-md:px-1.5 md:flex-row md:pr-3.5 ${
                     active ? "text-zinc-100" : "text-zinc-400 hover:text-zinc-100"
                 }`}
             >

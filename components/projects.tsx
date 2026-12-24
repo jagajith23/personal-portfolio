@@ -90,7 +90,7 @@ const ProjectSection = () => {
                         exit={{ opacity: 0, y: 24 }}
                         transition={{ duration: 0.4, ease: EASE }}
                         whileTap={{ scale: 0.97 }}
-                        className="group mx-auto mt-16 flex flex-col items-center gap-2 text-zinc-300 transition-colors hover:text-white"
+                        className="group mx-auto mt-16 flex min-h-11 min-w-24 flex-col items-center justify-center gap-2 px-4 py-2 text-zinc-300 transition-colors hover:text-white"
                     >
                         <span className="text-sm tracking-tight">See more</span>
                         <ArrowDown
@@ -165,7 +165,7 @@ const ProjectCard = ({
                 }
             >
                 <h3 className={featured ? "text-2xl font-semibold text-zinc-100 md:text-3xl" : "text-lg font-semibold text-zinc-100"}>
-                    <Link href={href} className="transition-colors hover:text-signature">
+                    <Link href={href} className="-my-3 inline-block py-3 transition-colors hover:text-signature">
                         {title}
                     </Link>
                 </h3>
@@ -178,10 +178,10 @@ const ProjectCard = ({
                 {description}
             </p>
 
-            <div className="mt-1 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm">
+            <div className="-my-2 flex flex-wrap items-center gap-x-6 text-sm">
                 <Link
                     href={href}
-                    className="group inline-flex items-center gap-1 text-zinc-300 underline underline-offset-4 transition-colors hover:text-white"
+                    className="group inline-flex min-h-11 items-center gap-1 text-zinc-300 underline underline-offset-4 transition-colors hover:text-white"
                 >
                     Read more
                     <ArrowRight
@@ -198,7 +198,7 @@ const ProjectCard = ({
                         {...(link.external
                             ? { target: "_blank", rel: "noopener noreferrer" }
                             : {})}
-                        className="group inline-flex items-center gap-1 text-zinc-400 transition-colors hover:text-signature"
+                        className="group inline-flex min-h-11 items-center gap-1 text-zinc-400 transition-colors hover:text-signature"
                     >
                         {link.label}
                         {link.external ? (

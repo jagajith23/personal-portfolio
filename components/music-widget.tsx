@@ -248,7 +248,7 @@ export default function MusicWidget() {
                             type="button"
                             onClick={prevSong}
                             aria-label="Previous track"
-                            className="text-zinc-400 hover:text-white transition-colors"
+                            className="-mx-3 -my-3.5 grid h-11 w-11 shrink-0 place-items-center text-zinc-400 hover:text-white transition-colors"
                         >
                             <PrevIcon className="w-4 h-4" />
                         </button>
@@ -266,7 +266,7 @@ export default function MusicWidget() {
                             type="button"
                             onClick={nextSong}
                             aria-label="Next track"
-                            className="text-zinc-400 hover:text-white transition-colors"
+                            className="-mx-3 -my-3.5 grid h-11 w-11 shrink-0 place-items-center text-zinc-400 hover:text-white transition-colors"
                         >
                             <NextIcon className="w-4 h-4" />
                         </button>

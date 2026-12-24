@@ -152,10 +152,10 @@ export default function Footer() {
 
                     {/* Column 2: Sitemap */}
                     <div className="flex flex-col gap-4">
-                        <span className="text-zinc-400 tracking-tighter text-sm">
+                        <span className="-mb-2 text-zinc-400 tracking-tighter text-sm">
                             Sitemap
                         </span>
-                        <ul className="flex flex-col gap-2">
+                        <ul className="flex flex-col">
                             {NAV_LINKS.map((link) => (
                                 <li key={link.name}>
                                     <a
@@ -163,7 +163,7 @@ export default function Footer() {
                                         onClick={() =>
                                             smoothScrollTo(link.href)
                                         }
-                                        className="text-zinc-400 hover:text-white transition-colors duration-300 text-sm"
+                                        className="inline-flex min-h-11 items-center text-zinc-400 hover:text-white transition-colors duration-300 text-sm"
                                     >
                                         {link.name}
                                     </a>
@@ -174,17 +174,17 @@ export default function Footer() {
 
                     {/* Column 3: Socials */}
                     <div className="flex flex-col gap-4">
-                        <span className="text-zinc-400 tracking-tighter text-sm">
+                        <span className="-mb-2 text-zinc-400 tracking-tighter text-sm">
                             Socials
                         </span>
-                        <ul className="flex flex-col gap-2">
+                        <ul className="flex flex-col">
                             {SOCIALS.map((link) => (
                                 <li key={link.name}>
                                     <a
                                         href={link.url}
                                         target="_blank"
                                         rel="noopener noreferrer"
-                                        className={`text-zinc-400 hover:text-signature transition-colors duration-300 flex items-center gap-2 group w-fit text-sm`}
+                                        className="text-zinc-400 hover:text-signature transition-colors duration-300 flex min-h-11 items-center gap-2 group w-fit text-sm"
                                     >
                                         {link.name}
                                         <ArrowIcon />
@@ -296,7 +296,7 @@ function ContactLinks({ email }: { email: string }) {
             <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
                 <a
                     href={`mailto:${email}`}
-                    className="group text-lg text-zinc-300 transition-colors duration-300 hover:text-white md:text-2xl"
+                    className="group inline-block py-2 text-lg text-zinc-300 transition-colors duration-300 hover:text-white md:text-2xl"
                 >
                     <span className="border-b border-zinc-700 pb-1 transition-colors group-hover:border-white">
                         {email}

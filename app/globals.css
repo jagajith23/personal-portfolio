@@ -1051,6 +1051,12 @@ body {
 [data-design="brutal"] .fun-dock > div + div .fun-dock-btn {
   border-left: 2px solid var(--bru-ink) !important;
 }
+/* Phones show the command button alone, so it needs no divider. */
+@media (max-width: 767.98px) {
+  [data-design="brutal"] .fun-dock > div + div .fun-dock-btn {
+    border-left: none !important;
+  }
+}
 [data-design="brutal"] .fun-dock .fun-dock-btn:hover {
   background-color: var(--bru-accent) !important;
 }

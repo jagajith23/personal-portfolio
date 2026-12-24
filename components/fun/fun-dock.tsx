@@ -12,18 +12,24 @@ export default function FunDock() {
         {
             label: "Emotes",
             shortcut: null,
+            mobile: false,
+            keys: undefined,
             icon: <Crown size={18} />,
             onClick: () => emitFun("fun:toggle-emotes"),
         },
         {
             label: "Terminal",
             shortcut: "`",
+            mobile: false,
+            keys: "`",
             icon: <TerminalWindow size={18} />,
             onClick: () => emitFun("fun:open-terminal"),
         },
         {
             label: "Commands",
             shortcut: mod === "⌘" ? "⌘K" : "Ctrl K",
+            mobile: true,
+            keys: "Meta+K Control+K",
             icon: <Command size={18} />,
             onClick: () => emitFun("fun:open-palette"),
         },
@@ -34,17 +40,21 @@ export default function FunDock() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 1.2, ease: [0.16, 1, 0.3, 1] }}
-            className="fun-dock fixed bottom-6 right-6 z-55 flex items-center gap-1 rounded-full border border-white/10 bg-zinc-950/60 p-1.5 shadow-2xl shadow-black/50 backdrop-blur-xl"
+            className="fun-dock fixed bottom-4 right-4 z-55 flex items-center gap-1 rounded-full border border-white/10 bg-zinc-950/60 p-1 md:bottom-6 md:right-6 shadow-2xl shadow-black/50 backdrop-blur-xl"
         >
             {buttons.map((b, i) => (
-                <div key={b.label} className="group relative">
+                // Phones get one button, the command menu, which has the
+                // terminal (and everything else) inside it.
+                <div
+                    key={b.label}
+                    className={`group relative ${b.mobile ? "" : "max-md:hidden"}`}
+                >
                     <button
                         type="button"
-                        aria-label={
-                            b.shortcut ? `${b.label} (${b.shortcut})` : b.label
-                        }
+                        aria-label={b.label}
+                        aria-keyshortcuts={b.keys}
                         onClick={b.onClick}
-                        className="fun-dock-btn grid h-9 w-9 place-items-center rounded-full text-zinc-400 transition-[background-color,color,transform] duration-150 ease-out hover:bg-white/10 hover:text-white active:scale-[0.94]"
+                        className="fun-dock-btn grid h-11 w-11 place-items-center rounded-full text-zinc-400 transition-[background-color,color,transform] duration-150 ease-out hover:bg-white/10 hover:text-white active:scale-[0.94]"
                     >
                         {b.icon}
                     </button>
