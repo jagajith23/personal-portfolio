@@ -188,13 +188,17 @@ const SPECKS = 90;
 
 /**
  * A dotted field along the bottom of the hero, thickening towards the edge,
- * with a scatter of coloured squares in it. A few of them twinkle.
+ * with a scatter of coloured squares in it. Every square twinkles on its own
+ * clock, so the blinking never settles into one spot or rhythm.
  */
 export function PixelDust() {
   const specks = useMemo(() => {
     const rand = mulberry(23);
-    return Array.from({ length: SPECKS }, (_, i) => {
+    return Array.from({ length: SPECKS }, () => {
       const size = rand() < 0.2 ? 6 : rand() < 0.5 ? 4 : 3;
+      // 3 to 7.5 seconds a cycle, started part way through so they are out
+      // of step from the first frame.
+      const seconds = 3 + rand() * 4.5;
       return {
         // Density grows towards the bottom edge.
         top: `${Math.round(Math.sqrt(rand()) * 100)}%`,
@@ -203,8 +207,8 @@ export function PixelDust() {
         tone: ["pixel-dust-a", "pixel-dust-b", "pixel-dust-n"][
           Math.floor(rand() * 3)
         ],
-        twinkle: i % 7 === 0,
-        delay: `${(rand() * 4).toFixed(2)}s`,
+        duration: `${seconds.toFixed(2)}s`,
+        delay: `${(-rand() * seconds).toFixed(2)}s`,
       };
     });
   }, []);
@@ -218,12 +222,13 @@ export function PixelDust() {
       {specks.map((s, i) => (
         <span
           key={i}
-          className={`pixel-dust-speck ${s.tone} ${s.twinkle ? "pixel-dust-twinkle" : ""}`}
+          className={`pixel-dust-speck pixel-dust-twinkle ${s.tone}`}
           style={{
             top: s.top,
             left: s.left,
             width: s.size,
             height: s.size,
+            animationDuration: s.duration,
             animationDelay: s.delay,
           }}
         />

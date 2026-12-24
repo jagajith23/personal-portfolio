@@ -1627,17 +1627,22 @@ body {
 .pixel-dust-n {
   background: var(--pd-n);
 }
+/* A slow dip and a slower recovery, eased, so a square breathes out and back
+   rather than switching off. Each one gets its own length and offset. */
 @keyframes pixel-twinkle {
   0%,
   100% {
     opacity: 1;
   }
-  50% {
-    opacity: 0.15;
+  35% {
+    opacity: 1;
+  }
+  60% {
+    opacity: 0.12;
   }
 }
 .pixel-dust-twinkle {
-  animation: pixel-twinkle 2.6s steps(2, end) infinite;
+  animation: pixel-twinkle 5s ease-in-out infinite;
 }
 @media (prefers-reduced-motion: reduce) {
   .pixel-dust-twinkle {
