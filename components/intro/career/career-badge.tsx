@@ -163,12 +163,7 @@ export default function CareerBadge({
                                 )}
                             </div>
                             <p className="badge-name">Jagajith B</p>
-                            <h3 className="badge-role">
-                                {!entry.past && (
-                                    <span aria-hidden className="badge-live" />
-                                )}
-                                {entry.role}
-                            </h3>
+                            <h3 className="badge-role">{entry.role}</h3>
                             <button
                                 ref={frontButton}
                                 type="button"

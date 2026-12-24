@@ -10,9 +10,12 @@
 
   /* Signature accent, change this single value to re-theme the site */
   /* Violet, pink and white, in that order from top to bottom. Filled
-     surfaces use the whole gradient and carry dark text (6:1 or better at
-     every stop); text and thin marks use the lilac between violet and pink,
-     and bars and progress fills use the violet. */
+     surfaces use the gradient and carry dark text (6:1 or better at every
+     stop); text and thin marks use the lilac between violet and pink, and
+     bars and progress fills use the violet. The gradient is one period of a
+     loop (violet, pink, white, pink, violet) drawn twice the surface's
+     height, so sliding it by its own height (see .accent-flow) keeps the
+     colours moving with no seam. */
   --accent-violet: #9d7bff;
   --accent-pink: #f29bd4;
   --accent-signature: #c58cf0;
@@ -20,8 +23,10 @@
   --accent-gradient: linear-gradient(
     to bottom,
     var(--accent-violet),
-    var(--accent-pink) 55%,
-    #fafafa
+    var(--accent-pink) 25%,
+    #fafafa 50%,
+    var(--accent-pink) 75%,
+    var(--accent-violet)
   );
 
   /* Shape rule: interactive controls and tags (nav, pills, buttons) are
@@ -515,44 +520,6 @@ html[data-intro="skip"] .intro {
   margin-top: 2px;
 }
 
-/* The current role: a pulsing dot beside the title says it is still going. */
-.badge-role {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-.badge-live {
-  position: relative;
-  flex: none;
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--badge-accent);
-}
-.badge-live::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  background: inherit;
-  animation: badge-live 2s ease-out infinite;
-}
-[data-design="brutal"] .badge-live {
-  border: 2px solid var(--bru-ink);
-  box-sizing: content-box;
-  margin: -2px;
-}
-@keyframes badge-live {
-  from {
-    opacity: 0.7;
-    transform: scale(1);
-  }
-  to {
-    opacity: 0;
-    transform: scale(3.2);
-  }
-}
-
 /* On hover the current badge's portrait grows from its base (so it stays flush
    with the frame) and a glint crosses the front. A finished role only gets the
    colour wipe above. */
@@ -591,8 +558,7 @@ html[data-intro="skip"] .intro {
 
 @media (prefers-reduced-motion: reduce) {
   .badge-sway,
-  .badge-wire::after,
-  .badge-live::after {
+  .badge-wire::after {
     animation: none !important;
   }
   .badge-photo img {
@@ -1119,9 +1085,24 @@ body {
    Brutalist variant, activated via [data-design="brutal"]
    Paper canvas, ink borders, hard offset shadows, acid accent.
 ------------------------------------------------------- */
-/* Filled accent surfaces: the violet, pink and white gradient. */
+/* Filled accent surfaces: the violet, pink and white gradient, flowing. */
 @utility bg-signature-gradient {
   background-image: var(--accent-gradient);
+  background-size: 100% 200%;
+  animation: accent-flow 6s linear infinite;
+}
+@keyframes accent-flow {
+  from {
+    background-position: 0 0;
+  }
+  to {
+    background-position: 0 200%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bg-signature-gradient {
+    animation: none;
+  }
 }
 
 [data-design="brutal"] {
@@ -1478,6 +1459,43 @@ body {
   box-shadow: 4px 4px 0 var(--bru-accent);
 }
 
+/* Magnetic arrow buttons (components/magnetic-button.tsx): frosted glass,
+   lit along the top edge, with the flowing accent as the hover fill. */
+.magnetic-glass {
+  background: linear-gradient(
+    to bottom,
+    rgb(255 255 255 / 0.1),
+    rgb(255 255 255 / 0.03)
+  );
+  -webkit-backdrop-filter: blur(14px) saturate(1.4);
+  backdrop-filter: blur(14px) saturate(1.4);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.18),
+    inset 0 0 0 1px rgb(255 255 255 / 0.1),
+    0 10px 30px -12px rgb(0 0 0 / 0.8);
+  transition: box-shadow 500ms ease-out;
+}
+@media (hover: hover) {
+  .magnetic-glass:hover {
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.3),
+      inset 0 0 0 1px rgb(255 255 255 / 0.2),
+      0 12px 36px -8px rgb(197 140 240 / 0.45);
+  }
+}
+/* The fill only flows while it is showing. */
+.magnetic-fill {
+  animation-play-state: paused;
+}
+.magnetic-glass:hover .magnetic-fill {
+  animation-play-state: running;
+}
+[data-design="brutal"] .magnetic-glass {
+  background: var(--bru-paper);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
 /* -------------------------------------------------------
    Roll buttons (components/creative-button.tsx): on hover a curved fill rises
    from the bottom and flattens, while the label rolls up and its copy, in
@@ -1547,6 +1565,9 @@ body {
   height: 160%;
   border-radius: 50% 50% 0 0;
   background: var(--roll-fill);
+  background-size: 100% 200%;
+  /* The colours flow only while the fill is up (see the hover rules). */
+  animation: accent-flow 6s linear infinite paused;
   transition:
     transform 0.6s var(--roll-ease),
     border-radius 0.6s var(--roll-ease);
@@ -1569,6 +1590,7 @@ body {
 }
 @media (hover: hover) {
   .roll-btn:hover .roll-fill {
+    animation-play-state: running;
     transform: translateY(-80%);
     border-radius: 0;
   }
@@ -1580,6 +1602,7 @@ body {
   }
 }
 .roll-btn:focus-visible .roll-fill {
+  animation-play-state: running;
   transform: translateY(-80%);
   border-radius: 0;
 }
@@ -1593,6 +1616,7 @@ body {
   .roll-fill,
   .roll-line {
     transition: none;
+    animation: none;
   }
 }
 [data-design="brutal"] .roll-btn {

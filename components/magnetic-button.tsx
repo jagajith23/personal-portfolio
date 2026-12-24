@@ -86,9 +86,10 @@ export default function MagneticButton({
       initial="initial"
       whileHover="hover"
       whileTap={{ scale: 0.97 }}
-      className={`cursor-pointer group relative flex items-center justify-center overflow-hidden rounded-full border border-white/10 bg-white/5 backdrop-blur-sm transition-colors duration-500 hover:border-white/30 ${sizeClasses[size]}`}
+      className={`magnetic-glass cursor-pointer group relative flex items-center justify-center overflow-hidden rounded-full ${sizeClasses[size]}`}
     >
-      <div className="absolute inset-0 translate-y-full bg-white transition-transform duration-500 ease-[cubic-bezier(0.87,0,0.13,1)] group-hover:translate-y-0" />
+      {/* Frosted glass at rest; on hover the flowing accent rises into it. */}
+      <div className="magnetic-fill bg-signature-gradient absolute inset-0 translate-y-full transition-transform duration-500 ease-[cubic-bezier(0.87,0,0.13,1)] group-hover:translate-y-0" />
 
       <motion.div className="relative z-2 flex flex-col items-center gap-1">
         {title && (
