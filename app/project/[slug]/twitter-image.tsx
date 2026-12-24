@@ -6,16 +6,16 @@ export const contentType = "image/png";
 export const alt = "Project preview";
 
 export function generateStaticParams() {
-    return PROJECTS.map((p) => ({ id: String(p.id) }));
+    return PROJECTS.map((p) => ({ slug: p.slug }));
 }
 
 export default async function Image({
     params,
 }: {
-    params: Promise<{ id: string }>;
+    params: Promise<{ slug: string }>;
 }) {
-    const { id } = await params;
-    const project = PROJECTS.find((p) => p.id === Number(id));
+    const { slug } = await params;
+    const project = PROJECTS.find((p) => p.slug === slug);
     if (!project) return ogCard({ title: "Project not found" });
 
     return ogCard({

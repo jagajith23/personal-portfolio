@@ -1,9 +1,25 @@
 import type { NextConfig } from "next";
+import { PROJECTS } from "./app/constants";
 
 const nextConfig: NextConfig = {
   env: {
     // Shown in the footer as "Updated <month year>".
     NEXT_PUBLIC_BUILT_AT: new Date().toISOString(),
+  },
+  async redirects() {
+    // Project pages used to live at /project/<id>.
+    return PROJECTS.flatMap((p) => [
+      {
+        source: `/project/${p.id}`,
+        destination: `/project/${p.slug}`,
+        permanent: true,
+      },
+      {
+        source: `/project/${p.id}/:image(opengraph-image|twitter-image)`,
+        destination: `/project/${p.slug}/:image`,
+        permanent: true,
+      },
+    ]);
   },
   images: {
     remotePatterns: [

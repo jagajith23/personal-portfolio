@@ -8,6 +8,8 @@ export type ProjectVideo = {
 
 export type Project = {
   id: number;
+  /** The readable part of the project's URL. Old /project/<id> URLs redirect. */
+  slug: string;
   title: string;
   description: string;
   /**
@@ -68,6 +70,7 @@ const clip = (name: string): ProjectVideo => ({
 export const PROJECTS: Project[] = [
   {
     id: 2,
+    slug: "auction-modernization",
     title: "Auction System (Modernized)",
     description:
       ".NET 10 microservices replacing a legacy Python platform. Handles 2M+ API requests a day.",
@@ -121,6 +124,7 @@ export const PROJECTS: Project[] = [
   },
   {
     id: 1,
+    slug: "riders-management-system",
     title: "Riders Management System",
     description:
       "Multi-company rider operations platform covering onboarding, payroll and compliance. Cut dispatch time by 40%.",
@@ -167,6 +171,7 @@ export const PROJECTS: Project[] = [
   },
   {
     id: 7,
+    slug: "auction-legacy",
     title: "Auction System (Legacy)",
     description:
       "The original Python platform for auctions, bids and offers. I run releases, support and data fixes on my own.",
@@ -220,6 +225,7 @@ export const PROJECTS: Project[] = [
   },
   {
     id: 3,
+    slug: "live-auction-dashboard",
     title: "Live Auction Dashboard",
     description:
       "Minimal dashboard for stakeholders to monitor & manage auctions.",
@@ -261,6 +267,7 @@ export const PROJECTS: Project[] = [
   },
   {
     id: 4,
+    slug: "mystic",
     title: "Mystic",
     description:
       "A small programming language with closures, implemented twice: in Java and in Python.",
@@ -290,6 +297,7 @@ export const PROJECTS: Project[] = [
   },
   {
     id: 8,
+    slug: "ai-interview-coach",
     title: "AI Interview Coach",
     description:
       "An interview-prep agent that remembers your weak topics, built on Cloudflare Durable Objects and Llama 3.3.",
@@ -313,6 +321,7 @@ export const PROJECTS: Project[] = [
   },
   {
     id: 9,
+    slug: "codebase-duplication-analyzer",
     title: "Codebase Duplication Analyzer",
     description:
       "Uses the GitHub API and OpenAI GPT to find duplicated components in a codebase and plan refactors.",
@@ -335,6 +344,7 @@ export const PROJECTS: Project[] = [
   },
   {
     id: 5,
+    slug: "paprika-butchery",
     title: "Paprika Butchery",
     description:
       "Freelanced an order and invoice management app for a butchery supplying retail branches.",
@@ -377,6 +387,7 @@ export const PROJECTS: Project[] = [
   },
   {
     id: 6,
+    slug: "ignite",
     title: "Ignite",
     description: "A portal to submit, track and manage ideas for employees.",
     imageUrl: "/projects/ignite-card-poster.jpg",
@@ -430,7 +441,7 @@ export const PROJECTS: Project[] = [
 ];
 
 /** Where a project's page lives. */
-export const projectPath = (p: Pick<Project, "id">) => `/project/${p.id}`;
+export const projectPath = (p: Pick<Project, "slug">) => `/project/${p.slug}`;
 
 /** Where a project's link goes, and whether that is another site. */
 export function projectLink(p: Project) {

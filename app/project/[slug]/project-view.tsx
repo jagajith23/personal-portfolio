@@ -1,6 +1,6 @@
 "use client";
 
-import { Project, PROJECTS, projectLink } from "@/app/constants";
+import { Project, PROJECTS, projectLink, projectPath } from "@/app/constants";
 import dynamic from "next/dynamic";
 import Link from "next/link";
 import Image from "next/image";
@@ -48,8 +48,8 @@ const staggerContainer: Variants = {
     },
 };
 
-export default function ProjectView({ id }: { id: string }) {
-    const currentIndex = PROJECTS.findIndex((p) => p.id === Number(id));
+export default function ProjectView({ slug }: { slug: string }) {
+    const currentIndex = PROJECTS.findIndex((p) => p.slug === slug);
     const project: Project | undefined = PROJECTS[currentIndex];
     // A case study is the point of its page, so its write-up starts open.
     const [writeUpOpen, setWriteUpOpen] = useState(!!project?.caseStudy);
@@ -473,7 +473,7 @@ export default function ProjectView({ id }: { id: string }) {
                         {/* PREVIOUS BUTTON */}
                         {prevProject ? (
                             <Link
-                                href={`/project/${prevProject.id}`}
+                                href={projectPath(prevProject)}
                                 className="group"
                             >
                                 <motion.div
@@ -508,7 +508,7 @@ export default function ProjectView({ id }: { id: string }) {
                         {/* NEXT BUTTON */}
                         {nextProject ? (
                             <Link
-                                href={`/project/${nextProject.id}`}
+                                href={projectPath(nextProject)}
                                 className="group text-right"
                             >
                                 <motion.div
