@@ -105,12 +105,6 @@ export const PROJECTS: Project[] = [
           url: "https://api.nuget.org/v3-flatcontainer/dapper/2.1.66/icon",
         },
         { name: "Docker", icon: "docker" },
-        {
-          name: "Lens",
-          icon: "lens",
-          url: "https://docs.k8slens.dev/img/lenshq-icon.svg",
-        },
-        { name: "Git", icon: "git" },
       ],
       highlights: [
         "Microservices on .NET 10 handling over 2 million API requests a day.",
@@ -157,7 +151,6 @@ export const PROJECTS: Project[] = [
           icon: "sftp",
           url: "/ftp.png",
         },
-        { name: "Git", icon: "git" },
       ],
       highlights: [
         "One dashboard for riders, attendance, payroll, EMIs, fines and compliance.",
@@ -190,21 +183,17 @@ export const PROJECTS: Project[] = [
         { name: "Azure", icon: "azure" },
         { name: "Python", icon: "python" },
         { name: "Flask", icon: "flask" },
+        { name: "Celery", icon: "celery", url: "/celery.png" },
         { name: "RabbitMQ", icon: "rabbitmq" },
         { name: "PostgreSQL", icon: "postgres" },
         { name: "Redis", icon: "redis" },
         { name: "Docker", icon: "docker" },
         { name: "Nginx", icon: "nginx" },
-        { name: "Socket", icon: "socket" },
-        {
-          name: "Lens",
-          icon: "lens",
-          url: "https://docs.k8slens.dev/img/lenshq-icon.svg",
-        },
+        { name: "Socket.IO", icon: "socket" },
         { name: "Sass", icon: "sass" },
-        { name: "Javascript", icon: "javascript" },
+        { name: "JavaScript", icon: "javascript" },
         {
-          name: "Handlebar Mustache",
+          name: "Handlebars",
           icon: "handlebars",
           url: "https://img.icons8.com/scribby/50/handlebar-mustache.png",
         },
@@ -220,7 +209,7 @@ export const PROJECTS: Project[] = [
         "Queues and background workers behind real-time updates.",
       ],
       detailedDescription:
-        "## Overview\n\nThe legacy Auction Management System is an internal, enterprise-grade platform used to manage and operate large-scale auctions. It covers the full auction lifecycle: bidder onboarding, event management, scheduling, asset processing and real-time monitoring. Operations teams use its dashboards and advanced filters to see active, upcoming and completed auctions at a glance.\n\n## Ownership\n\nThe original engineering team has since moved on, and I am now the engineer responsible for the platform. That means production support, new features and reliability. Knowing how it behaves, and why it was built that way, is what makes moving to the new .NET services safe.\n\n## Architecture\n\nA service-oriented system with message queues and background workers for asynchronous work such as asset processing, notifications and alerts. RabbitMQ, Redis and PostgreSQL handle messaging, caching and persistence, Dockerized services keep deployments consistent, and Azure supports scaling and operations. Role-based access control and bidder management keep access scoped by role.\n\n## Testing and Security\n\nI raised test coverage of the user module to 98%. I also remediated Fortify and container CVE findings across 4 Python services, shipped a Socket.IO authentication hotfix, and fixed Redis TLS failures and hangs that were silently dropping emails.",
+        "## Overview\n\nThe internal Python platform that operations teams use to run auctions, from bidder onboarding and scheduling to assets and live monitoring.\n\n## Ownership\n\nThe original team has moved on, so production support, new features and reliability are my job. Knowing why it was built this way makes the move to .NET safer.\n\n## Architecture\n\nBackground workers handle asset processing, notifications and alerts. RabbitMQ carries the messages, Redis caches, and PostgreSQL stores the data. The services run in Docker on Azure.\n\n## Testing and Security\n\nI raised test coverage of the user module to 98%. I also remediated Fortify and container CVE findings across 4 Python services, shipped a Socket.IO authentication hotfix, and fixed Redis TLS failures and hangs that were silently dropping emails.",
     },
   },
   {
@@ -254,7 +243,6 @@ export const PROJECTS: Project[] = [
           icon: "socket",
         },
         { name: "Docker", icon: "docker" },
-        { name: "Git", icon: "git" },
       ],
       highlights: [
         "Built from scratch with one other engineer in a short window.",
@@ -284,7 +272,6 @@ export const PROJECTS: Project[] = [
       techStack: [
         { name: "Java", icon: "java" },
         { name: "Python", icon: "python" },
-        { name: "Git", icon: "git" },
       ],
       highlights: [
         "A dynamically typed language with closures, written by hand.",
@@ -373,7 +360,6 @@ export const PROJECTS: Project[] = [
         },
         { name: "MariaDB", icon: "mariadb" },
         { name: "Docker", icon: "docker" },
-        { name: "Git", icon: "git" },
       ],
       highlights: [
         "Branch-wise orders turn into invoices through a simple Pending to Completed flow.",
@@ -402,7 +388,6 @@ export const PROJECTS: Project[] = [
         { name: "Node.js", icon: "nodejs" },
         { name: "Express.js", icon: "express" },
         { name: "MongoDB", icon: "mongo" },
-        { name: "Git", icon: "git" },
       ],
       highlights: [
         "Employees submit ideas, vote, and track them from submission to implementation.",
