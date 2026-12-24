@@ -25,7 +25,7 @@ export default function DesignToggle() {
                 const r = e.currentTarget.getBoundingClientRect();
                 toggle({ x: r.left + r.width / 2, y: r.top + r.height / 2 });
             }}
-            className="design-toggle group relative grid h-8 w-8 shrink-0 cursor-pointer place-items-center transition-transform duration-150 ease-out active:scale-[0.94]"
+            className="design-toggle group relative grid h-11 w-11 shrink-0 cursor-pointer place-items-center transition-transform duration-150 ease-out active:scale-[0.94]"
         >
             <span
                 aria-hidden
