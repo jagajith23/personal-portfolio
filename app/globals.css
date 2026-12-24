@@ -1191,6 +1191,13 @@ body {
   font-weight: 800 !important;
   color: var(--bru-ink) !important;
 }
+/* Section headings are Bricolage in both themes (the script was hard to
+   read at this size); brutalist keeps its heavy uppercase. */
+[data-design="brutal"] .section-title {
+  text-transform: uppercase;
+  letter-spacing: -0.03em;
+  font-weight: 800 !important;
+}
 [data-design="brutal"] h1 {
   font-family: var(--font-bricolage), sans-serif !important;
   font-weight: 800 !important;

@@ -18,7 +18,7 @@ export default function SectionHeading({
             {...revealInView()}
             className={cn("section-heading mb-12 space-y-3", className)}
         >
-            <h2 className="section-title pb-1.5 text-4xl font-bold leading-[1.15] text-zinc-100 font-wind-song md:text-5xl">
+            <h2 className="section-title text-4xl font-semibold leading-[1.1] tracking-[-0.02em] text-zinc-100 md:text-5xl">
                 {title}
             </h2>
             {subtitle && (
