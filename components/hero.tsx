@@ -13,6 +13,7 @@ import { ArrowUpRight, GithubLogo, LinkedinLogo } from "@phosphor-icons/react";
 import { smoothScrollTo } from "./navigation/smooth-scroll";
 import { useState } from "react";
 import CompanyMark, { XOME } from "./company-mark";
+import { Magnetic, RollButton } from "./creative-button";
 import { emitFun } from "./fun/fun-events";
 import HeroDoodle from "./hero-doodle";
 import StarSky from "./star-sky";
@@ -213,42 +214,41 @@ const SOCIALS = [
 function HeroActions() {
   return (
     <div className="flex flex-wrap items-center gap-3">
-      <a
+      <RollButton
+        tone="primary"
         href={RESUME_URL}
         target="_blank"
         rel="noopener noreferrer"
-        className="hero-cta hero-cta-primary group inline-flex h-11 items-center gap-1.5 rounded-full bg-zinc-100 px-5 text-sm font-medium text-zinc-950 transition-[background-color,transform] duration-150 ease-out hover:bg-white active:scale-[0.97] md:text-base"
+        className="hero-cta hero-cta-primary h-11 rounded-full px-5 text-sm font-medium md:text-base"
       >
         Resume
-        <ArrowUpRight
-          aria-hidden
-          weight="bold"
-          className="h-4 w-4 transition-transform duration-200 ease-out group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
-        />
-      </a>
-      <a
+        <ArrowUpRight aria-hidden weight="bold" className="h-4 w-4" />
+      </RollButton>
+      <RollButton
+        tone="secondary"
         href="#projects"
         onClick={(e) => {
           e.preventDefault();
           smoothScrollTo("#projects");
         }}
-        className="hero-cta hero-cta-secondary inline-flex h-11 items-center rounded-full px-5 text-sm font-medium text-zinc-100 ring-1 ring-inset ring-zinc-700 transition-[box-shadow,color,transform] duration-150 ease-out hover:ring-zinc-400 active:scale-[0.97] md:text-base"
+        className="hero-cta hero-cta-secondary h-11 rounded-full px-5 text-sm font-medium md:text-base"
       >
         View projects
-      </a>
+      </RollButton>
       <span className="flex items-center">
         {SOCIALS.map(({ name, url, Icon }) => (
-          <a
-            key={name}
-            href={url}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label={name}
-            title={name}
-            className="hero-cta-icon grid h-11 w-11 place-items-center rounded-full text-zinc-400 transition-colors duration-150 ease-out hover:text-zinc-100"
-          >
-            <Icon aria-hidden size={22} />
-          </a>
+          <Magnetic key={name}>
+            <a
+              href={url}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={name}
+              title={name}
+              className="hero-cta-icon grid h-11 w-11 place-items-center rounded-full text-zinc-400 transition-colors duration-150 ease-out hover:bg-white/[0.06] hover:text-zinc-100"
+            >
+              <Icon aria-hidden size={22} />
+            </a>
+          </Magnetic>
         ))}
       </span>
     </div>

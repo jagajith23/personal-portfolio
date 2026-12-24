@@ -1450,6 +1450,111 @@ body {
   box-shadow: 4px 4px 0 var(--bru-accent);
 }
 
+/* -------------------------------------------------------
+   Roll buttons (components/creative-button.tsx): on hover a curved fill rises
+   from the bottom and flattens, while the label rolls up and its copy, in
+   the fill's colour, rolls in from below.
+------------------------------------------------------- */
+.roll-btn {
+  --roll-ease: cubic-bezier(0.76, 0, 0.24, 1);
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  overflow: hidden;
+  color: var(--roll-text);
+  background-color: var(--roll-bg);
+  transition: transform 150ms ease-out;
+}
+.roll-btn:active {
+  transform: scale(0.97);
+}
+.roll-btn-primary {
+  --roll-bg: #f4f4f5;
+  --roll-text: #09090b;
+  --roll-fill: var(--color-signature);
+  --roll-text-over: #09090b;
+}
+.roll-btn-secondary {
+  --roll-bg: transparent;
+  --roll-text: #f4f4f5;
+  --roll-fill: #f4f4f5;
+  --roll-text-over: #09090b;
+  box-shadow: inset 0 0 0 1px #3f3f46;
+}
+.roll-fill {
+  position: absolute;
+  z-index: -1;
+  left: -25%;
+  width: 150%;
+  top: 100%;
+  height: 160%;
+  border-radius: 50% 50% 0 0;
+  background: var(--roll-fill);
+  transition:
+    transform 0.6s var(--roll-ease),
+    border-radius 0.6s var(--roll-ease);
+}
+.roll-label {
+  display: grid;
+  overflow: hidden;
+  line-height: 1.25;
+}
+.roll-line {
+  grid-area: 1 / 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  transition: transform 0.5s var(--roll-ease);
+}
+.roll-copy {
+  color: var(--roll-text-over);
+  transform: translateY(110%);
+}
+@media (hover: hover) {
+  .roll-btn:hover .roll-fill {
+    transform: translateY(-80%);
+    border-radius: 0;
+  }
+  .roll-btn:hover .roll-line {
+    transform: translateY(-110%);
+  }
+  .roll-btn:hover .roll-copy {
+    transform: translateY(0);
+  }
+}
+.roll-btn:focus-visible .roll-fill {
+  transform: translateY(-80%);
+  border-radius: 0;
+}
+.roll-btn:focus-visible .roll-line {
+  transform: translateY(-110%);
+}
+.roll-btn:focus-visible .roll-copy {
+  transform: translateY(0);
+}
+@media (prefers-reduced-motion: reduce) {
+  .roll-fill,
+  .roll-line {
+    transition: none;
+  }
+}
+[data-design="brutal"] .roll-btn-primary {
+  --roll-bg: var(--bru-accent);
+  --roll-text: var(--bru-ink);
+  --roll-fill: var(--bru-ink);
+  --roll-text-over: var(--bru-paper);
+}
+[data-design="brutal"] .roll-btn-secondary {
+  --roll-bg: var(--bru-paper);
+  --roll-text: var(--bru-ink);
+  --roll-fill: var(--bru-accent);
+  --roll-text-over: var(--bru-ink);
+}
+[data-design="brutal"] .roll-copy {
+  color: var(--roll-text-over) !important;
+}
+
 /* Footer giant name: no synthetic bold (Aoboshi only ships regular). Safari's
    fake bold leaves jagged overlaps on glyph terminals at this size. */
 .footer-watermark {
@@ -1500,18 +1605,9 @@ body {
     box-shadow 150ms ease-out,
     translate 150ms ease-out;
 }
-[data-design="brutal"] .hero-cta-primary {
-  background: var(--bru-accent);
-}
-[data-design="brutal"] .hero-cta-secondary {
-  background: var(--bru-paper);
-}
 [data-design="brutal"] .hero-cta:hover {
   box-shadow: 2px 2px 0 var(--bru-shadow);
   translate: 2px 2px;
-}
-[data-design="brutal"] .hero-cta-secondary:hover {
-  background: var(--bru-accent);
 }
 [data-design="brutal"] .hero-cta-icon {
   color: var(--bru-ink) !important;
