@@ -15,4 +15,4 @@ export const siteUrl = (path = "/") => new URL(path, SITE_URL).href;
 export const SITE_NAME = "Jagajith B";
 export const SITE_TITLE = "Jagajith B | Software Engineer";
 export const SITE_DESCRIPTION =
-    "Personal portfolio of Jagajith, a software engineer specializing in full-stack web development.";
+    "Jagajith B is a full-stack software engineer working with Python, .NET, React and Azure. He runs and rebuilds auction systems at Xome.";
