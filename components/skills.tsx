@@ -11,6 +11,7 @@ import {
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { Pause, Play } from "@phosphor-icons/react";
+import { ROW, ROW_LIST, RowArrow } from "./list-row";
 import SectionHeading from "./section-heading";
 import { SkillPreview, useSkillPreview } from "./skill-preview";
 import { PROJECTS, projectPath } from "@/app/constants";
@@ -128,13 +129,13 @@ export default function Skills() {
       <motion.ul
         {...revealInView(1)}
         {...listProps}
-        className="grid grid-cols-1 border-b border-zinc-800 md:grid-cols-2 md:gap-x-12"
+        className={`grid grid-cols-1 ${ROW_LIST} md:grid-cols-2 md:gap-x-12`}
       >
         {CORE.map((skill) => (
           <li
             key={skill.name}
             {...rowProps(skill.project)}
-            className="flex flex-wrap items-center gap-x-4 border-t border-zinc-800 py-3 max-sm:pb-0"
+            className={`flex flex-wrap items-center gap-x-4 ${ROW} py-3 max-sm:pb-0`}
           >
             <span aria-hidden className="h-7 w-7 shrink-0">
               <TechIcon icon={skill.icon} />
@@ -147,13 +148,7 @@ export default function Skills() {
               // On phones the project drops under the name, so neither wraps.
               className="group inline-flex min-h-11 items-center gap-1 text-sm text-zinc-400 transition-colors hover:text-signature max-sm:w-full max-sm:pl-11 sm:ml-auto sm:text-right"
             >
-              {skill.project.title}
-              <span
-                aria-hidden
-                className="transition-transform duration-200 group-hover:translate-x-1"
-              >
-                &rarr;
-              </span>
+              <RowArrow>{skill.project.title}</RowArrow>
             </Link>
           </li>
         ))}
