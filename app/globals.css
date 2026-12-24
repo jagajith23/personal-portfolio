@@ -20,13 +20,31 @@
   --accent-pink: #f29bd4;
   --accent-signature: #c58cf0;
   --accent-signature-fill: var(--accent-violet);
+  /* Eased in OKLab between the key colours (smoothstep, 5% steps), so no
+     band shows a hard edge where one colour hands over to the next. */
   --accent-gradient: linear-gradient(
     to bottom,
-    var(--accent-violet),
-    var(--accent-pink) 25%,
-    #fafafa 50%,
-    var(--accent-pink) 75%,
-    var(--accent-violet)
+    #9d7bff 0%,
+    #a67ffb 5%,
+    #ba88f1 10%,
+    #d392e4 15%,
+    #e998d9 20%,
+    #f29bd4 25%,
+    #f4a4d8 30%,
+    #f7bae1 35%,
+    #fad4ed 40%,
+    #fbeaf6 45%,
+    #fbf3fa 50%,
+    #fbeaf6 55%,
+    #fad4ed 60%,
+    #f7bae1 65%,
+    #f4a4d8 70%,
+    #f29bd4 75%,
+    #e998d9 80%,
+    #d392e4 85%,
+    #ba88f1 90%,
+    #a67ffb 95%,
+    #9d7bff 100%
   );
 
   /* Shape rule: interactive controls and tags (nav, pills, buttons) are
@@ -1089,7 +1107,7 @@ body {
 @utility bg-signature-gradient {
   background-image: var(--accent-gradient);
   background-size: 100% 200%;
-  animation: accent-flow 6s linear infinite;
+  animation: accent-flow 8s linear infinite;
 }
 @keyframes accent-flow {
   from {
@@ -1567,7 +1585,7 @@ body {
   background: var(--roll-fill);
   background-size: 100% 200%;
   /* The colours flow only while the fill is up (see the hover rules). */
-  animation: accent-flow 6s linear infinite paused;
+  animation: accent-flow 8s linear infinite paused;
   transition:
     transform 0.6s var(--roll-ease),
     border-radius 0.6s var(--roll-ease);
