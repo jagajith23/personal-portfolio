@@ -1275,8 +1275,7 @@ body {
   border: 2px solid var(--bru-ink) !important;
 }
 
-/* Marquee / meme edge fades, drop the soft black gradients on paper */
-[data-design="brutal"] .skills-edge-fade,
+/* Meme edge fades, drop the soft black gradients on paper */
 [data-design="brutal"] .meme-edge-fade {
   display: none !important;
 }
