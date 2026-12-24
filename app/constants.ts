@@ -248,6 +248,13 @@ export const PROJECTS: Project[] = [
     title: "AI Interview Coach",
     description:
       "An interview-prep agent that remembers your weak topics, built on Cloudflare Durable Objects and Llama 3.3.",
+    imageUrl: "/projects/ai-interview-coach-poster.jpg",
+    video: {
+      mp4: "/projects/ai-interview-coach.mp4",
+      webm: "/projects/ai-interview-coach.webm",
+      poster: "/projects/ai-interview-coach-poster.jpg",
+    },
+    link: { label: "Watch demo", demo: true },
     year: "2026",
     tag: "Side Project",
     details: {
@@ -261,6 +268,7 @@ export const PROJECTS: Project[] = [
       highlights: [
         "Each user gets a Durable Object with SQLite memory of their weak topics.",
         "Llama 3.3 grades each answer, then replies, using tool calling.",
+        "At first the chat model decided when to save a score, and it sometimes skipped one. Grading is now its own step, and the code always saves the result.",
       ],
     },
   },
