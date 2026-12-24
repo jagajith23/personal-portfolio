@@ -22,6 +22,8 @@ interface MagneticButtonProps {
   size?: "sm" | "md" | "lg";
   arrowHoverDirection?: ArrowDirection;
   arrowDirection?: ArrowDirection;
+  /** -1 for a pointer-only shortcut that duplicates a link elsewhere. */
+  tabIndex?: number;
 }
 
 export default function MagneticButton({
@@ -31,6 +33,7 @@ export default function MagneticButton({
   size = "md",
   arrowHoverDirection = "south-east",
   arrowDirection = "north-east",
+  tabIndex,
 }: MagneticButtonProps) {
   const ref = useRef<HTMLButtonElement>(null);
   const reduce = useReducedMotion();
@@ -76,6 +79,7 @@ export default function MagneticButton({
       ref={ref}
       onClick={onClick}
       aria-label={ariaLabel}
+      tabIndex={tabIndex}
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
       style={{ x: xSpring, y: ySpring }}

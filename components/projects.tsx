@@ -143,9 +143,13 @@ const ProjectCard = ({
             </Link>
             {link && (
                 // Magnetic link button on hover for pointer devices only.
-                <div className="pointer-events-none absolute inset-0 hidden items-center justify-center bg-black/30 opacity-0 transition-opacity duration-300 group-hover/media:opacity-100 [@media(hover:hover)]:flex">
+                // The text link below is the keyboard and screen reader path.
+                <div
+                    aria-hidden
+                    className="pointer-events-none absolute inset-0 hidden items-center justify-center bg-black/30 opacity-0 transition-opacity duration-300 group-hover/media:opacity-100 [@media(hover:hover)]:flex">
                     <div className="pointer-events-auto">
                         <MagneticButton
+                            tabIndex={-1}
                             ariaLabel={`${link.label}: ${title}`}
                             onClick={openLink}
                             arrowHoverDirection={link.external ? "north-east" : "south-east"}
