@@ -9,7 +9,8 @@ import {
   useTransform,
 } from "framer-motion";
 import Image from "next/image";
-import { ArrowUpRight } from "@phosphor-icons/react";
+import { ArrowUpRight, GithubLogo, LinkedinLogo } from "@phosphor-icons/react";
+import { smoothScrollTo } from "./navigation/smooth-scroll";
 import { useState } from "react";
 import CompanyMark, { XOME } from "./company-mark";
 import { emitFun } from "./fun/fun-events";
@@ -65,8 +66,8 @@ export default function Hero() {
             </p>
           </div>
 
-          <div className="hero-in pt-1 text-base md:text-lg" style={step(2)}>
-            <ResumeLink />
+          <div className="hero-in pt-1" style={step(2)}>
+            <HeroActions />
           </div>
         </div>
 
@@ -196,27 +197,60 @@ function Scribble({ children }: { children: React.ReactNode }) {
   );
 }
 
-/** The one hero link. Grey underline at rest, signature colour on hover. */
-function ResumeLink() {
+const SOCIALS = [
+  { name: "GitHub", url: "https://github.com/jagajith23/", Icon: GithubLogo },
+  {
+    name: "LinkedIn",
+    url: "https://linkedin.com/in/jagajith23/",
+    Icon: LinkedinLogo,
+  },
+] as const;
+
+/**
+ * Resume is the primary action, projects the secondary one, and the two
+ * profiles sit beside them as icons. Every target is at least 44px tall.
+ */
+function HeroActions() {
   return (
-    <a
-      href={RESUME_URL}
-      target="_blank"
-      rel="noopener noreferrer"
-      className="group inline-flex items-center gap-1 text-zinc-100"
-    >
-      <span className="relative">
+    <div className="flex flex-wrap items-center gap-3">
+      <a
+        href={RESUME_URL}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="hero-cta hero-cta-primary group inline-flex h-11 items-center gap-1.5 rounded-full bg-zinc-100 px-5 text-sm font-medium text-zinc-950 transition-[background-color,transform] duration-150 ease-out hover:bg-white active:scale-[0.97] md:text-base"
+      >
         Resume
-        <span
+        <ArrowUpRight
           aria-hidden
-          className="absolute -bottom-0.5 left-0 h-px w-full bg-zinc-600 transition-colors duration-200 ease-out group-hover:bg-signature"
+          weight="bold"
+          className="h-4 w-4 transition-transform duration-200 ease-out group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
         />
+      </a>
+      <a
+        href="#projects"
+        onClick={(e) => {
+          e.preventDefault();
+          smoothScrollTo("#projects");
+        }}
+        className="hero-cta hero-cta-secondary inline-flex h-11 items-center rounded-full px-5 text-sm font-medium text-zinc-100 ring-1 ring-inset ring-zinc-700 transition-[box-shadow,color,transform] duration-150 ease-out hover:ring-zinc-400 active:scale-[0.97] md:text-base"
+      >
+        View projects
+      </a>
+      <span className="flex items-center">
+        {SOCIALS.map(({ name, url, Icon }) => (
+          <a
+            key={name}
+            href={url}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={name}
+            title={name}
+            className="hero-cta-icon grid h-11 w-11 place-items-center rounded-full text-zinc-400 transition-colors duration-150 ease-out hover:text-zinc-100"
+          >
+            <Icon aria-hidden size={22} />
+          </a>
+        ))}
       </span>
-      <ArrowUpRight
-        aria-hidden
-        weight="bold"
-        className="h-[0.8em] w-[0.8em] self-center text-zinc-600 transition-[color,transform] duration-200 ease-out group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-signature"
-      />
-    </a>
+    </div>
   );
 }

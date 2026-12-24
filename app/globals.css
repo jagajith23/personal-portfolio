@@ -1309,6 +1309,39 @@ body {
   --siu-paper: var(--bru-paper);
 }
 
+/* Hero actions: an accent block with an ink frame for the primary, a paper
+   block for the secondary, and bare ink icons. */
+[data-design="brutal"] .hero-cta {
+  border: 2px solid var(--bru-ink);
+  box-shadow: 4px 4px 0 var(--bru-shadow);
+  color: var(--bru-ink) !important;
+  font-weight: 700;
+  --tw-ring-shadow: 0 0 #0000 !important;
+  transition:
+    background-color 150ms ease-out,
+    box-shadow 150ms ease-out,
+    translate 150ms ease-out;
+}
+[data-design="brutal"] .hero-cta-primary {
+  background: var(--bru-accent);
+}
+[data-design="brutal"] .hero-cta-secondary {
+  background: var(--bru-paper);
+}
+[data-design="brutal"] .hero-cta:hover {
+  box-shadow: 2px 2px 0 var(--bru-shadow);
+  translate: 2px 2px;
+}
+[data-design="brutal"] .hero-cta-secondary:hover {
+  background: var(--bru-accent);
+}
+[data-design="brutal"] .hero-cta-icon {
+  color: var(--bru-ink) !important;
+}
+[data-design="brutal"] .hero-cta-icon:hover {
+  background: var(--bru-accent);
+}
+
 /* Hero avatar gets the ink frame instead of the soft ring. */
 [data-design="brutal"] .hero-avatar {
   border: 2px solid var(--bru-ink);
