@@ -1,6 +1,8 @@
 "use client";
 
+import { motion } from "framer-motion";
 import SectionHeading from "@/components/section-heading";
+import { revealInView } from "@/lib/motion";
 import CareerBadge, { type Role } from "./career-badge";
 
 function Node({
@@ -24,6 +26,13 @@ function Node({
 const Wire = ({ label }: { label: string }) => (
     <div className="badge-wire">{label}</div>
 );
+
+// From the resume. The same facts are on the back of the current badge.
+const PROOF = [
+    ".NET 10 services handling 2M+ API requests a day",
+    "Split one service into separate Auction and Offer services",
+    "Reconciled 438K rows across 16 tables, catching 70K orphaned bids before go-live",
+];
 
 // Drawn from the resume (Sep 2026).
 const CAREER: Role[] = [
@@ -91,11 +100,24 @@ const Career = () => (
     >
         {/* Heading beside the badges on wide screens, above them otherwise. */}
         <div className="relative mx-auto grid max-w-7xl grid-cols-[minmax(0,1fr)] gap-6 px-6 py-16 md:px-12 md:py-24 xl:grid-cols-[minmax(0,1fr)_auto] xl:gap-16">
-            <SectionHeading
-                title="Career"
-                subtitle="The places I've worked and the problems I've helped solve."
-                className="mb-0 self-start xl:self-center"
-            />
+            <div className="self-start xl:max-w-md xl:self-center">
+                <SectionHeading
+                    title="Career"
+                    subtitle="The places I've worked and the problems I've helped solve."
+                    className="mb-0"
+                />
+                {/* The headline numbers, readable without flipping a badge. */}
+                <motion.ul
+                    {...revealInView(1)}
+                    className="mt-8 max-w-xl border-b border-zinc-800 text-base leading-snug text-zinc-300"
+                >
+                    {PROOF.map((line) => (
+                        <li key={line} className="text-pretty border-t border-zinc-800 py-3">
+                            {line}
+                        </li>
+                    ))}
+                </motion.ul>
+            </div>
             <ul className="flex flex-col items-center gap-10 md:flex-row md:items-start md:justify-center md:gap-10 xl:-mt-24 xl:gap-16">
                 {CAREER.map((entry, i) => (
                     <CareerBadge key={entry.id} entry={entry} index={i} />

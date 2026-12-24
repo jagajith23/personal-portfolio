@@ -402,6 +402,11 @@ html[data-intro="skip"] .intro {
 .badge-flip {
   align-self: flex-end;
   margin-top: auto;
+  /* A 44px tall target around the small script label, without moving it. */
+  min-height: 44px;
+  margin-right: -10px;
+  margin-bottom: -10px;
+  padding: 0 10px;
   rotate: -5deg;
   font-size: 20px;
   line-height: 1.3;
