@@ -209,8 +209,15 @@ export default function MusicWidget() {
                     </AnimatePresence>
 
                     <button
+                        type="button"
                         onClick={togglePlay}
-                        className="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 cursor-pointer z-20"
+                        aria-label={
+                            isPlaying
+                                ? `Pause ${currentSong.title}`
+                                : `Play a preview of ${currentSong.title} by ${currentSong.artist}`
+                        }
+                        aria-pressed={isPlaying}
+                        className="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 group-hover:opacity-100 focus-visible:opacity-100 transition-opacity duration-300 cursor-pointer z-20"
                     >
                         {isPlaying ? (
                             <PauseIcon className="w-6 h-6 text-white drop-shadow-lg" />
@@ -223,9 +230,9 @@ export default function MusicWidget() {
                 <div className="flex-1 min-w-0 flex flex-col justify-center gap-1">
                     <div className="flex justify-between items-center">
                         <div className="truncate pr-2">
-                            <h4 className="text-sm font-bold text-zinc-100 truncate">
+                            <p className="text-sm font-bold text-zinc-100 truncate">
                                 {currentSong.title}
-                            </h4>
+                            </p>
                             <p className="text-xs text-zinc-400 truncate">
                                 {currentSong.artist}
                             </p>
@@ -238,7 +245,9 @@ export default function MusicWidget() {
 
                     <div className="flex items-center gap-3 mt-1">
                         <button
+                            type="button"
                             onClick={prevSong}
+                            aria-label="Previous track"
                             className="text-zinc-400 hover:text-white transition-colors"
                         >
                             <PrevIcon className="w-4 h-4" />
@@ -254,7 +263,9 @@ export default function MusicWidget() {
                         </div>
 
                         <button
+                            type="button"
                             onClick={nextSong}
+                            aria-label="Next track"
                             className="text-zinc-400 hover:text-white transition-colors"
                         >
                             <NextIcon className="w-4 h-4" />

@@ -72,6 +72,9 @@ export default function ProjectView({ id }: { id: string }) {
 
     return (
         <div className="min-h-[100dvh] bg-black text-white font-aoboshi selection:bg-zinc-800 selection:text-white overscroll-none">
+            <a href="#main" className="skip-link">
+                Skip to content
+            </a>
             {/* NAV */}
             <nav className="project-nav fixed top-0 left-0 w-full z-30 pointer-events-none">
                 <div className="max-w-7xl mx-auto px-6 md:px-12 py-6 flex justify-between">
@@ -129,7 +132,11 @@ export default function ProjectView({ id }: { id: string }) {
             </nav>
 
             {/* CONTENT */}
-            <main className="max-w-7xl mx-auto px-6 md:px-12 pt-32 pb-20">
+            <main
+                id="main"
+                tabIndex={-1}
+                className="max-w-7xl mx-auto px-6 md:px-12 pt-32 pb-20 outline-none"
+            >
                 {/* HEADER TEXT */}
                 <motion.header
                     initial="hidden"
@@ -239,7 +246,7 @@ export default function ProjectView({ id }: { id: string }) {
                                                         {!!tech.url ? (
                                                             <Image
                                                                 src={tech.url}
-                                                                alt={tech.name}
+                                                                alt=""
                                                                 fill
                                                                 className="object-contain"
                                                             />

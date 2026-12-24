@@ -95,7 +95,7 @@ const About = () => {
                     </p>
                 </div>
 
-                <p className="about-meta mt-12 text-base text-zinc-500 md:text-lg">
+                <p className="about-meta mt-12 text-base text-zinc-400 md:text-lg">
                     {AGE}, based in India, working full stack.
                 </p>
             </div>

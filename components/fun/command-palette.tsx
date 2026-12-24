@@ -146,7 +146,7 @@ export default function CommandPalette() {
                         className="relative z-10 w-full max-w-xl overflow-hidden rounded-xl border border-white/10 bg-zinc-950/90 shadow-2xl shadow-black/60 backdrop-blur-xl"
                     >
                         <div className="flex items-center gap-3 border-b border-white/10 px-4">
-                            <span className="shrink-0 text-zinc-500">
+                            <span className="shrink-0 text-zinc-400">
                                 {mod === "⌘" ? "⌘K" : "Ctrl K"}
                             </span>
                             <input
@@ -155,7 +155,7 @@ export default function CommandPalette() {
                                 onChange={(e) => setQuery(e.target.value)}
                                 onKeyDown={onInputKeyDown}
                                 placeholder="Type a command or search…"
-                                className="w-full bg-transparent py-4 text-sm text-white placeholder:text-zinc-500 focus:outline-none"
+                                className="w-full bg-transparent py-4 text-sm text-white placeholder:text-zinc-400 focus:outline-none"
                             />
                         </div>
 
@@ -165,14 +165,14 @@ export default function CommandPalette() {
                             className="fun-scroll max-h-[50vh] overflow-y-auto p-2"
                         >
                             {grouped.length === 0 && (
-                                <p className="px-3 py-6 text-center text-sm text-zinc-500">
+                                <p className="px-3 py-6 text-center text-sm text-zinc-400">
                                     No matches. Try “projects”, “brutal” or
                                     “email”.
                                 </p>
                             )}
                             {grouped.map(({ group, items }) => (
                                 <div key={group} className="mb-1">
-                                    <p className="px-3 py-1.5 text-[10px] font-semibold uppercase tracking-wider text-zinc-600">
+                                    <p className="px-3 py-1.5 text-[10px] font-semibold uppercase tracking-wider text-zinc-400">
                                         {group}
                                     </p>
                                     {items.map((item) => {
@@ -195,7 +195,7 @@ export default function CommandPalette() {
                                             >
                                                 <span>{item.label}</span>
                                                 {item.hint && (
-                                                    <span className="text-xs text-zinc-500">
+                                                    <span className="text-xs text-zinc-400">
                                                         {item.hint}
                                                     </span>
                                                 )}
@@ -206,7 +206,7 @@ export default function CommandPalette() {
                             ))}
                         </div>
 
-                        <div className="flex items-center gap-4 border-t border-white/10 px-4 py-2 text-[11px] text-zinc-500">
+                        <div className="flex items-center gap-4 border-t border-white/10 px-4 py-2 text-[11px] text-zinc-400">
                             <span>↑↓ navigate</span>
                             <span>↵ select</span>
                             <span>esc close</span>

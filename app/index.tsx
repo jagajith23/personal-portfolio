@@ -41,13 +41,18 @@ const Index = () => {
     return (
         <DesignProvider>
             <div className="w-screen bg-black">
+                <a href="#main" className="skip-link">
+                    Skip to content
+                </a>
                 <Navbar />
-                <Hero />
-                <About />
-                <CareerSection />
-                <ProjectSection />
-                <Skills />
-                <MemeTrail />
+                <main id="main" tabIndex={-1} className="outline-none">
+                    <Hero />
+                    <About />
+                    <CareerSection />
+                    <ProjectSection />
+                    <Skills />
+                    <MemeTrail />
+                </main>
                 <Footer />
             </div>
             <FunZone />

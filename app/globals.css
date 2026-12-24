@@ -675,6 +675,30 @@ html[data-intro="skip"] .intro {
 }
 
 /* -------------------------------------------------------
+   Skip link: off screen until it takes keyboard focus.
+------------------------------------------------------- */
+.skip-link {
+  position: fixed;
+  left: 1rem;
+  top: 1rem;
+  z-index: 110;
+  padding: 0.75rem 1.25rem;
+  border-radius: 9999px;
+  background: #fafafa;
+  color: #0a0a0a;
+  font-size: 0.875rem;
+  transform: translateY(-200%);
+}
+.skip-link:focus-visible {
+  transform: none;
+}
+[data-design="brutal"] .skip-link {
+  border: 2px solid var(--bru-ink);
+  background: var(--bru-accent);
+  box-shadow: 4px 4px 0 var(--bru-shadow);
+}
+
+/* -------------------------------------------------------
    Hide Scrollbar (Cross-Browser)
 ------------------------------------------------------- */
 html,
@@ -1293,7 +1317,8 @@ body {
 
 /* The broad ink repaint flattens every grey, so keep the subtitle quiet. */
 [data-design="brutal"] .section-heading p {
-  color: rgba(10, 10, 10, 0.55) !important;
+  /* 0.7 ink on paper is about 6:1; 0.55 fell under 4.5:1. */
+  color: rgba(10, 10, 10, 0.7) !important;
 }
 
 /* Nav wordmark: the refined script needs pb-1 for its descending tails, but

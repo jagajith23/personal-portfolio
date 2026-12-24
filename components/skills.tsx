@@ -357,7 +357,7 @@ function SkillsGrid({ visible }: { visible: boolean }) {
     >
       {GROUPS.map((group) => (
         <motion.div key={group.label} variants={gridGroup}>
-          <h3 className="mb-5 text-sm text-zinc-500">
+          <h3 className="mb-5 text-sm text-zinc-400">
             {group.label}
           </h3>
           <ul className="flex flex-wrap gap-x-6 gap-y-4">

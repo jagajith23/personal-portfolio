@@ -167,7 +167,7 @@ export default function Terminal() {
                                     <span className="text-signature">
                                         {c}
                                     </span>
-                                    <span className="text-zinc-500">
+                                    <span className="text-zinc-400">
                                         {" "}
                                         - {d}
                                     </span>
@@ -195,7 +195,7 @@ export default function Terminal() {
             case "projects":
                 push(
                     <div className="flex flex-col gap-1">
-                        <span className="text-zinc-500">
+                        <span className="text-zinc-400">
                             {PROJECTS.length} projects. Type{" "}
                             <span className="text-signature">open 4</span> to
                             open one.
@@ -206,7 +206,7 @@ export default function Terminal() {
                                     [{p.id}]
                                 </span>{" "}
                                 {p.title}{" "}
-                                <span className="text-zinc-600">· {p.tag}</span>
+                                <span className="text-zinc-400">· {p.tag}</span>
                             </span>
                         ))}
                     </div>,
@@ -366,7 +366,7 @@ export default function Terminal() {
             case "mystic":
                 push(
                     <div className="flex flex-col text-zinc-300">
-                        <span className="text-zinc-500">
+                        <span className="text-zinc-400">
                             # Mystic: a language I built from scratch
                         </span>
                         <span>
@@ -377,7 +377,7 @@ export default function Terminal() {
                         <span className="text-signature">
                             =&gt; &quot;Hello, world&quot;
                         </span>
-                        <span className="text-zinc-500">
+                        <span className="text-zinc-400">
                             source:{" "}
                             <Link href="https://github.com/jagajith23/mystic">
                                 github.com/jagajith23/mystic
@@ -495,7 +495,7 @@ export default function Terminal() {
                             <span className="h-3 w-3 rounded-full bg-rose-500/80" />
                             <span className="h-3 w-3 rounded-full bg-amber-400/80" />
                             <span className="h-3 w-3 rounded-full bg-emerald-500/80" />
-                            <span className="ml-2 text-xs text-zinc-500">
+                            <span className="ml-2 text-xs text-zinc-400">
                                 jagajith: zsh | press ` or esc to close
                             </span>
                         </div>

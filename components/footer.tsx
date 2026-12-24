@@ -97,7 +97,7 @@ export default function Footer() {
                                 Have an idea?
                             </h2>
                             <div className="flex items-center gap-3">
-                                <h2 className="text-5xl md:text-7xl font-bold tracking-tight text-zinc-600 font-wind-song">
+                                <h2 className="text-5xl md:text-7xl font-bold tracking-tight text-zinc-500 font-wind-song">
                                     Let’s build it.
                                 </h2>
                             </div>
@@ -254,7 +254,7 @@ export default function Footer() {
                         JAGAJITH
                     </div>
 
-                    <div className="relative z-20 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 text-xs text-zinc-500">
+                    <div className="relative z-20 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 text-xs text-zinc-400">
                         <span>©{YEAR} Jagajith B</span>
                         <span>Built with Next.js · Updated {UPDATED}</span>
                     </div>

@@ -234,7 +234,7 @@ export default function MysticPlayground() {
                         against a line instead of sliding under the label. */}
                     <label
                         htmlFor="mystic-code"
-                        className="border-b border-white/10 px-5 py-3 text-sm text-zinc-500"
+                        className="border-b border-white/10 px-5 py-3 text-sm text-zinc-400"
                     >
                         Code
                     </label>
@@ -269,7 +269,7 @@ export default function MysticPlayground() {
                                 Run
                             </button>
                         )}
-                        <span className="hidden text-xs text-zinc-500 sm:inline">
+                        <span className="hidden text-xs text-zinc-400 sm:inline">
                             or press Ctrl / Cmd + Enter
                         </span>
                     </div>
@@ -282,7 +282,7 @@ export default function MysticPlayground() {
                 />
 
                 <div className="flex min-h-48 flex-col">
-                    <p className="border-b border-white/10 px-5 py-3 text-sm text-zinc-500">
+                    <p className="border-b border-white/10 px-5 py-3 text-sm text-zinc-400">
                         Output
                     </p>
                     <div
@@ -291,12 +291,12 @@ export default function MysticPlayground() {
                         className="max-h-[28rem] flex-1 overflow-auto px-5 py-4 font-mono text-sm leading-relaxed"
                     >
                         {status === "idle" && (
-                            <p className="text-zinc-500">
+                            <p className="text-zinc-400">
                                 Press Run to execute the program.
                             </p>
                         )}
                         {status === "loading" && (
-                            <p className="animate-pulse text-zinc-500">
+                            <p className="animate-pulse text-zinc-400">
                                 Loading the interpreter. The first run
                                 downloads about 10 MB.
                             </p>
@@ -310,12 +310,12 @@ export default function MysticPlayground() {
                             </p>
                         ))}
                         {lines.length >= MAX_LINES && (
-                            <p className="text-zinc-500">
+                            <p className="text-zinc-400">
                                 Output trimmed after {MAX_LINES} lines.
                             </p>
                         )}
                         {status === "done" && lines.length === 0 && (
-                            <p className="text-zinc-500">
+                            <p className="text-zinc-400">
                                 The program finished without printing
                                 anything.
                             </p>
