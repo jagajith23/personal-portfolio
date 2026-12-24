@@ -254,7 +254,10 @@ export const PROJECTS: Project[] = [
       webm: "/projects/ai-interview-coach.webm",
       poster: "/projects/ai-interview-coach-poster.jpg",
     },
-    link: { label: "Watch demo", demo: true },
+    link: {
+      label: "View code",
+      url: "https://github.com/jagajith23/cf_ai_interview_coach",
+    },
     year: "2026",
     tag: "Side Project",
     details: {
@@ -279,7 +282,7 @@ export const PROJECTS: Project[] = [
     description:
       "Uses the GitHub API and OpenAI GPT to find duplicated components in a codebase and plan refactors.",
     year: "2026",
-    tag: "Side Project",
+    tag: "Internal",
     details: {
       techStack: [
         { name: "React", icon: "react" },
