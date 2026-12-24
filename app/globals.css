@@ -590,6 +590,142 @@ html[data-intro="skip"] .intro {
 }
 
 /* -------------------------------------------------------
+   Architecture diagram, see components/architecture-diagram.tsx
+------------------------------------------------------- */
+.arch {
+  --arch-line: #3f3f46;
+  --arch-card: #111113;
+  --arch-ink: #f4f4f5;
+  --arch-soft: #a1a1aa;
+  --arch-new: var(--color-signature);
+  display: flex;
+  flex-direction: column;
+}
+[data-design="brutal"] .arch {
+  --arch-line: var(--bru-ink);
+  --arch-card: #fffdf6;
+  --arch-ink: var(--bru-ink);
+  --arch-soft: #33332f;
+  --arch-new: var(--bru-ink);
+}
+.arch-row {
+  display: grid;
+  gap: 12px;
+}
+.arch-row-1 {
+  margin-inline: auto;
+  width: min(100%, 22rem);
+}
+.arch-node {
+  padding: 12px 14px;
+  border: 1px solid var(--arch-line);
+  border-radius: calc(var(--radius) - 2px);
+  background: var(--arch-card);
+  color: var(--arch-ink);
+}
+.arch-node-new {
+  border-color: var(--arch-new);
+}
+.arch-node-old {
+  border-style: dashed;
+}
+[data-design="brutal"] .arch-node {
+  border-width: 2px;
+  box-shadow: 4px 4px 0 var(--bru-shadow);
+}
+[data-design="brutal"] .arch-node-new {
+  background: var(--bru-accent);
+}
+.arch-name {
+  font-family: var(--font-bricolage), sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+}
+.arch-detail {
+  margin-top: 2px;
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--arch-soft);
+}
+.arch-wire {
+  position: relative;
+  height: 32px;
+  margin-inline: auto;
+  width: 2px;
+  background: var(--arch-line);
+}
+.arch-wire-label {
+  position: absolute;
+  top: 50%;
+  left: 12px;
+  translate: 0 -50%;
+  white-space: nowrap;
+  font-size: 12px;
+  color: var(--arch-soft);
+}
+.arch-caption {
+  margin-top: 20px;
+  max-width: 65ch;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--arch-soft);
+}
+/* From md the lower rows are three columns, and a split wire fans out to
+   (or gathers from) their centres. */
+@media (min-width: 768px) {
+  .arch-row-3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+  }
+  .arch-wire-split {
+    width: 100%;
+    height: 40px;
+    /* The centre drop runs the full height; the bar spans the outer
+       column centres, which sit (100% - 2 gaps) / 6 in from each edge. */
+    background:
+      linear-gradient(var(--arch-line), var(--arch-line)) 50% 0 / 2px 100%
+        no-repeat,
+      linear-gradient(var(--arch-line), var(--arch-line)) 50% 50% /
+        calc(200% / 3 + 32px / 3) 2px no-repeat;
+  }
+  /* Below the services only the two .NET ones (middle and right) feed in. */
+  .arch-wire-net::after {
+    top: 0;
+  }
+  .arch-wire-split::before,
+  .arch-wire-split::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    bottom: 0;
+    width: 2px;
+    background: var(--arch-line);
+  }
+  .arch-wire-split::before {
+    left: calc((100% - 32px) / 6);
+  }
+  .arch-wire-split::after {
+    right: calc((100% - 32px) / 6);
+  }
+}
+@media (max-width: 767.98px) {
+  .arch-wire-split {
+    height: 24px;
+  }
+}
+
+/* Write-up list items: a short accent dash instead of a bullet. */
+.write-up-item::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.95em;
+  width: 8px;
+  height: 2px;
+  background: var(--color-signature);
+}
+
+/* -------------------------------------------------------
    Night sky behind the home hero and the 404 page (refined mode), see components/star-sky.tsx
 ------------------------------------------------------- */
 .sky {

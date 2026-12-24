@@ -16,6 +16,7 @@ import {
 import { TechIcon } from "@/components/skills";
 import ProjectMedia from "@/components/project-media";
 import ProjectPlayer from "@/components/project-player";
+import ArchitectureDiagram from "@/components/architecture-diagram";
 import { useIsBrutal } from "@/components/use-is-brutal";
 
 // Client-only and loaded on demand: only the Mystic page needs it.
@@ -48,10 +49,10 @@ const staggerContainer: Variants = {
 };
 
 export default function ProjectView({ id }: { id: string }) {
-    const [writeUpOpen, setWriteUpOpen] = useState(false);
-
     const currentIndex = PROJECTS.findIndex((p) => p.id === Number(id));
     const project: Project | undefined = PROJECTS[currentIndex];
+    // A case study is the point of its page, so its write-up starts open.
+    const [writeUpOpen, setWriteUpOpen] = useState(!!project?.caseStudy);
     const isBrutal = useIsBrutal();
     const video = (isBrutal && project?.brutal?.video) || project?.video;
     const prevProject = PROJECTS[currentIndex - 1];
@@ -362,9 +363,27 @@ export default function ProjectView({ id }: { id: string }) {
                     </motion.section>
                 )}
 
-                {/* FULL WRITE-UP: collapsed behind a toggle when highlights exist */}
+                {project.caseStudy?.diagram === "auction" && (
+                    <motion.section
+                        initial={{ opacity: 0, y: 20 }}
+                        whileInView={{ opacity: 1, y: 0 }}
+                        viewport={{ once: true, margin: "-100px" }}
+                        transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+                        className="mt-24 max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-12"
+                    >
+                        <h2 className="md:col-span-4 md:text-right text-xl font-bold text-zinc-100">
+                            Architecture
+                        </h2>
+                        <div className="md:col-span-8">
+                            <ArchitectureDiagram />
+                        </div>
+                    </motion.section>
+                )}
+
+                {/* FULL WRITE-UP: collapsed behind a toggle when highlights
+                    exist, open by default for a case study */}
                 <section className="mt-10 max-w-5xl mx-auto">
-                    {project.details?.highlights && (
+                    {project.details?.highlights && !project.caseStudy && (
                         <div className="md:grid md:grid-cols-12 md:gap-12">
                             <button
                                 type="button"
@@ -437,9 +456,7 @@ export default function ProjectView({ id }: { id: string }) {
                                             </div>
 
                                             <div className="md:col-span-8">
-                                                <p className="text-zinc-400 leading-8 text-lg md:text-lg whitespace-pre-line">
-                                                    {content}
-                                                </p>
+                                                <WriteUpBody text={content} />
                                             </div>
                                         </motion.div>
                                     );
@@ -525,6 +542,40 @@ export default function ProjectView({ id }: { id: string }) {
                     </div>
                 </section>
             </main>
+        </div>
+    );
+}
+
+/** Paragraphs, and runs of "- " lines as a list. */
+function WriteUpBody({ text }: { text: string }) {
+    const blocks = text.split(/\n\s*\n/).map((b) => b.trim()).filter(Boolean);
+    return (
+        <div className="space-y-5">
+            {blocks.map((block, i) => {
+                const lines = block.split("\n").map((l) => l.trim());
+                if (lines.every((l) => l.startsWith("- "))) {
+                    return (
+                        <ul key={i} className="space-y-3">
+                            {lines.map((l) => (
+                                <li
+                                    key={l}
+                                    className="write-up-item relative pl-5 text-lg leading-8 text-zinc-400"
+                                >
+                                    {l.slice(2)}
+                                </li>
+                            ))}
+                        </ul>
+                    );
+                }
+                return (
+                    <p
+                        key={i}
+                        className="text-zinc-400 leading-8 text-lg whitespace-pre-line"
+                    >
+                        {block}
+                    </p>
+                );
+            })}
         </div>
     );
 }
