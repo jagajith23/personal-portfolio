@@ -110,7 +110,7 @@ export default function Footer() {
                             transition={{ duration: 0.8, delay: 0.1 }}
                             className="mt-6"
                         >
-                            <CopyEmail email="jagajith23.work@gmail.com" />
+                            <ContactLinks email="jagajith23.work@gmail.com" />
                         </motion.div>
                     </div>
 
@@ -266,52 +266,99 @@ export default function Footer() {
     );
 }
 
-function CopyEmail({ email }: { email: string }) {
+const RESUME_URL = "/Jagajith B Software Engineer Resume.pdf";
+
+const CONTACT_LINKS = [
+    { name: "Resume", url: RESUME_URL },
+    { name: "LinkedIn", url: "https://linkedin.com/in/jagajith23/" },
+    { name: "GitHub", url: "https://github.com/jagajith23/" },
+];
+
+/**
+ * The email opens the mail app; the button beside it copies the address.
+ * Resume and the two profiles sit right under it.
+ */
+function ContactLinks({ email }: { email: string }) {
     const [copied, setCopied] = useState(false);
 
     const handleCopy = () => {
-        navigator.clipboard.writeText(email);
-        setCopied(true);
-        setTimeout(() => setCopied(false), 2000);
+        navigator.clipboard?.writeText(email).then(
+            () => {
+                setCopied(true);
+                setTimeout(() => setCopied(false), 2000);
+            },
+            () => {},
+        );
     };
 
     return (
-        <button
-            type="button"
-            onClick={handleCopy}
-            aria-label={`Copy email address ${email}`}
-            className="cursor-pointer group relative flex items-center gap-3 text-lg md:text-2xl text-zinc-300 hover:text-white transition-colors duration-300 font-light"
-        >
-            <span className="border-b border-zinc-700 group-hover:border-white transition-colors pb-1">
-                {email}
-            </span>
+        <div className="flex flex-col gap-4">
+            <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
+                <a
+                    href={`mailto:${email}`}
+                    className="group text-lg text-zinc-300 transition-colors duration-300 hover:text-white md:text-2xl"
+                >
+                    <span className="border-b border-zinc-700 pb-1 transition-colors group-hover:border-white">
+                        {email}
+                    </span>
+                </a>
 
-            <div className="relative">
-                <AnimatePresence mode="wait">
-                    {copied ? (
-                        <motion.span
-                            key="copied"
-                            initial={{ opacity: 0, scale: 0.8 }}
-                            animate={{ opacity: 1, scale: 1 }}
-                            exit={{ opacity: 0, scale: 0.8 }}
-                            className="text-signature text-xs font-bold px-2 py-1 bg-signature/10 rounded-full"
-                        >
-                            Copied!
-                        </motion.span>
-                    ) : (
-                        <motion.span
-                            key="copy-icon"
-                            initial={{ opacity: 0 }}
-                            animate={{ opacity: 1 }}
-                            exit={{ opacity: 0 }}
-                            className="inline-flex opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300 text-zinc-500 group-hover:text-white"
-                        >
-                            <Copy size={20} aria-hidden />
-                        </motion.span>
-                    )}
-                </AnimatePresence>
+                <button
+                    type="button"
+                    onClick={handleCopy}
+                    aria-label="Copy email address"
+                    className="relative grid h-11 min-w-11 place-items-center rounded-full px-2 text-zinc-400 transition-colors duration-200 hover:text-white"
+                >
+                    <AnimatePresence mode="wait" initial={false}>
+                        {copied ? (
+                            <motion.span
+                                key="copied"
+                                initial={{ opacity: 0, scale: 0.8 }}
+                                animate={{ opacity: 1, scale: 1 }}
+                                exit={{ opacity: 0, scale: 0.8 }}
+                                className="rounded-full bg-signature/10 px-2 py-1 text-xs font-bold text-signature"
+                            >
+                                Copied
+                            </motion.span>
+                        ) : (
+                            <motion.span
+                                key="copy-icon"
+                                initial={{ opacity: 0 }}
+                                animate={{ opacity: 1 }}
+                                exit={{ opacity: 0 }}
+                                className="inline-flex"
+                            >
+                                <Copy size={20} aria-hidden />
+                            </motion.span>
+                        )}
+                    </AnimatePresence>
+                </button>
+                <span role="status" className="sr-only">
+                    {copied ? "Email address copied" : ""}
+                </span>
             </div>
-        </button>
+
+            <ul className="flex flex-wrap items-center gap-x-6 text-base">
+                {CONTACT_LINKS.map((link) => (
+                    <li key={link.name}>
+                        <a
+                            href={link.url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="group inline-flex min-h-11 items-center gap-1 text-zinc-300 transition-colors duration-200 hover:text-signature"
+                        >
+                            {link.name}
+                            <ArrowUpRight
+                                size={14}
+                                weight="bold"
+                                aria-hidden
+                                className="transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                            />
+                        </a>
+                    </li>
+                ))}
+            </ul>
+        </div>
     );
 }
 
