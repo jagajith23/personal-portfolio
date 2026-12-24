@@ -201,12 +201,21 @@ const ProjectCard = ({
                         className="group inline-flex items-center gap-1 text-zinc-400 transition-colors hover:text-signature"
                     >
                         {link.label}
-                        <ArrowUpRight
-                            size={14}
-                            weight="bold"
-                            aria-hidden
-                            className="transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
-                        />
+                        {link.external ? (
+                            <ArrowUpRight
+                                size={14}
+                                weight="bold"
+                                aria-hidden
+                                className="transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                            />
+                        ) : (
+                            <ArrowRight
+                                size={14}
+                                weight="bold"
+                                aria-hidden
+                                className="transition-transform duration-200 group-hover:translate-x-1"
+                            />
+                        )}
                     </a>
                 )}
             </div>

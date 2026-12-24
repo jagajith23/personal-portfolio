@@ -54,58 +54,13 @@ const clip = (name: string): ProjectVideo => ({
   poster: `/projects/${name}-poster.jpg`,
 });
 
+// Order is the order on the page: the first is the featured card.
 export const PROJECTS: Project[] = [
-  {
-    id: 1,
-    title: "Riders Management System",
-    description:
-      "Freelanced an end-to-end web app for managing riders, analytics, dashboards, etc.",
-    imageUrl: "/projects/portfolio-riders-poster.jpg",
-    video: {
-      mp4: "/projects/portfolio-riders.mp4",
-      webm: "/projects/portfolio-riders.webm",
-      poster: "/projects/portfolio-riders-poster.jpg",
-    },
-    link: { label: "Watch demo", demo: true },
-    tag: "Freelance",
-    details: {
-      role: "Full Stack Developer",
-      techStack: [
-        { name: "Next.js", icon: "nextjs" },
-        { name: "TypeScript", icon: "typescript" },
-        { name: "React", icon: "react" },
-        { name: "Tailwind", icon: "tailwind" },
-        { name: "TanStack Query", icon: "tanstack" },
-        { name: "Docker", icon: "docker" },
-        { name: "C#", icon: "csharp" },
-        { name: ".NET Core", icon: ".net" },
-        {
-          name: "Dapper",
-          icon: "dapper",
-          url: "https://api.nuget.org/v3-flatcontainer/dapper/2.1.66/icon",
-        },
-        {
-          name: "SFTP",
-          icon: "sftp",
-          url: "/ftp.png",
-        },
-        { name: "Git", icon: "git" },
-      ],
-      highlights: [
-        "One dashboard for riders, attendance, payroll, EMIs, fines and compliance.",
-        "Workflow onboarding that updates a rider's status as each task is completed.",
-        "Role-based access across multiple companies.",
-        "Dockerized and running in production.",
-      ],
-      detailedDescription:
-        "## Overview\n\nDesigned and built an end-to-end rider management platform for logistics and delivery teams operating at scale. The system brings together rider, company, vehicle, and workforce operations into a single unified interface. A centralized dashboard provides real-time visibility into rider statuses, attendance, payroll, order activity, pending EMIs, traffic fines, and compliance alerts, helping operations and management teams make faster, data-driven decisions.\n\n## Workflow & Automation\n\nCreated a structured, workflow-based onboarding system for riders, companies, vehicles, and documents. Each onboarding flow is broken down into clear tasks, with rider status automatically updated as steps are completed. This approach reduced manual follow-ups from HR and operations teams while ensuring onboarding data remained consistent and auditable. Rider states also change automatically based on onboarding progress, compliance requirements, and operational conditions.\n\n## HR, Finance & Operations\n\nBuilt integrated workforce and finance modules covering attendance tracking, leave management with approval flows, payroll processing, and rider classification (full-time and part-time). Financial operations include rider order tracking, salary deductions, advances, traffic fines, garage expenses, and car EMI management with clear breakdowns, tenure details, interest calculations, and monthly due summaries. Together, these features provide clear visibility into both rider-level and company-level financial health.\n\n## Security & Access Control\n\nImplemented a role-based access control (RBAC) system with fine-grained permissions for administrators, HR, finance, and operations users. Access to features, actions, and sensitive financial data is controlled based on user role and company context, enabling secure multi-company usage while minimizing the risk of unauthorized access.\n\n## Deployment & Scalability\n\nThe application is fully Dockerized and deployed in a production environment using environment-based configurations. It is designed to scale across multiple companies and growing rider bases while maintaining performance, reliability, and data integrity. The architecture allows new workflows, integrations, and operational features to be added over time without major restructuring.",
-    },
-  },
   {
     id: 2,
     title: "Auction System (Modernized)",
     description:
-      "The .NET rebuild of the auction and offer platform, as microservices. I own it end to end.",
+      ".NET 10 microservices replacing a legacy Python platform. Handles 2M+ API requests a day.",
     imageUrl: "/projects/auction-modern-card-poster.jpg",
     video: clip("auction-modern"),
     cover: clip("auction-modern-card"),
@@ -154,10 +109,56 @@ export const PROJECTS: Project[] = [
     },
   },
   {
+    id: 1,
+    title: "Riders Management System",
+    description:
+      "Multi-company rider operations platform covering onboarding, payroll and compliance. Cut dispatch time by 40%.",
+    imageUrl: "/projects/portfolio-riders-poster.jpg",
+    video: {
+      mp4: "/projects/portfolio-riders.mp4",
+      webm: "/projects/portfolio-riders.webm",
+      poster: "/projects/portfolio-riders-poster.jpg",
+    },
+    link: { label: "Watch demo", demo: true },
+    tag: "Freelance",
+    details: {
+      role: "Full Stack Developer",
+      techStack: [
+        { name: "Next.js", icon: "nextjs" },
+        { name: "TypeScript", icon: "typescript" },
+        { name: "React", icon: "react" },
+        { name: "Tailwind", icon: "tailwind" },
+        { name: "TanStack Query", icon: "tanstack" },
+        { name: "Docker", icon: "docker" },
+        { name: "C#", icon: "csharp" },
+        { name: ".NET Core", icon: ".net" },
+        {
+          name: "Dapper",
+          icon: "dapper",
+          url: "https://api.nuget.org/v3-flatcontainer/dapper/2.1.66/icon",
+        },
+        {
+          name: "SFTP",
+          icon: "sftp",
+          url: "/ftp.png",
+        },
+        { name: "Git", icon: "git" },
+      ],
+      highlights: [
+        "One dashboard for riders, attendance, payroll, EMIs, fines and compliance.",
+        "Workflow onboarding that updates a rider's status as each task is completed.",
+        "Role-based access across multiple companies.",
+        "Dockerized and running in production.",
+      ],
+      detailedDescription:
+        "## Overview\n\nDesigned and built an end-to-end rider management platform for logistics and delivery teams operating at scale. The system brings together rider, company, vehicle, and workforce operations into a single unified interface. A centralized dashboard provides real-time visibility into rider statuses, attendance, payroll, order activity, pending EMIs, traffic fines, and compliance alerts, helping operations and management teams make faster, data-driven decisions.\n\n## Workflow & Automation\n\nCreated a structured, workflow-based onboarding system for riders, companies, vehicles, and documents. Each onboarding flow is broken down into clear tasks, with rider status automatically updated as steps are completed. This approach reduced manual follow-ups from HR and operations teams while ensuring onboarding data remained consistent and auditable. Rider states also change automatically based on onboarding progress, compliance requirements, and operational conditions.\n\n## HR, Finance & Operations\n\nBuilt integrated workforce and finance modules covering attendance tracking, leave management with approval flows, payroll processing, and rider classification (full-time and part-time). Financial operations include rider order tracking, salary deductions, advances, traffic fines, garage expenses, and car EMI management with clear breakdowns, tenure details, interest calculations, and monthly due summaries. Together, these features provide clear visibility into both rider-level and company-level financial health.\n\n## Security & Access Control\n\nImplemented a role-based access control (RBAC) system with fine-grained permissions for administrators, HR, finance, and operations users. Access to features, actions, and sensitive financial data is controlled based on user role and company context, enabling secure multi-company usage while minimizing the risk of unauthorized access.\n\n## Deployment & Scalability\n\nThe application is fully Dockerized and deployed in a production environment using environment-based configurations. It is designed to scale across multiple companies and growing rider bases while maintaining performance, reliability, and data integrity. The architecture allows new workflows, integrations, and operational features to be added over time without major restructuring.",
+    },
+  },
+  {
     id: 7,
     title: "Auction System (Legacy)",
     description:
-      "The original Python platform for running auctions, bids and offers. I keep it running.",
+      "The original Python platform for auctions, bids and offers. I run releases, support and data fixes on my own.",
     imageUrl: "/projects/auction-legacy-card-poster.jpg",
     video: clip("auction-legacy"),
     cover: clip("auction-legacy-card"),
