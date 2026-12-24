@@ -47,7 +47,9 @@ const About = () => {
     const { design } = useDesign();
     const reduce = useReducedMotion();
     const revealColors: RevealColors =
-        design === "brutal" ? ["#c4c1b6", "#0a0a0a"] : ["#3f3f46", "#f4f4f5"];
+        // The unread words start at 3:1 or better (large text), so the copy is
+        // readable before it is scrolled to; the reveal still inks it in.
+        design === "brutal" ? ["#85827a", "#0a0a0a"] : ["#71717a", "#f4f4f5"];
 
     // The hero already covers who/what/where. This is the "why" and the person.
     const paragraph = `I care about the unglamorous parts that make software last: clean schemas, reliable pipelines, and interfaces that feel instant. Off the clock, it's LeetCode, Clash Royale, and far too many memes.`;

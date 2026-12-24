@@ -189,6 +189,7 @@ const ProjectCard = ({
                     className="group inline-flex min-h-11 items-center gap-1 text-zinc-300 underline underline-offset-4 transition-colors hover:text-white"
                 >
                     Read more
+                    <span className="sr-only"> about {title}</span>
                     <ArrowRight
                         size={14}
                         weight="bold"
