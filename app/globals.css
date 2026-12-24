@@ -1425,6 +1425,16 @@ body {
   ) !important;
 }
 
+/* Also used: the row fades out at both edges instead of being cut off. */
+.also-used-track {
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+}
+.also-used-track:focus-visible {
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+
 /* Footer giant name: no synthetic bold (Aoboshi only ships regular). Safari's
    fake bold leaves jagged overlaps on glyph terminals at this size. */
 .footer-watermark {

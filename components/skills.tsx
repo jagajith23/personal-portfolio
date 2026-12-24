@@ -1,8 +1,16 @@
 "use client";
 
-import { motion } from "framer-motion";
+import {
+  motion,
+  useAnimationFrame,
+  useMotionValue,
+  useReducedMotion,
+  useTransform,
+  wrap,
+} from "framer-motion";
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { Pause, Play } from "@phosphor-icons/react";
 import SectionHeading from "./section-heading";
 import { PROJECTS, projectPath } from "@/app/constants";
 import { revealInView } from "@/lib/motion";
@@ -75,34 +83,35 @@ const CORE = [
   { name: "Python", icon: "python", project: LEGACY },
 ];
 
-const ALSO_USED = [
-  "EF Core",
-  "Dapper",
-  "Celery",
-  "Flask",
-  "RabbitMQ",
-  "PostgreSQL",
-  "MongoDB",
-  "MariaDB",
-  "TanStack Query",
-  "Next.js",
-  "Node.js",
-  "Express",
-  "JavaScript",
-  "Tailwind",
-  "Sass",
-  "Ember.js",
-  "Java",
-  "Azure",
-  "Kubernetes",
-  "Nginx",
-  "Socket.IO",
-  "Git",
-  "Linux",
-  "Flutter",
-  "Dart",
-  "Claude Code",
-  "GitHub Copilot",
+// Names without an icon here have no logo in the icon set; they show as text.
+const ALSO_USED: { name: string; icon?: string }[] = [
+  { name: "EF Core" },
+  { name: "Dapper" },
+  { name: "Celery" },
+  { name: "Flask", icon: "flask" },
+  { name: "RabbitMQ", icon: "rabbitmq" },
+  { name: "PostgreSQL", icon: "postgres" },
+  { name: "MongoDB", icon: "mongo" },
+  { name: "MariaDB", icon: "mariadb" },
+  { name: "TanStack Query", icon: "tanstack" },
+  { name: "Next.js", icon: "nextjs" },
+  { name: "Node.js", icon: "nodejs" },
+  { name: "Express", icon: "express" },
+  { name: "JavaScript", icon: "javascript" },
+  { name: "Tailwind", icon: "tailwind" },
+  { name: "Sass", icon: "sass" },
+  { name: "Ember.js", icon: "ember" },
+  { name: "Java", icon: "java" },
+  { name: "Azure", icon: "azure" },
+  { name: "Kubernetes", icon: "kubernetes" },
+  { name: "Nginx", icon: "nginx" },
+  { name: "Socket.IO", icon: "socket" },
+  { name: "Git", icon: "git" },
+  { name: "Linux", icon: "linux" },
+  { name: "Flutter", icon: "flutter" },
+  { name: "Dart", icon: "dart" },
+  { name: "Claude Code", icon: "claude" },
+  { name: "GitHub Copilot", icon: "copilot" },
 ];
 
 export default function Skills() {
@@ -145,13 +154,122 @@ export default function Skills() {
         ))}
       </motion.ul>
 
-      <motion.div {...revealInView(2)} className="mt-10 max-w-4xl">
-        <h3 className="mb-3 text-sm text-zinc-400">Also used</h3>
-        <p className="text-base leading-relaxed text-zinc-300 md:text-lg">
-          {ALSO_USED.join(" · ")}
-        </p>
+      <motion.div {...revealInView(2)} className="mt-10">
+        <AlsoUsed />
       </motion.div>
     </section>
+  );
+}
+
+/** Pixels a second: slow enough to read each name as it passes. */
+const SPEED = 28;
+const COPIES = 3;
+
+/**
+ * One slow row of the other tools. It stops while the pointer or keyboard
+ * focus is on it, and the button stops it for good. With reduced motion it is
+ * a plain wrapped list instead.
+ */
+function AlsoUsed() {
+  const reduce = !!useReducedMotion();
+  const [stopped, setStopped] = useState(false);
+  const [hovered, setHovered] = useState(false);
+  const [focused, setFocused] = useState(false);
+  const copyRef = useRef<HTMLUListElement>(null);
+  const width = useRef(0);
+  const offset = useMotionValue(0);
+  const x = useTransform(offset, (v) =>
+    width.current ? wrap(-width.current, 0, v) : 0,
+  );
+
+  useEffect(() => {
+    const el = copyRef.current;
+    if (!el) return;
+    const observer = new ResizeObserver(([entry]) => {
+      width.current = entry.borderBoxSize?.[0]?.inlineSize ?? el.offsetWidth;
+    });
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  useAnimationFrame((_, delta) => {
+    if (reduce || stopped || hovered || focused || !width.current) return;
+    offset.set(offset.get() - SPEED * (delta / 1000));
+  });
+
+  const items = ALSO_USED.map((skill) => (
+    <AlsoUsedItem key={skill.name} {...skill} />
+  ));
+
+  return (
+    <div>
+      <div className="mb-5 flex items-center justify-between gap-4">
+        <h3 className="text-sm text-zinc-400">Also used</h3>
+        <button
+          type="button"
+          onClick={() => setStopped((v) => !v)}
+          aria-pressed={stopped}
+          className="also-used-toggle -my-2 inline-flex h-11 items-center gap-1.5 rounded-full px-3 text-xs text-zinc-400 transition-colors duration-200 hover:text-zinc-100 motion-reduce:hidden"
+        >
+          {stopped ? (
+            <Play size={14} weight="fill" aria-hidden />
+          ) : (
+            <Pause size={14} weight="fill" aria-hidden />
+          )}
+          {stopped ? "Play" : "Pause"}
+          <span className="sr-only"> the tools carousel</span>
+        </button>
+      </div>
+
+      {/* Moving row. Only the first copy is read out; the rest only fill the
+          loop. It takes focus so a keyboard user can hold it still too. */}
+      <div
+        tabIndex={0}
+        role="region"
+        aria-label="Also used"
+        className="also-used-track -mx-6 overflow-hidden py-2 outline-offset-[-2px] md:-mx-12 motion-reduce:hidden"
+        onPointerEnter={() => setHovered(true)}
+        onPointerLeave={() => setHovered(false)}
+        onFocus={() => setFocused(true)}
+        onBlur={() => setFocused(false)}
+      >
+        <motion.div className="flex w-max" style={{ x }}>
+          {Array.from({ length: COPIES }, (_, i) => (
+            <ul
+              key={i}
+              ref={i === 0 ? copyRef : undefined}
+              aria-hidden={i > 0 ? true : undefined}
+              className="flex shrink-0 items-center gap-12 pr-12"
+            >
+              {items}
+            </ul>
+          ))}
+        </motion.div>
+      </div>
+
+      {/* Reduced motion: the same tools, still and wrapped. */}
+      <ul className="hidden flex-wrap gap-x-8 gap-y-4 motion-reduce:flex">
+        {items}
+      </ul>
+    </div>
+  );
+}
+
+function AlsoUsedItem({ name, icon }: { name: string; icon?: string }) {
+  return (
+    <li className="also-used-item group/skill flex shrink-0 items-center gap-3 whitespace-nowrap">
+      {icon && (
+        <span
+          aria-hidden
+          className="h-7 w-7 shrink-0 opacity-60 grayscale transition-[filter,opacity] duration-300 ease-out group-hover/skill:opacity-100 group-hover/skill:grayscale-0 md:h-8 md:w-8"
+        >
+          <TechIcon icon={icon} />
+        </span>
+      )}
+      <span className="text-lg text-zinc-400 transition-colors duration-300 ease-out group-hover/skill:text-zinc-100 md:text-xl">
+        {name}
+      </span>
+    </li>
   );
 }
 
