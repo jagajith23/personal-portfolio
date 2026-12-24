@@ -9,11 +9,20 @@
   --bg-void: #0a0a0a;
 
   /* Signature accent, change this single value to re-theme the site */
-  /* Burgundy, in two strengths: a lighter one for text and thin marks (AA on
-     the black canvas) and a deeper one for filled surfaces, which carry white
-     text. */
-  --accent-signature: #c9566f;
-  --accent-signature-fill: #a8324f;
+  /* Violet, pink and white, in that order from top to bottom. Filled
+     surfaces use the whole gradient and carry dark text (6:1 or better at
+     every stop); text and thin marks use the lilac between violet and pink,
+     and bars and progress fills use the violet. */
+  --accent-violet: #9d7bff;
+  --accent-pink: #f29bd4;
+  --accent-signature: #c58cf0;
+  --accent-signature-fill: var(--accent-violet);
+  --accent-gradient: linear-gradient(
+    to bottom,
+    var(--accent-violet),
+    var(--accent-pink) 55%,
+    #fafafa
+  );
 
   /* Shape rule: interactive controls and tags (nav, pills, buttons) are
      rounded-full, except the hero's Resume button, a 12px rectangle
@@ -1110,6 +1119,11 @@ body {
    Brutalist variant, activated via [data-design="brutal"]
    Paper canvas, ink borders, hard offset shadows, acid accent.
 ------------------------------------------------------- */
+/* Filled accent surfaces: the violet, pink and white gradient. */
+@utility bg-signature-gradient {
+  background-image: var(--accent-gradient);
+}
+
 [data-design="brutal"] {
   --bru-paper: #f3f1e9;
   --bru-ink: #0a0a0a;
@@ -1118,6 +1132,7 @@ body {
   /* recolor the burgundy "signature" utilities site-wide */
   --accent-signature: #2b5fff;
   --accent-signature-fill: #2b5fff;
+  --accent-gradient: linear-gradient(#2b5fff, #2b5fff);
 }
 
 /* Canvas */
@@ -1472,8 +1487,8 @@ body {
   --roll-ease: cubic-bezier(0.76, 0, 0.24, 1);
   --roll-bg: #f4f4f5;
   --roll-text: #09090b;
-  --roll-fill: var(--color-signature-fill);
-  --roll-text-over: #fafafa;
+  --roll-fill: var(--accent-gradient);
+  --roll-text-over: #09090b;
   /* A lit key: a soft bloom of its own light around it, which turns to the
      signature colour as the fill rises. The gloss is the ::after below. */
   --roll-glow: rgb(244 244 245 / 0.3);
@@ -1517,11 +1532,11 @@ body {
 }
 @media (hover: hover) {
   .roll-btn:hover {
-    --roll-glow: rgb(168 50 79 / 0.55);
+    --roll-glow: rgb(197 140 240 / 0.5);
   }
 }
 .roll-btn:focus-visible {
-  --roll-glow: rgb(168 50 79 / 0.55);
+  --roll-glow: rgb(197 140 240 / 0.5);
 }
 .roll-fill {
   position: absolute;
@@ -1707,6 +1722,7 @@ body {
 /* Mystic playground: ink on the blue accent was 3.9:1, so the Run button
    takes the yellow accent like the other brutalist buttons. */
 [data-design="brutal"] .playground-run {
+  background-image: none !important;
   background-color: var(--bru-accent) !important;
   color: var(--bru-ink) !important;
 }

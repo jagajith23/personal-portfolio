@@ -6,7 +6,7 @@ import { SITE_URL } from "@/lib/site";
 export const OG_SIZE = { width: 1200, height: 630 };
 export const OG_TYPE = "image/png";
 
-const ACCENT = "#c9566f";
+const ACCENT = "#c58cf0";
 const FONT = "Aoboshi One";
 
 // Satori needs a TTF/OTF, so pull the glyphs this card uses from Google Fonts
