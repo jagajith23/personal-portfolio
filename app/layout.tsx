@@ -14,6 +14,7 @@ import {
     SITE_NAME,
     SITE_TITLE,
     SITE_URL,
+    siteUrl,
 } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -81,8 +82,8 @@ const personJsonLd = {
     "@type": "Person",
     name: "Jagajith B",
     jobTitle: "Software Engineer",
-    url: SITE_URL,
-    image: `${SITE_URL}/me-hills.jpg`,
+    url: siteUrl("/"),
+    image: siteUrl("/me-hills.jpg"),
     worksFor: { "@type": "Organization", name: "Xome", url: "https://www.xome.com/" },
     sameAs: [
         "https://github.com/jagajith23/",
