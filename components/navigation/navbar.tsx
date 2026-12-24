@@ -11,7 +11,6 @@ import {
 } from "react";
 import { smoothScrollTo } from "./smooth-scroll";
 import DesignToggle from "@/components/design-toggle";
-import { useIntroDone } from "../use-intro-done";
 import { EASE_OUT } from "@/lib/motion";
 
 // w: the widest the drawing gets while it spins, in px. dx: how far right of
@@ -209,8 +208,6 @@ const Navbar = () => {
         return () => observer.disconnect();
     }, []);
 
-    const introDone = useIntroDone();
-
     // Measure the widest label so every state of the bar is the same width.
     const isMd = useIsMd();
     const measure = useRef<HTMLUListElement>(null);
@@ -241,12 +238,7 @@ const Navbar = () => {
     }, []);
 
     return (
-        <motion.header
-            initial={{ y: -100, opacity: 0 }}
-            animate={introDone ? { y: 0, opacity: 1 } : undefined}
-            transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1], delay: 0.3 }}
-            className="fixed top-6 left-0 right-0 z-30 flex items-center justify-center pointer-events-none"
-        >
+        <header className="nav-in fixed top-6 left-0 right-0 z-30 flex items-center justify-center pointer-events-none">
             <nav
                 className="
           pointer-events-auto flex items-center
@@ -317,7 +309,7 @@ const Navbar = () => {
                     <DesignToggle />
                 </div>
             </nav>
-        </motion.header>
+        </header>
     );
 };
 

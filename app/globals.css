@@ -103,6 +103,38 @@ html[data-intro] .intro {
   stroke-dashoffset: 1;
   animation: intro-draw 0.7s ease-in-out 1.45s forwards;
 }
+/* Hero copy and the nav bar: CSS entrances, so the server HTML is already
+   readable and nothing waits for hydration. Transform only, never opacity. */
+.hero-in {
+  animation: hero-rise 0.6s cubic-bezier(0.23, 1, 0.32, 1) both;
+  animation-delay: calc(var(--i, 0) * 80ms + 80ms);
+}
+.nav-in {
+  animation: nav-drop 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.2s both;
+}
+@keyframes hero-rise {
+  from {
+    transform: translateY(14px);
+  }
+}
+@keyframes nav-drop {
+  from {
+    transform: translateY(-120px);
+  }
+}
+html[data-intro="play"] .hero-in {
+  animation-delay: calc(var(--i, 0) * 80ms + 2.5s);
+}
+html[data-intro="play"] .nav-in {
+  animation-delay: 2.7s;
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-in,
+  .nav-in {
+    animation: none !important;
+  }
+}
+
 /* The doodle waits until it can be seen. */
 html[data-intro="play"] :is(.hero-doodle path, .hero-doodle-pupils) {
   animation-play-state: paused !important;

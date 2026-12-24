@@ -7,7 +7,6 @@ import {
   useScroll,
   useSpring,
   useTransform,
-  Variants,
 } from "framer-motion";
 import Image from "next/image";
 import { ArrowUpRight } from "@phosphor-icons/react";
@@ -15,35 +14,20 @@ import { useState } from "react";
 import CompanyMark, { XOME } from "./company-mark";
 import { emitFun } from "./fun/fun-events";
 import HeroDoodle from "./hero-doodle";
-import { useIntroDone } from "./use-intro-done";
 import StarSky from "./star-sky";
 import { HeroSprites, PixelDust } from "./hero-sprites";
 
 const RESUME_URL = "/Jagajith B Software Engineer Resume.pdf";
 
-const EASE = [0.23, 1, 0.32, 1] as const;
 const DRAW_EASE = [0.65, 0, 0.35, 1] as const;
 
-const container: Variants = {
-  hidden: {},
-  visible: { transition: { staggerChildren: 0.08, delayChildren: 0.3 } },
-};
-
-const reveal: Variants = {
-  hidden: { opacity: 0, filter: "blur(8px)", y: 12 },
-  visible: {
-    opacity: 1,
-    filter: "blur(0px)",
-    y: 0,
-    transition: { duration: 0.7, ease: EASE },
-  },
-};
+/** Entrance order for the hero's CSS rise (see .hero-in in globals.css). */
+const step = (i: number) => ({ "--i": i }) as React.CSSProperties;
 
 export default function Hero() {
   const { scrollY } = useScroll();
   const contentY = useTransform(scrollY, [0, 500], [0, -80]);
   const contentOpacity = useTransform(scrollY, [0, 400], [1, 0]);
-  const introDone = useIntroDone();
 
   return (
     <section
@@ -58,16 +42,16 @@ export default function Hero() {
       <motion.div
         className="relative mx-auto grid w-full max-w-2xl items-center gap-x-16 pb-24 pt-24 lg:max-w-6xl lg:grid-cols-[minmax(0,1fr)_auto]"
         style={{ y: contentY, opacity: contentOpacity }}
-        variants={container}
-        initial="hidden"
-        animate={introDone ? "visible" : "hidden"}
       >
+        {/* The copy is in the server HTML at full opacity: the entrance is a
+            CSS rise, so it never waits for hydration and still shows without
+            scripts. */}
         <div className="flex max-w-2xl flex-col gap-7">
-          <motion.div variants={reveal} className="w-fit">
+          <div className="hero-in w-fit" style={step(0)}>
             <TiltAvatar />
-          </motion.div>
+          </div>
 
-          <motion.div variants={reveal} className="space-y-4">
+          <div className="hero-in space-y-4" style={step(1)}>
             <p className="font-wind-song text-2xl font-semibold text-zinc-400 md:text-3xl">
               Hey, I am
             </p>
@@ -79,11 +63,11 @@ export default function Hero() {
               Currently at <CompanyMark {...XOME} />, modernizing the offer and
               auction platform.
             </p>
-          </motion.div>
+          </div>
 
-          <motion.div variants={reveal} className="pt-1 text-base md:text-lg">
+          <div className="hero-in pt-1 text-base md:text-lg" style={step(2)}>
             <ResumeLink />
-          </motion.div>
+          </div>
         </div>
 
         {/* Desktop only: the single column stays as it was on small screens. */}
