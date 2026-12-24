@@ -25,6 +25,8 @@ export type Project = {
    * project's own page instead of an outside address.
    */
   link?: ProjectLink;
+  /** One line on the project page saying how the link relates to the work. */
+  context?: string;
   isInternal?: boolean;
   tag: ProjectTag;
   details?: ProjectDetails;
@@ -111,7 +113,8 @@ export const PROJECTS: Project[] = [
       video: clip("auction-modern-brutal"),
       cover: clip("auction-modern-brutal-card"),
     },
-    link: { label: "Visit", url: "https://www.xome.com/" },
+    link: { label: "Live on xome.com", url: "https://www.xome.com/" },
+    context: "Backend for auctions and offers on xome.com.",
     tag: "Internal",
     details: {
       role: "Software Development Engineer I",

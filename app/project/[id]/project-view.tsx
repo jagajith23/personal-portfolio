@@ -157,6 +157,15 @@ export default function ProjectView({ id }: { id: string }) {
                     >
                         {project.description}
                     </motion.p>
+
+                    {project.context && (
+                        <motion.p
+                            variants={fadeInUp}
+                            className="mt-3 text-base text-zinc-300"
+                        >
+                            {project.context}
+                        </motion.p>
+                    )}
                 </motion.header>
 
                 {/* BENTO GRID LAYOUT */}
