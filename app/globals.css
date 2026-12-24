@@ -1434,6 +1434,12 @@ body {
   -webkit-mask-image: none;
   mask-image: none;
 }
+@media (prefers-reduced-motion: reduce) {
+  .also-used-track {
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+}
 
 /* Skills: a mouse over a row brings up the project's clip and a View badge,
    and the whole row opens the project (components/skill-preview.tsx). */

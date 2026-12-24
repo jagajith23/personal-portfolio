@@ -223,35 +223,33 @@ function AlsoUsed() {
       </div>
 
       {/* Moving row. Only the first copy is read out; the rest only fill the
-          loop. It takes focus so a keyboard user can hold it still too. */}
+          loop. It takes focus so a keyboard user can hold it still too. With
+          reduced motion the first copy wraps in place and the rest go. Keeping
+          one list matters: logos share SVG ids between copies, and a copy
+          hidden earlier in the page would take their gradients with it. */}
       <div
-        tabIndex={0}
+        tabIndex={reduce ? undefined : 0}
         role="region"
         aria-label="Also used"
-        className="also-used-track -mx-6 overflow-hidden py-2 outline-offset-[-2px] md:-mx-12 motion-reduce:hidden"
+        className="also-used-track -mx-6 overflow-hidden py-2 outline-offset-[-2px] md:-mx-12 motion-reduce:mx-0 motion-reduce:overflow-visible"
         onPointerEnter={() => setHovered(true)}
         onPointerLeave={() => setHovered(false)}
         onFocus={() => setFocused(true)}
         onBlur={() => setFocused(false)}
       >
-        <motion.div className="flex w-max" style={{ x }}>
+        <motion.div className="flex w-max motion-reduce:w-auto" style={{ x }}>
           {Array.from({ length: COPIES }, (_, i) => (
             <ul
               key={i}
               ref={i === 0 ? copyRef : undefined}
               aria-hidden={i > 0 ? true : undefined}
-              className="flex shrink-0 items-center gap-12 pr-12"
+              className={`flex shrink-0 items-center gap-12 pr-12 motion-reduce:shrink motion-reduce:flex-wrap motion-reduce:gap-x-8 motion-reduce:gap-y-4 motion-reduce:pr-0 ${i > 0 ? "motion-reduce:hidden" : ""}`}
             >
               {items}
             </ul>
           ))}
         </motion.div>
       </div>
-
-      {/* Reduced motion: the same tools, still and wrapped. */}
-      <ul className="hidden flex-wrap gap-x-8 gap-y-4 motion-reduce:flex">
-        {items}
-      </ul>
     </div>
   );
 }
@@ -262,7 +260,7 @@ function AlsoUsedItem({ name, icon }: { name: string; icon?: string }) {
       {icon && (
         <span
           aria-hidden
-          className="h-7 w-7 shrink-0 opacity-60 grayscale transition-[filter,opacity] duration-300 ease-out group-hover/skill:opacity-100 group-hover/skill:grayscale-0 md:h-8 md:w-8"
+          className="h-7 w-7 shrink-0 md:h-8 md:w-8"
         >
           <TechIcon icon={icon} />
         </span>
@@ -306,7 +304,12 @@ export const TechIcon = ({ icon }: { icon: string }) => {
     javascript: <JavaScript />,
     react: <ReactDark />,
     typescript: <TypeScript />,
-    nextjs: <Nextjs />,
+    // The mark draws its circle in the inherited fill and the N in white, so
+    // pin the circle to black, then invert it on the dark theme: a white
+    // circle with a black N, as Next.js shows it on dark backgrounds.
+    nextjs: (
+      <Nextjs style={{ fill: "#000" }} className={isBrutal ? "" : "invert"} />
+    ),
     csharp: <CSharp />,
     postgres: <PostgreSQL />,
     css: <CSS />,
