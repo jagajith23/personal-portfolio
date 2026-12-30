@@ -4,11 +4,11 @@ import {
     animate,
     motion,
     useMotionValue,
-    useReducedMotion,
 } from "framer-motion";
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { XOME } from "@/components/company-mark";
+import { useReducedMotion } from "@/components/use-reduced-motion";
 import { REVEAL_RISE, revealTransition } from "@/lib/motion";
 
 export type Role = {
@@ -93,12 +93,14 @@ export default function CareerBadge({
                 settle();
             }}
             viewport={{ once: true, amount: 0.4 }}
-            initial={reduce ? false : { opacity: 0, y: -REVEAL_RISE }}
+            initial={{ opacity: 0, y: -REVEAL_RISE }}
             whileInView={{ opacity: 1, y: 0 }}
-            transition={{
-                ...revealTransition(index),
-                duration: 0.8,
-            }}
+            // Reduced motion gets no drop: it is simply there.
+            transition={
+                reduce
+                    ? { duration: 0 }
+                    : { ...revealTransition(index), duration: 0.8 }
+            }
         >
             <div
                 className="badge-sway"

@@ -1377,6 +1377,12 @@ body {
   background: var(--bru-paper) !important;
 }
 
+/* The current section: white-on-white would not show on paper. */
+[data-design="brutal"] .nav-pill {
+  background: var(--bru-accent) !important;
+  border: 2px solid var(--bru-ink) !important;
+}
+
 /* Project page: the fixed <nav> is only a transparent, full-width positioning
    wrapper for the Back / Visit buttons. The generic nav rules above would turn
    it into a framed, shadowed slab across the whole viewport, so strip them and
@@ -1910,6 +1916,12 @@ body {
   color: var(--bru-ink);
   border: 2px solid var(--bru-ink);
   box-shadow: 3px 3px 0 var(--bru-shadow);
+}
+/* The player bar is the frame; its buttons sit flat inside it, without the
+   border and offset shadow that every other rounded box gets. */
+[data-design="brutal"] .player-btn {
+  border: 0 !important;
+  box-shadow: none !important;
 }
 [data-design="brutal"] .player-btn:hover {
   background-color: var(--bru-accent);

@@ -12,6 +12,7 @@ const LINES: Record<string, string> = {
   "ai-interview-coach": "Remembers your weak topics and grades each answer",
   "codebase-duplication-analyzer":
     "Finds duplicated components in a GitHub repo and plans the refactor",
+  "warranty-keeper": "Shows what is still covered when something at home breaks",
   "live-auction-dashboard": "Lets stakeholders follow and manage live auctions",
   "paprika-butchery": "Orders and invoices for a butchery supplying retail branches",
   ignite: "Employees submit, track and manage ideas",

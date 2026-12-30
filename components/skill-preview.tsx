@@ -7,7 +7,7 @@ import {
   useSpring,
 } from "framer-motion";
 import { useRouter } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { projectPath, type Project } from "@/app/constants";
 import { useIsBrutal } from "./use-is-brutal";
@@ -30,18 +30,44 @@ export function useSkillPreview() {
   const sx = useSpring(x, FOLLOW);
   const sy = useSpring(y, FOLLOW);
   const open = useRef(false);
+  const list = useRef<Element | null>(null);
+
+  const close = useCallback(() => {
+    open.current = false;
+    setActive(null);
+  }, []);
+
+  // The browser's leave events can't be relied on once the page scrolls under
+  // the mouse, which leaves the box open far from its list. So while it is
+  // open, look up what is really under the pointer.
+  const showing = active !== null;
+  useEffect(() => {
+    if (!showing) return;
+    const sync = (under: Element | null) => {
+      const row = under?.closest<HTMLElement>("[data-preview-row]");
+      if (row && row.parentElement === list.current)
+        setActive(row.dataset.previewRow!);
+      else close();
+    };
+    const onScroll = () => sync(document.elementFromPoint(x.get(), y.get()));
+    const onMove = (e: PointerEvent) => sync(e.target as Element);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("pointermove", onMove, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("pointermove", onMove);
+    };
+  }, [showing, close, x, y]);
 
   // The list closes the box, not each row, so moving between rows slides
   // from one clip to the next instead of closing and reopening.
   const listProps = {
     "data-preview": "",
-    onPointerLeave: () => {
-      open.current = false;
-      setActive(null);
-    },
+    onPointerLeave: close,
   };
 
   const rowProps = (project: Project) => ({
+    "data-preview-row": project.slug,
     onPointerEnter: (e: React.PointerEvent) => {
       if (e.pointerType !== "mouse") return;
       x.set(e.clientX);
@@ -54,6 +80,7 @@ export function useSkillPreview() {
         sy.jump(e.clientY);
         open.current = true;
       }
+      list.current = e.currentTarget.parentElement;
       setArmed(true);
       setActive(project.slug);
     },

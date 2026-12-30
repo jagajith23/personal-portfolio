@@ -4,6 +4,8 @@ export type ProjectVideo = {
   mp4: string;
   webm: string;
   poster: string;
+  /** The clip has a sound track: the project page offers a button for it. */
+  sound?: boolean;
 };
 
 export type Project = {
@@ -301,6 +303,35 @@ export const PROJECTS: Project[] = [
       highlights: [
         "Reads a repository through the GitHub API and analyzes its ASTs.",
         "OpenAI GPT finds duplicated components and plans the refactors.",
+      ],
+    },
+  },
+  {
+    id: 10,
+    slug: "warranty-keeper",
+    title: "Warranty Keeper",
+    description:
+      "An Android app for warranties, bills and insurance. Tap what broke and see whether it is still covered.",
+    imageUrl: "/projects/warranty-keeper-card-poster.jpg",
+    video: { ...clip("warranty-keeper"), sound: true },
+    cover: clip("warranty-keeper-card"),
+    link: {
+      label: "View code",
+      url: "https://github.com/jagajith23/warranty-keeper",
+    },
+    year: "2026",
+    tag: "Side Project",
+    vibeCoded: true,
+    details: {
+      techStack: [
+        { name: "Flutter", icon: "flutter" },
+        { name: "Dart", icon: "dart" },
+        { name: "SQLite", icon: "sqlite" },
+      ],
+      highlights: [
+        "The appliances are small 3D models drawn in code, with no 3D engine or model files.",
+        "No internet permission, account or server: what you enter stays on the phone.",
+        "Reminders fire before a warranty ends, and a backup is one password-protected file.",
       ],
     },
   },

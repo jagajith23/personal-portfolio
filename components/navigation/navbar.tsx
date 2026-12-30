@@ -1,80 +1,35 @@
 "use client";
 
-import { motion, useReducedMotion } from "framer-motion";
+import { motion } from "framer-motion";
 import Link from "next/link";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { smoothScrollTo } from "./smooth-scroll";
 import DesignToggle from "@/components/design-toggle";
 
-// w: the widest the drawing gets while it spins, in px. dx: how far right of
-// the frame's centre it sits. Equal 48px slots would leave the gaps between
-// icons uneven (a thin badge next to a wide atom), so each slot is sized to
-// its drawing instead and the space between drawings comes out the same.
 const LINKS = [
-  { id: "about", label: "About", w: 32, dx: 0 },
-  { id: "career", label: "Career", w: 20, dx: 0 },
-  { id: "projects", label: "Projects", w: 22, dx: 2 },
-  { id: "skills", label: "Skills", w: 34, dx: 0 },
-  { id: "contact", label: "Contact", w: 30, dx: 0 },
+  { id: "about", label: "About" },
+  { id: "career", label: "Career" },
+  { id: "projects", label: "Projects" },
+  { id: "skills", label: "Skills" },
+  { id: "contact", label: "Contact" },
 ] as const;
 
-// Each icon is a turntable sprite sheet: 12 frames of 48px in a row.
-const FRAMES = 12;
-const SIZE = 48;
-const SPIN_MS = 750;
-const ICON_PAD = 8; // clear space either side of each drawing
-
-/**
- * One section link: its pixel icon with the name always written beside it
- * from md up, and under it on phones. The current section sits in a pill.
- */
+/** One section link. The current section sits in a pill. */
 function NavItem({
   id,
   label,
-  w,
-  dx,
   active,
 }: {
   id: string;
   label: string;
-  w: number;
-  dx: number;
   active: boolean;
 }) {
-  const inset = (w + ICON_PAD * 2 - SIZE) / 2;
-  const sprite = useRef<HTMLSpanElement>(null);
-  const running = useRef<Animation | null>(null);
-  const reduce = useReducedMotion();
-
-  // One full turn, in whole frames so it never shows a blurred in-between.
-  const spin = useCallback(() => {
-    const el = sprite.current;
-    if (reduce || !el || running.current?.playState === "running") return;
-    running.current = el.animate(
-      [
-        { backgroundPositionX: "0px" },
-        { backgroundPositionX: `${-SIZE * FRAMES}px` },
-      ],
-      { duration: SPIN_MS, easing: `steps(${FRAMES})` },
-    );
-  }, [reduce]);
-
-  // Spin when this section becomes the current one (not on first paint).
-  const mounted = useRef(false);
-  useEffect(() => {
-    if (!mounted.current) {
-      mounted.current = true;
-      return;
-    }
-    if (active) spin();
-  }, [active, spin]);
-
   return (
     <li className="relative flex">
       {active && (
         <motion.div
           layoutId="nav-pill"
-          className="absolute inset-0 rounded-[0.75rem] bg-white/10"
+          className="nav-pill absolute inset-0 rounded-[0.75rem] bg-white/10"
           transition={{
             type: "spring",
             stiffness: 400,
@@ -90,27 +45,11 @@ function NavItem({
           e.preventDefault();
           smoothScrollTo(`#${id}`);
         }}
-        onMouseEnter={spin}
-        onFocus={spin}
-        className={`nav-dock-btn relative z-10 flex cursor-pointer flex-col items-center rounded-[0.75rem] outline-none transition-[color,transform] duration-150 ease-out focus-visible:ring-2 focus-visible:ring-white/40 active:scale-[0.96] min-w-11 max-md:px-1.5 md:flex-row md:pr-3.5 ${
+        className={`relative z-10 flex min-h-11 min-w-11 cursor-pointer items-center justify-center whitespace-nowrap rounded-[0.75rem] px-1 text-xs font-medium outline-none transition-[color,transform] duration-150 ease-out focus-visible:ring-2 focus-visible:ring-white/40 active:scale-[0.97] sm:px-3.5 sm:text-sm ${
           active ? "text-zinc-100" : "text-zinc-400 hover:text-zinc-100"
         }`}
       >
-        <span
-          ref={sprite}
-          aria-hidden
-          className="nav-sprite block size-12 shrink-0"
-          style={{
-            marginLeft: inset - dx,
-            marginRight: inset + dx,
-            backgroundImage: `url(/nav-icons/${id}.png)`,
-            backgroundSize: `${SIZE * FRAMES}px ${SIZE}px`,
-            imageRendering: "pixelated",
-          }}
-        />
-        <span className="whitespace-nowrap pb-1.5 text-[11px] font-medium leading-none md:-ml-1 md:pb-0 md:text-sm">
-          {label}
-        </span>
+        {label}
       </a>
     </li>
   );
@@ -145,7 +84,7 @@ const Navbar = () => {
         className="
           pointer-events-auto flex items-center
           /* Mobile: Wide & Spread out */
-          w-[95%] max-w-md justify-between gap-1 px-1.5
+          w-[95%] max-w-md justify-between gap-0 px-1.5
           /* Desktop: Compact & Centered */
           sm:w-auto sm:max-w-3xl sm:justify-center sm:gap-3 sm:pl-6
 
@@ -172,7 +111,7 @@ const Navbar = () => {
 
         <div className="hidden sm:block h-4 w-px bg-white/10 shrink-0" />
 
-        {/* On phones the list dissolves into the bar, so the icons and the
+        {/* On phones the list dissolves into the bar, so the links and the
                     toggle share one even spread. */}
         <ul className="contents font-aoboshi sm:relative sm:flex sm:items-center sm:gap-0.5">
           {LINKS.map((link) => (
@@ -180,8 +119,6 @@ const Navbar = () => {
               key={link.id}
               id={link.id}
               label={link.label}
-              w={link.w}
-              dx={link.dx}
               active={activeTab === link.id}
             />
           ))}
@@ -189,7 +126,7 @@ const Navbar = () => {
 
         <div className="hidden sm:block h-4 w-px bg-white/10 shrink-0" />
 
-        <div className="grid h-12 w-11 shrink-0 place-items-center sm:w-12">
+        <div className="grid size-11 shrink-0 place-items-center">
           <DesignToggle />
         </div>
       </nav>

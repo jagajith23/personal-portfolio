@@ -1,6 +1,11 @@
 "use client";
 
-import { Pause, Play } from "@phosphor-icons/react";
+import {
+    Pause,
+    Play,
+    SpeakerSimpleHigh,
+    SpeakerSimpleSlash,
+} from "@phosphor-icons/react";
 import { useReducedMotion } from "framer-motion";
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { ProjectVideo } from "@/app/constants";
@@ -13,6 +18,7 @@ const clock = (s: number) => {
 /**
  * The project page's demo: the same muted loop as the cards, plus a play/pause
  * button and a scrubber so the whole tour can be watched at its own pace.
+ * A clip with sound also starts muted and gets a button to turn it on.
  * Fills its (positioned) parent. It autoplays only while on screen; once
  * someone pauses it, scrolling never restarts it behind their back.
  */
@@ -31,6 +37,9 @@ export default function ProjectPlayer({
     const [playing, setPlaying] = useState(false);
     const [duration, setDuration] = useState(0);
     const [second, setSecond] = useState(0);
+    const [sound, setSound] = useState(false);
+    // Keeps the bar up while there is sound the viewer has not turned on.
+    const offerSound = !!video.sound && !sound;
 
     const paint = useCallback(() => {
         const el = videoRef.current;
@@ -92,6 +101,21 @@ export default function ProjectPlayer({
         }
     };
 
+    const toggleSound = () => {
+        const el = videoRef.current;
+        if (!el) return;
+        const on = el.muted;
+        el.muted = !on;
+        setSound(on);
+        if (on) {
+            // From the top, so the sound is heard from its first line.
+            el.currentTime = 0;
+            userPaused.current = false;
+            el.play().catch(() => {});
+            paint();
+        }
+    };
+
     const seek = (e: React.ChangeEvent<HTMLInputElement>) => {
         const el = videoRef.current;
         if (!el) return;
@@ -108,7 +132,7 @@ export default function ProjectPlayer({
             <video
                 ref={videoRef}
                 poster={video.poster}
-                muted
+                muted={!sound}
                 loop
                 playsInline
                 preload="metadata"
@@ -128,8 +152,10 @@ export default function ProjectPlayer({
             {/* Play/pause and time. Always shown while paused and on touch
                 screens; otherwise only on hover or keyboard focus. */}
             <div
-                className={`player-bar absolute bottom-6 left-3 flex items-center gap-1 rounded-[0.75rem] py-1 pl-1 pr-3 transition-opacity duration-150 ease-out ${
-                    playing
+                className={`player-bar absolute bottom-6 left-3 flex items-center gap-1 rounded-[0.75rem] py-1 pl-1 ${
+                    video.sound ? "pr-1" : "pr-3"
+                } transition-opacity duration-150 ease-out ${
+                    playing && !offerSound
                         ? "pointer-events-none opacity-0 focus-within:pointer-events-auto focus-within:opacity-100 group-hover/player:pointer-events-auto group-hover/player:opacity-100 [@media(hover:none)]:pointer-events-auto [@media(hover:none)]:opacity-100"
                         : "opacity-100"
                 }`}
@@ -149,6 +175,20 @@ export default function ProjectPlayer({
                 <span className="text-xs tabular-nums opacity-80">
                     {clock(second)} / {clock(duration)}
                 </span>
+                {video.sound && (
+                    <button
+                        type="button"
+                        onClick={toggleSound}
+                        aria-label={sound ? "Turn sound off" : "Turn sound on"}
+                        className="player-btn grid h-8 w-8 shrink-0 place-items-center rounded-lg transition-[transform,background-color] duration-150 ease-out hover:bg-white/10 active:scale-[0.94]"
+                    >
+                        {sound ? (
+                            <SpeakerSimpleHigh size={16} weight="fill" aria-hidden />
+                        ) : (
+                            <SpeakerSimpleSlash size={16} weight="fill" aria-hidden />
+                        )}
+                    </button>
+                )}
             </div>
 
             {/* Scrubber flush on the bottom edge: a thin progress line while

@@ -3,13 +3,13 @@
 import {
     motion,
     MotionValue,
-    useReducedMotion,
     useScroll,
     useTransform,
 } from "framer-motion";
 import { useRef } from "react";
 import SectionHeading from "./section-heading";
 import { useDesign } from "./design-provider";
+import { useReducedMotion } from "./use-reduced-motion";
 
 type RevealColors = [string, string];
 

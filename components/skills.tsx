@@ -4,7 +4,6 @@ import {
   motion,
   useAnimationFrame,
   useMotionValue,
-  useReducedMotion,
   useTransform,
   wrap,
 } from "framer-motion";
@@ -14,6 +13,7 @@ import { Pause, Play } from "@phosphor-icons/react";
 import { ROW, ROW_LIST, RowArrow } from "./list-row";
 import SectionHeading from "./section-heading";
 import { SkillPreview, useSkillPreview } from "./skill-preview";
+import { useReducedMotion } from "./use-reduced-motion";
 import { PROJECTS, projectPath } from "@/app/constants";
 import { revealInView } from "@/lib/motion";
 import {
@@ -172,15 +172,17 @@ const COPIES = 3;
  * a plain wrapped list instead.
  */
 function AlsoUsed() {
-  const reduce = !!useReducedMotion();
+  const reduce = useReducedMotion();
   const [stopped, setStopped] = useState(false);
   const [hovered, setHovered] = useState(false);
   const [focused, setFocused] = useState(false);
   const copyRef = useRef<HTMLUListElement>(null);
   const width = useRef(0);
   const offset = useMotionValue(0);
+  // Held at zero with reduced motion: wrap() turns a resting 0 into -width,
+  // which would push the wrapped list off the screen on the next render.
   const x = useTransform(offset, (v) =>
-    width.current ? wrap(-width.current, 0, v) : 0,
+    !reduce && width.current ? wrap(-width.current, 0, v) : 0,
   );
 
   useEffect(() => {
@@ -231,7 +233,7 @@ function AlsoUsed() {
         tabIndex={reduce ? undefined : 0}
         role="region"
         aria-label="Also used"
-        className="also-used-track -mx-6 overflow-hidden py-2 outline-offset-[-2px] md:-mx-12 motion-reduce:mx-0 motion-reduce:overflow-visible"
+        className="also-used-track -mx-6 overflow-hidden py-2 outline-offset-[-2px] md:-mx-12 motion-reduce:mx-0 motion-reduce:md:mx-0 motion-reduce:overflow-visible"
         onPointerEnter={() => setHovered(true)}
         onPointerLeave={() => setHovered(false)}
         onFocus={() => setFocused(true)}

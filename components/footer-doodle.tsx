@@ -2,7 +2,6 @@
 
 import {
   motion,
-  useReducedMotion,
   useScroll,
   useSpring,
   useTransform,
@@ -13,6 +12,7 @@ import {
   DOODLE_SIZE,
   DOODLE_STROKES,
 } from "./hero-doodle-paths";
+import { useReducedMotion } from "./use-reduced-motion";
 
 /**
  * The hero portrait again, bleeding off the bottom of the footer. It sits
